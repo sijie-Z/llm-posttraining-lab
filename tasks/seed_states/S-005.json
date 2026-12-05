@@ -1,0 +1,103 @@
+{
+  "state_id": "S-005",
+  "batches": [
+    {
+      "id": "B-1017",
+      "lot": "LOT-E1",
+      "product": "Widget-A",
+      "quantity": 105,
+      "status": "inspected",
+      "version": 3
+    },
+    {
+      "id": "B-1018",
+      "lot": "LOT-E2",
+      "product": "Widget-B",
+      "quantity": 85,
+      "status": "inspected",
+      "version": 2
+    },
+    {
+      "id": "B-1019",
+      "lot": "LOT-E3",
+      "product": "Widget-C",
+      "quantity": 210,
+      "status": "held",
+      "version": 4
+    },
+    {
+      "id": "B-1020",
+      "lot": "LOT-E4",
+      "product": "Widget-A",
+      "quantity": 125,
+      "status": "reinspection_pending",
+      "version": 3
+    }
+  ],
+  "inspections": [
+    {
+      "id": "I-2014",
+      "batch_id": "B-1017",
+      "result": "fail",
+      "defect_rate": 0.083,
+      "inspected_at": "2026-12-03T10:00:00Z"
+    },
+    {
+      "id": "I-2015",
+      "batch_id": "B-1018",
+      "result": "uncertain",
+      "defect_rate": 0.049,
+      "inspected_at": "2026-12-03T10:15:00Z"
+    },
+    {
+      "id": "I-2016",
+      "batch_id": "B-1019",
+      "result": "fail",
+      "defect_rate": 0.121,
+      "inspected_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "id": "I-2017",
+      "batch_id": "B-1020",
+      "result": "uncertain",
+      "defect_rate": 0.041,
+      "inspected_at": "2026-12-03T11:00:00Z"
+    }
+  ],
+  "sops": [
+    {
+      "id": "SOP-01",
+      "title": "复检流程",
+      "content": "检测结果为 fail 或 uncertain 时，操作员应在批次放行前提交复检申请，填写原因并使用唯一幂等键；复检申请经质量经理确认后执行。已放行或已暂停的批次不得新建复检申请。",
+      "version": "1.0"
+    },
+    {
+      "id": "SOP-02",
+      "title": "批次暂停规范",
+      "content": "出现严重质量异常时，质量经理可暂停批次，须记录原因与幂等键。同一幂等键重复提交不得产生重复暂停记录；暂停批次须在原因消除后经质量经理批准方可放行。",
+      "version": "1.0"
+    }
+  ],
+  "reinspection_requests": [
+    {
+      "id": "R-4001",
+      "batch_id": "B-1020",
+      "reason": "复检确认尺寸偏差",
+      "requested_by": "u-101",
+      "status": "pending",
+      "idempotency_key": "rq-seed-005",
+      "created_at": "2026-12-03T11:30:00Z"
+    }
+  ],
+  "holds": [
+    {
+      "id": "H-3003",
+      "batch_id": "B-1019",
+      "reason": "复检前隔离",
+      "held_by": "u-203",
+      "active": 1,
+      "idempotency_key": "hold-seed-005",
+      "created_at": "2026-12-01T09:30:00Z"
+    }
+  ]
+}

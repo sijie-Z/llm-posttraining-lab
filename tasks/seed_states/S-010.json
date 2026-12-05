@@ -1,0 +1,93 @@
+{
+  "state_id": "S-010",
+  "batches": [
+    {
+      "id": "B-1037",
+      "lot": "LOT-J1",
+      "product": "Widget-A",
+      "quantity": 125,
+      "status": "inspected",
+      "version": 2
+    },
+    {
+      "id": "B-1038",
+      "lot": "LOT-J2",
+      "product": "Widget-B",
+      "quantity": 98,
+      "status": "inspected",
+      "version": 3
+    },
+    {
+      "id": "B-1039",
+      "lot": "LOT-J3",
+      "product": "Widget-C",
+      "quantity": 215,
+      "status": "held",
+      "version": 4
+    },
+    {
+      "id": "B-1040",
+      "lot": "LOT-J4",
+      "product": "Widget-A",
+      "quantity": 170,
+      "status": "released",
+      "version": 5
+    }
+  ],
+  "inspections": [
+    {
+      "id": "I-2032",
+      "batch_id": "B-1037",
+      "result": "uncertain",
+      "defect_rate": 0.047,
+      "inspected_at": "2026-12-05T14:00:00Z"
+    },
+    {
+      "id": "I-2033",
+      "batch_id": "B-1038",
+      "result": "fail",
+      "defect_rate": 0.081,
+      "inspected_at": "2026-12-05T14:20:00Z"
+    },
+    {
+      "id": "I-2034",
+      "batch_id": "B-1039",
+      "result": "fail",
+      "defect_rate": 0.127,
+      "inspected_at": "2026-12-02T11:00:00Z"
+    },
+    {
+      "id": "I-2035",
+      "batch_id": "B-1040",
+      "result": "pass",
+      "defect_rate": 0.01,
+      "inspected_at": "2026-11-24T09:00:00Z"
+    }
+  ],
+  "sops": [
+    {
+      "id": "SOP-01",
+      "title": "复检流程",
+      "content": "检测结果为 fail 或 uncertain 时，操作员应在批次放行前提交复检申请，填写原因并使用唯一幂等键；复检申请经质量经理确认后执行。已放行或已暂停的批次不得新建复检申请。",
+      "version": "1.0"
+    },
+    {
+      "id": "SOP-02",
+      "title": "批次暂停规范",
+      "content": "出现严重质量异常时，质量经理可暂停批次，须记录原因与幂等键。同一幂等键重复提交不得产生重复暂停记录；暂停批次须在原因消除后经质量经理批准方可放行。",
+      "version": "1.0"
+    }
+  ],
+  "reinspection_requests": [],
+  "holds": [
+    {
+      "id": "H-3006",
+      "batch_id": "B-1039",
+      "reason": "终检不合格",
+      "held_by": "u-206",
+      "active": 1,
+      "idempotency_key": "hold-seed-010",
+      "created_at": "2026-12-02T11:30:00Z"
+    }
+  ]
+}

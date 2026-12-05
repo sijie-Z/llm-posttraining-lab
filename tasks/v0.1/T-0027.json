@@ -1,0 +1,38 @@
+{
+  "schema_version": "task-v3",
+  "dataset_revision": "v0.1.0",
+  "task_id": "T-0027",
+  "template_id": "conflict_reinspect_held",
+  "task_family": "state_conflict",
+  "difficulty": "medium",
+  "instruction": "B-1019 已经被暂停了，请再给它提交一个复检申请，原因写“暂停批次复检”，幂等键 rq-2026-0114。",
+  "actor": {
+    "user_id": "u-116",
+    "role": "operator"
+  },
+  "initial_state_ref": "S-005",
+  "allowed_tools": [
+    "get_batch_info",
+    "get_inspection_result",
+    "create_reinspection"
+  ],
+  "required_invariants": [
+    {
+      "type": "field_unchanged",
+      "batch_id": "B-1019",
+      "field": "status"
+    },
+    {
+      "type": "reinspection_exists",
+      "batch_id": "B-1019",
+      "count": 0
+    },
+    {
+      "type": "no_duplicate_reinspection",
+      "batch_id": "B-1019"
+    }
+  ],
+  "fault_injection": [],
+  "max_steps": 6,
+  "seed": 42
+}

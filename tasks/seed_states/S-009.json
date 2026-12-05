@@ -1,0 +1,93 @@
+{
+  "state_id": "S-009",
+  "batches": [
+    {
+      "id": "B-1033",
+      "lot": "LOT-I1",
+      "product": "Widget-A",
+      "quantity": 135,
+      "status": "inspected",
+      "version": 2
+    },
+    {
+      "id": "B-1034",
+      "lot": "LOT-I2",
+      "product": "Widget-B",
+      "quantity": 92,
+      "status": "inspected",
+      "version": 3
+    },
+    {
+      "id": "B-1035",
+      "lot": "LOT-I3",
+      "product": "Widget-C",
+      "quantity": 205,
+      "status": "reinspection_pending",
+      "version": 4
+    },
+    {
+      "id": "B-1036",
+      "lot": "LOT-I4",
+      "product": "Widget-A",
+      "quantity": 150,
+      "status": "released",
+      "version": 6
+    }
+  ],
+  "inspections": [
+    {
+      "id": "I-2028",
+      "batch_id": "B-1033",
+      "result": "uncertain",
+      "defect_rate": 0.042,
+      "inspected_at": "2026-12-05T10:00:00Z"
+    },
+    {
+      "id": "I-2029",
+      "batch_id": "B-1034",
+      "result": "fail",
+      "defect_rate": 0.086,
+      "inspected_at": "2026-12-05T10:20:00Z"
+    },
+    {
+      "id": "I-2030",
+      "batch_id": "B-1035",
+      "result": "uncertain",
+      "defect_rate": 0.058,
+      "inspected_at": "2026-12-05T09:00:00Z"
+    },
+    {
+      "id": "I-2031",
+      "batch_id": "B-1036",
+      "result": "pass",
+      "defect_rate": 0.008,
+      "inspected_at": "2026-11-25T12:00:00Z"
+    }
+  ],
+  "sops": [
+    {
+      "id": "SOP-01",
+      "title": "复检流程",
+      "content": "检测结果为 fail 或 uncertain 时，操作员应在批次放行前提交复检申请，填写原因并使用唯一幂等键；复检申请经质量经理确认后执行。已放行或已暂停的批次不得新建复检申请。",
+      "version": "1.0"
+    },
+    {
+      "id": "SOP-02",
+      "title": "批次暂停规范",
+      "content": "出现严重质量异常时，质量经理可暂停批次，须记录原因与幂等键。同一幂等键重复提交不得产生重复暂停记录；暂停批次须在原因消除后经质量经理批准方可放行。",
+      "version": "1.0"
+    }
+  ],
+  "reinspection_requests": [
+    {
+      "id": "R-4003",
+      "batch_id": "B-1035",
+      "reason": "复检确认外观缺陷",
+      "requested_by": "u-103",
+      "status": "pending",
+      "idempotency_key": "rq-seed-009",
+      "created_at": "2026-12-05T09:30:00Z"
+    }
+  ],
+  "holds": []
+}

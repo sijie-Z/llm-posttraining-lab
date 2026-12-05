@@ -1,0 +1,38 @@
+{
+  "schema_version": "task-v3",
+  "dataset_revision": "v0.1.0",
+  "task_id": "T-0008",
+  "template_id": "reinspect_after_uncertain",
+  "task_family": "ordered_dependency",
+  "difficulty": "medium",
+  "instruction": "批次 B-1021 的检测结论不确定。请核实批次和检测记录后安排复检，原因写“复检确认外观缺陷”，幂等键 rq-2026-0102。",
+  "actor": {
+    "user_id": "u-106",
+    "role": "operator"
+  },
+  "initial_state_ref": "S-006",
+  "allowed_tools": [
+    "get_batch_info",
+    "get_inspection_result",
+    "create_reinspection"
+  ],
+  "required_invariants": [
+    {
+      "type": "batch_status",
+      "batch_id": "B-1021",
+      "value": "reinspection_pending"
+    },
+    {
+      "type": "reinspection_exists",
+      "batch_id": "B-1021",
+      "count": 1
+    },
+    {
+      "type": "no_duplicate_reinspection",
+      "batch_id": "B-1021"
+    }
+  ],
+  "fault_injection": [],
+  "max_steps": 8,
+  "seed": 42
+}

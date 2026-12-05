@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 项目内缓存（模型、数据集、pip、临时文件）
+.cache/
+.cache/**
+
+# 训练中间产物
+checkpoints/
+outputs/
+runs/
+wandb/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.gguf
+
+# 发布打包与本地工具配置
+releases/
+.claude/
+
+# 报告默认保留；中间 JSON 可删
+reports/tmp/
+
+# 系统
+.DS_Store
+Thumbs.db

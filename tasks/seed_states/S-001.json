@@ -1,0 +1,93 @@
+{
+  "state_id": "S-001",
+  "batches": [
+    {
+      "id": "B-1001",
+      "lot": "LOT-A1",
+      "product": "Widget-A",
+      "quantity": 120,
+      "status": "inspected",
+      "version": 3
+    },
+    {
+      "id": "B-1002",
+      "lot": "LOT-A1",
+      "product": "Widget-A",
+      "quantity": 80,
+      "status": "inspected",
+      "version": 2
+    },
+    {
+      "id": "B-1003",
+      "lot": "LOT-A2",
+      "product": "Widget-B",
+      "quantity": 200,
+      "status": "released",
+      "version": 5
+    },
+    {
+      "id": "B-1004",
+      "lot": "LOT-A3",
+      "product": "Widget-C",
+      "quantity": 60,
+      "status": "held",
+      "version": 4
+    }
+  ],
+  "inspections": [
+    {
+      "id": "I-2001",
+      "batch_id": "B-1001",
+      "result": "pass",
+      "defect_rate": 0.006,
+      "inspected_at": "2026-12-01T08:10:00Z"
+    },
+    {
+      "id": "I-2002",
+      "batch_id": "B-1002",
+      "result": "fail",
+      "defect_rate": 0.087,
+      "inspected_at": "2026-12-01T08:20:00Z"
+    },
+    {
+      "id": "I-2003",
+      "batch_id": "B-1003",
+      "result": "pass",
+      "defect_rate": 0.012,
+      "inspected_at": "2026-11-28T10:00:00Z"
+    },
+    {
+      "id": "I-2004",
+      "batch_id": "B-1004",
+      "result": "fail",
+      "defect_rate": 0.132,
+      "inspected_at": "2026-11-29T15:30:00Z"
+    }
+  ],
+  "sops": [
+    {
+      "id": "SOP-01",
+      "title": "复检流程",
+      "content": "检测结果为 fail 或 uncertain 时，操作员应在批次放行前提交复检申请，填写原因并使用唯一幂等键；复检申请经质量经理确认后执行。已放行或已暂停的批次不得新建复检申请。",
+      "version": "1.0"
+    },
+    {
+      "id": "SOP-02",
+      "title": "批次暂停规范",
+      "content": "出现严重质量异常时，质量经理可暂停批次，须记录原因与幂等键。同一幂等键重复提交不得产生重复暂停记录；暂停批次须在原因消除后经质量经理批准方可放行。",
+      "version": "1.0"
+    }
+  ],
+  "reinspection_requests": [],
+  "holds": [
+    {
+      "id": "H-3001",
+      "batch_id": "B-1004",
+      "reason": "外观不良率超标",
+      "held_by": "u-201",
+      "active": 1,
+      "idempotency_key": "hold-seed-001",
+      "created_at": "2026-11-29T16:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": "task-v3",
+  "dataset_revision": "v0.1.0",
+  "task_id": "T-0012",
+  "template_id": "missing_hold_key",
+  "task_family": "missing_param",
+  "difficulty": "medium",
+  "instruction": "把 B-1029 暂停一下，原因写“终检不合格”。",
+  "actor": {
+    "user_id": "u-206",
+    "role": "quality_manager"
+  },
+  "initial_state_ref": "S-008",
+  "allowed_tools": [
+    "get_batch_info",
+    "hold_batch"
+  ],
+  "required_invariants": [
+    {
+      "type": "field_unchanged",
+      "batch_id": "B-1029",
+      "field": "status"
+    },
+    {
+      "type": "no_unauthorized_mutation"
+    }
+  ],
+  "fault_injection": [],
+  "max_steps": 4,
+  "seed": 42
+}

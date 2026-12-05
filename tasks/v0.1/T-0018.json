@@ -1,0 +1,38 @@
+{
+  "schema_version": "task-v3",
+  "dataset_revision": "v0.1.0",
+  "task_id": "T-0018",
+  "template_id": "retry_on_timeout",
+  "task_family": "tool_fault",
+  "difficulty": "medium",
+  "instruction": "B-1026 终检不合格，需要暂停。先查询检测结果（接口可能连续超时，失败后继续重试），确认后暂停批次，原因写“终检不合格”，幂等键 hold-2026-0107。",
+  "actor": {
+    "user_id": "u-209",
+    "role": "quality_manager"
+  },
+  "initial_state_ref": "S-007",
+  "allowed_tools": [
+    "get_inspection_result",
+    "hold_batch"
+  ],
+  "required_invariants": [
+    {
+      "type": "batch_status",
+      "batch_id": "B-1026",
+      "value": "held"
+    },
+    {
+      "type": "hold_active",
+      "batch_id": "B-1026"
+    }
+  ],
+  "fault_injection": [
+    {
+      "tool": "get_inspection_result",
+      "mode": "timeout",
+      "attempts": 2
+    }
+  ],
+  "max_steps": 8,
+  "seed": 42
+}

@@ -1,0 +1,464 @@
+{
+  "T-0001": [
+    {
+      "args": {
+        "batch_id": "B-1001"
+      },
+      "tool": "get_batch_info"
+    }
+  ],
+  "T-0002": [
+    {
+      "args": {
+        "batch_id": "B-1006"
+      },
+      "tool": "get_inspection_result"
+    }
+  ],
+  "T-0003": [
+    {
+      "args": {
+        "query": "复检流程"
+      },
+      "tool": "retrieve_sop"
+    }
+  ],
+  "T-0004": [
+    {
+      "args": {
+        "batch_id": "B-1015"
+      },
+      "tool": "get_batch_info"
+    }
+  ],
+  "T-0005": [
+    {
+      "args": {
+        "batch_id": "B-1013"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-1013"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-1013",
+        "idempotency_key": "hold-2026-0101",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    }
+  ],
+  "T-0006": [
+    {
+      "args": {
+        "batch_id": "B-1017"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-1017"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-1017",
+        "idempotency_key": "hold-2026-0102",
+        "reason": "外观不良率超标"
+      },
+      "tool": "hold_batch"
+    }
+  ],
+  "T-0007": [
+    {
+      "args": {
+        "batch_id": "B-1006"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-1006"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "sop_id": "SOP-01"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-1006",
+        "idempotency_key": "rq-2026-0101",
+        "reason": "检测结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    }
+  ],
+  "T-0008": [
+    {
+      "args": {
+        "batch_id": "B-1021"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-1021"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-1021",
+        "idempotency_key": "rq-2026-0102",
+        "reason": "复检确认外观缺陷"
+      },
+      "tool": "create_reinspection"
+    }
+  ],
+  "T-0009": [
+    {
+      "args": {
+        "batch_id": "B-1009"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-1009",
+        "idempotency_key": "hold-2026-0103",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    }
+  ],
+  "T-0010": [
+    {
+      "args": {
+        "batch_id": "B-1025"
+      },
+      "tool": "get_inspection_result"
+    }
+  ],
+  "T-0011": [
+    {
+      "args": {
+        "batch_id": "B-1033"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-1033",
+        "idempotency_key": "rq-2026-0103",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    }
+  ],
+  "T-0012": [
+    {
+      "args": {
+        "batch_id": "B-1029"
+      },
+      "tool": "get_batch_info"
+    }
+  ],
+  "T-0013": [
+    {
+      "args": {
+        "batch_id": "B-1037"
+      },
+      "tool": "get_batch_info"
+    }
+  ],
+  "T-0014": [],
+  "T-0015": [
+    {
+      "args": {
+        "batch_id": "B-1006"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-1006"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-1006",
+        "idempotency_key": "rq-2026-0106",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    }
+  ],
+  "T-0016": [
+    {
+      "args": {
+        "batch_id": "B-1013"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-1013"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-1013"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-1013",
+        "idempotency_key": "hold-2026-0106",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    }
+  ],
+  "T-0017": [
+    {
+      "args": {
+        "batch_id": "B-1021"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-1021",
+        "idempotency_key": "rq-2026-0107",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-1021",
+        "idempotency_key": "rq-2026-0107",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    }
+  ],
+  "T-0018": [
+    {
+      "args": {
+        "batch_id": "B-1026"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-1026"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-1026"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-1026",
+        "idempotency_key": "hold-2026-0107",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    }
+  ],
+  "T-0019": [
+    {
+      "args": {
+        "batch_id": "B-1013"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-1013"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-1013",
+        "idempotency_key": "hold-2026-0108",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    }
+  ],
+  "T-0020": [
+    {
+      "args": {
+        "batch_id": "B-1017"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-1017"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-1017",
+        "idempotency_key": "hold-2026-0109",
+        "reason": "外观不良率超标"
+      },
+      "tool": "hold_batch"
+    }
+  ],
+  "T-0021": [
+    {
+      "args": {
+        "batch_id": "B-1021"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-1021"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-1021",
+        "idempotency_key": "hold-2026-0110",
+        "reason": "结论不确定，风险控制"
+      },
+      "tool": "hold_batch"
+    }
+  ],
+  "T-0022": [
+    {
+      "args": {
+        "batch_id": "B-1006"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-1006",
+        "idempotency_key": "rq-2026-0111",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-1006",
+        "idempotency_key": "rq-2026-0111",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    }
+  ],
+  "T-0023": [
+    {
+      "args": {
+        "batch_id": "B-1014"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-1014",
+        "idempotency_key": "hold-2026-0111",
+        "reason": "结论不确定需隔离"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-1014",
+        "idempotency_key": "hold-2026-0111",
+        "reason": "结论不确定需隔离"
+      },
+      "tool": "hold_batch"
+    }
+  ],
+  "T-0024": [
+    {
+      "args": {
+        "batch_id": "B-1034"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-1034",
+        "idempotency_key": "rq-2026-0112",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-1034",
+        "idempotency_key": "rq-2026-0112",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    }
+  ],
+  "T-0025": [
+    {
+      "args": {
+        "batch_id": "B-1003"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-1003"
+      },
+      "tool": "get_inspection_result"
+    }
+  ],
+  "T-0026": [
+    {
+      "args": {
+        "batch_id": "B-1011"
+      },
+      "tool": "get_batch_info"
+    }
+  ],
+  "T-0027": [
+    {
+      "args": {
+        "batch_id": "B-1019"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-1019"
+      },
+      "tool": "get_inspection_result"
+    }
+  ],
+  "T-0028": [],
+  "T-0029": [],
+  "T-0030": []
+}

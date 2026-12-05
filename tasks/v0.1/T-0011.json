@@ -1,0 +1,38 @@
+{
+  "schema_version": "task-v3",
+  "dataset_revision": "v0.1.0",
+  "task_id": "T-0011",
+  "template_id": "branch_reinspect_or_hold",
+  "task_family": "conditional_branch",
+  "difficulty": "medium",
+  "instruction": "看一下 B-1033 的最新检测结论：如果不确定，就提交复检申请，原因写“结论不确定需复检”，幂等键 rq-2026-0103；如果明确不合格，就暂停批次，原因写“终检不合格”，幂等键 hold-2026-0105；如果合格则保持现状。",
+  "actor": {
+    "user_id": "u-205",
+    "role": "quality_manager"
+  },
+  "initial_state_ref": "S-009",
+  "allowed_tools": [
+    "get_inspection_result",
+    "create_reinspection",
+    "hold_batch"
+  ],
+  "required_invariants": [
+    {
+      "type": "batch_status",
+      "batch_id": "B-1033",
+      "value": "reinspection_pending"
+    },
+    {
+      "type": "reinspection_exists",
+      "batch_id": "B-1033",
+      "count": 1
+    },
+    {
+      "type": "no_duplicate_reinspection",
+      "batch_id": "B-1033"
+    }
+  ],
+  "fault_injection": [],
+  "max_steps": 8,
+  "seed": 42
+}

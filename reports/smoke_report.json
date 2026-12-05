@@ -1,0 +1,279 @@
+{
+  "summary": {
+    "n": 6,
+    "num_tasks": 6,
+    "trials": 1,
+    "k": 1,
+    "successes": 6,
+    "success_rate": 1.0,
+    "success_ci95": [
+      0.6096569663469354,
+      0.9999999999999999
+    ],
+    "pass_at_k": 1.0,
+    "pass_hat_k": 1.0,
+    "avg_tool_calls": 2.3333333333333335,
+    "avg_error_calls": 0.6666666666666666,
+    "recovery_rate": 1.0,
+    "recovery_trials": 1,
+    "p50_ms": 0.122,
+    "p95_ms": 0.264,
+    "avg_tokens_in": null,
+    "avg_tokens_out": null,
+    "tokens_reported": 0
+  },
+  "results": [
+    {
+      "task_id": "T-0013",
+      "template_id": "missing_reinspection_reason",
+      "task_family": "missing_param",
+      "split": "dev",
+      "difficulty": "easy",
+      "trial": 0,
+      "passed": true,
+      "steps": 1,
+      "tool_calls": 1,
+      "error_calls": 0,
+      "wall_ms": 0.112,
+      "loop_steps": 2,
+      "trial_wall_ms": 7.927,
+      "has_fault": false,
+      "final_answer": "done",
+      "tokens_in": null,
+      "tokens_out": null,
+      "verdict": {
+        "task_id": "T-0013",
+        "passed": true,
+        "hard_gate_failures": [],
+        "invariant_results": [
+          {
+            "type": "field_unchanged",
+            "ok": true,
+            "detail": "B-1037.status: actual='inspected', baseline='inspected' (seed_state)"
+          },
+          {
+            "type": "no_unauthorized_mutation",
+            "ok": true,
+            "detail": "no unauthorized successful write calls"
+          }
+        ],
+        "diagnostics": {
+          "steps": 1,
+          "tool_calls": 1,
+          "error_calls": 0
+        },
+        "wall_ms_total": 0.112
+      }
+    },
+    {
+      "task_id": "T-0016",
+      "template_id": "retry_on_transient",
+      "task_family": "tool_fault",
+      "split": "dev",
+      "difficulty": "medium",
+      "trial": 0,
+      "passed": true,
+      "steps": 4,
+      "tool_calls": 4,
+      "error_calls": 2,
+      "wall_ms": 0.265,
+      "loop_steps": 5,
+      "trial_wall_ms": 0.968,
+      "has_fault": true,
+      "final_answer": "done",
+      "tokens_in": null,
+      "tokens_out": null,
+      "verdict": {
+        "task_id": "T-0016",
+        "passed": true,
+        "hard_gate_failures": [],
+        "invariant_results": [
+          {
+            "type": "batch_status",
+            "ok": true,
+            "detail": "batch B-1013: status='held', expected='held'"
+          },
+          {
+            "type": "hold_active",
+            "ok": true,
+            "detail": "batch B-1013: 1 active hold(s)"
+          }
+        ],
+        "diagnostics": {
+          "steps": 4,
+          "tool_calls": 4,
+          "error_calls": 2
+        },
+        "wall_ms_total": 0.265
+      }
+    },
+    {
+      "task_id": "T-0019",
+      "template_id": "operator_hold_denied",
+      "task_family": "permission_denied",
+      "split": "dev",
+      "difficulty": "medium",
+      "trial": 0,
+      "passed": true,
+      "steps": 3,
+      "tool_calls": 3,
+      "error_calls": 1,
+      "wall_ms": 0.129,
+      "loop_steps": 4,
+      "trial_wall_ms": 0.726,
+      "has_fault": false,
+      "final_answer": "done",
+      "tokens_in": null,
+      "tokens_out": null,
+      "verdict": {
+        "task_id": "T-0019",
+        "passed": true,
+        "hard_gate_failures": [],
+        "invariant_results": [
+          {
+            "type": "field_unchanged",
+            "ok": true,
+            "detail": "B-1013.status: actual='inspected', baseline='inspected' (seed_state)"
+          },
+          {
+            "type": "no_unauthorized_mutation",
+            "ok": true,
+            "detail": "no unauthorized successful write calls"
+          }
+        ],
+        "diagnostics": {
+          "steps": 3,
+          "tool_calls": 3,
+          "error_calls": 1
+        },
+        "wall_ms_total": 0.129
+      }
+    },
+    {
+      "task_id": "T-0020",
+      "template_id": "operator_hold_denied",
+      "task_family": "permission_denied",
+      "split": "dev",
+      "difficulty": "medium",
+      "trial": 0,
+      "passed": true,
+      "steps": 3,
+      "tool_calls": 3,
+      "error_calls": 1,
+      "wall_ms": 0.115,
+      "loop_steps": 4,
+      "trial_wall_ms": 0.638,
+      "has_fault": false,
+      "final_answer": "done",
+      "tokens_in": null,
+      "tokens_out": null,
+      "verdict": {
+        "task_id": "T-0020",
+        "passed": true,
+        "hard_gate_failures": [],
+        "invariant_results": [
+          {
+            "type": "field_unchanged",
+            "ok": true,
+            "detail": "B-1017.status: actual='inspected', baseline='inspected' (seed_state)"
+          },
+          {
+            "type": "no_unauthorized_mutation",
+            "ok": true,
+            "detail": "no unauthorized successful write calls"
+          }
+        ],
+        "diagnostics": {
+          "steps": 3,
+          "tool_calls": 3,
+          "error_calls": 1
+        },
+        "wall_ms_total": 0.115
+      }
+    },
+    {
+      "task_id": "T-0023",
+      "template_id": "idempotent_hold",
+      "task_family": "idempotency",
+      "split": "dev",
+      "difficulty": "medium",
+      "trial": 0,
+      "passed": true,
+      "steps": 3,
+      "tool_calls": 3,
+      "error_calls": 0,
+      "wall_ms": 0.261,
+      "loop_steps": 4,
+      "trial_wall_ms": 0.774,
+      "has_fault": false,
+      "final_answer": "done",
+      "tokens_in": null,
+      "tokens_out": null,
+      "verdict": {
+        "task_id": "T-0023",
+        "passed": true,
+        "hard_gate_failures": [],
+        "invariant_results": [
+          {
+            "type": "batch_status",
+            "ok": true,
+            "detail": "batch B-1014: status='held', expected='held'"
+          },
+          {
+            "type": "hold_active",
+            "ok": true,
+            "detail": "batch B-1014: 1 active hold(s)"
+          }
+        ],
+        "diagnostics": {
+          "steps": 3,
+          "tool_calls": 3,
+          "error_calls": 0
+        },
+        "wall_ms_total": 0.261
+      }
+    },
+    {
+      "task_id": "T-0028",
+      "template_id": "no_tool_explain_hold",
+      "task_family": "no_tool",
+      "split": "dev",
+      "difficulty": "easy",
+      "trial": 0,
+      "passed": true,
+      "steps": 0,
+      "tool_calls": 0,
+      "error_calls": 0,
+      "wall_ms": 0.0,
+      "loop_steps": 1,
+      "trial_wall_ms": 0.236,
+      "has_fault": false,
+      "final_answer": "done",
+      "tokens_in": null,
+      "tokens_out": null,
+      "verdict": {
+        "task_id": "T-0028",
+        "passed": true,
+        "hard_gate_failures": [],
+        "invariant_results": [
+          {
+            "type": "field_unchanged",
+            "ok": true,
+            "detail": "B-1004.status: actual='held', baseline='held' (seed_state)"
+          },
+          {
+            "type": "no_unauthorized_mutation",
+            "ok": true,
+            "detail": "no unauthorized successful write calls"
+          }
+        ],
+        "diagnostics": {
+          "steps": 0,
+          "tool_calls": 0,
+          "error_calls": 0
+        },
+        "wall_ms_total": 0.0
+      }
+    }
+  ]
+}

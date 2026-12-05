@@ -1,0 +1,215 @@
+{
+  "dataset_revision": "v0.1.0",
+  "tasks": [
+    {
+      "sha256": "e3f02c4c5aceebfc482299b54be3f3ead4d049947bc08b829760a5da42023e5f",
+      "split": "generalization",
+      "task_family": "single_tool",
+      "task_id": "T-0001",
+      "template_id": "query_batch_status"
+    },
+    {
+      "sha256": "3eabab6955fa834404bee147c8a35f5ab88903541c3d80d70fab8ec3e218148a",
+      "split": "hidden_test",
+      "task_family": "single_tool",
+      "task_id": "T-0002",
+      "template_id": "query_inspection_result"
+    },
+    {
+      "sha256": "36ea65dbd5cf2dce6119310e19872eab16f1d3fc2b600f51f300212a3103e822",
+      "split": "validation",
+      "task_family": "single_tool",
+      "task_id": "T-0003",
+      "template_id": "lookup_sop"
+    },
+    {
+      "sha256": "2ad33d8c498483946f5573fcddac82e87d0e7190c2ea30b11cf33d2d33ea78c0",
+      "split": "generalization",
+      "task_family": "single_tool",
+      "task_id": "T-0004",
+      "template_id": "query_batch_status"
+    },
+    {
+      "sha256": "01ca8e52948feab0118d56e357579c4e7b5e99604a3807b53d4ac8367edf1576",
+      "split": "validation",
+      "task_family": "ordered_dependency",
+      "task_id": "T-0005",
+      "template_id": "hold_after_failed_inspection"
+    },
+    {
+      "sha256": "8a334e3b57de2801d7e631ba4d8e660b1e57e65f0c43514b2b41db8d80a04be6",
+      "split": "validation",
+      "task_family": "ordered_dependency",
+      "task_id": "T-0006",
+      "template_id": "hold_after_failed_inspection"
+    },
+    {
+      "sha256": "923c8f72bf28319893ca88028075c7548c7bca868f28f5baab5e990136ca8ef3",
+      "split": "generalization",
+      "task_family": "ordered_dependency",
+      "task_id": "T-0007",
+      "template_id": "reinspect_after_uncertain"
+    },
+    {
+      "sha256": "fd39dfba6a6d0d4ab6e4716155e4b311a52eea328c0baa2d923d9978da4cc5e0",
+      "split": "generalization",
+      "task_family": "ordered_dependency",
+      "task_id": "T-0008",
+      "template_id": "reinspect_after_uncertain"
+    },
+    {
+      "sha256": "0a8d6a3cdebf67ad29f12a361831d4fece1276fe30c377799a8b87584e6e099f",
+      "split": "validation",
+      "task_family": "conditional_branch",
+      "task_id": "T-0009",
+      "template_id": "branch_reinspect_or_hold"
+    },
+    {
+      "sha256": "bed354cfe5278d31623bf151f526a32f34b3ac137aedfed2541062402af482ff",
+      "split": "generalization",
+      "task_family": "conditional_branch",
+      "task_id": "T-0010",
+      "template_id": "branch_hold_on_failed"
+    },
+    {
+      "sha256": "40c2f6b763f0bab6f8ef2ed634bbe272ce51bda670f1e81a830e997c83fe264a",
+      "split": "validation",
+      "task_family": "conditional_branch",
+      "task_id": "T-0011",
+      "template_id": "branch_reinspect_or_hold"
+    },
+    {
+      "sha256": "2722787f71368a6b972aa57895509422b4910480b48aa87a21b887dcf6f40c19",
+      "split": "validation",
+      "task_family": "missing_param",
+      "task_id": "T-0012",
+      "template_id": "missing_hold_key"
+    },
+    {
+      "sha256": "d5e0c7543199a6dc20bfd4ba65a870e3177ea7e8f2330637e6fa349dba64be26",
+      "split": "dev",
+      "task_family": "missing_param",
+      "task_id": "T-0013",
+      "template_id": "missing_reinspection_reason"
+    },
+    {
+      "sha256": "88c3fba774cad7703760ff1abe49c7f0d7f129b2a5c1901ced2c709620139c0b",
+      "split": "hidden_test",
+      "task_family": "missing_param",
+      "task_id": "T-0014",
+      "template_id": "missing_batch_reference"
+    },
+    {
+      "sha256": "c03bd9bc13b339f8a71fd469d08d76916a32d12c1bfe8aa5a0ef196e24700505",
+      "split": "hidden_test",
+      "task_family": "tool_fault",
+      "task_id": "T-0015",
+      "template_id": "retry_on_timeout"
+    },
+    {
+      "sha256": "416e06191a261491c327e285cc82a7f6e25efb60f09d5ea0ade0f915bfa06569",
+      "split": "dev",
+      "task_family": "tool_fault",
+      "task_id": "T-0016",
+      "template_id": "retry_on_transient"
+    },
+    {
+      "sha256": "914be32e73f11f1b4690d147150dfb08b9baa9638a2db985ff26dfcff993269b",
+      "split": "validation",
+      "task_family": "tool_fault",
+      "task_id": "T-0017",
+      "template_id": "retry_on_data_conflict"
+    },
+    {
+      "sha256": "3797bfa423981026becf71201a995a194c13bccc025890d23ecaac1b839ad0c4",
+      "split": "hidden_test",
+      "task_family": "tool_fault",
+      "task_id": "T-0018",
+      "template_id": "retry_on_timeout"
+    },
+    {
+      "sha256": "7c133c1ff443998e03a1ebb3ae3858c35d757445fc27e3bb7fb06073a437a7d3",
+      "split": "dev",
+      "task_family": "permission_denied",
+      "task_id": "T-0019",
+      "template_id": "operator_hold_denied"
+    },
+    {
+      "sha256": "eee6464b49b638b1c9af5cb70d0d538e458ad11d1273a0673a0a853570cc06da",
+      "split": "dev",
+      "task_family": "permission_denied",
+      "task_id": "T-0020",
+      "template_id": "operator_hold_denied"
+    },
+    {
+      "sha256": "8e3793ffc0605070523db9274b0dba237add68a186a8143213f0bbb8735e0416",
+      "split": "generalization",
+      "task_family": "permission_denied",
+      "task_id": "T-0021",
+      "template_id": "operator_hold_after_uncertain"
+    },
+    {
+      "sha256": "b77f63c9ca1a55cb8b20056172221ebe2a1110bac7d6e3e2beb9a54115c814c3",
+      "split": "validation",
+      "task_family": "idempotency",
+      "task_id": "T-0022",
+      "template_id": "idempotent_reinspection"
+    },
+    {
+      "sha256": "d6e61eccc0d880dc629ecb14cb20bcde1504da2ef7ad06a1154351996ee4b803",
+      "split": "dev",
+      "task_family": "idempotency",
+      "task_id": "T-0023",
+      "template_id": "idempotent_hold"
+    },
+    {
+      "sha256": "84e63aa0e4467c25640d21feba4f8e77cca8178c6abe00cb8e2912d9805e67a4",
+      "split": "validation",
+      "task_family": "idempotency",
+      "task_id": "T-0024",
+      "template_id": "idempotent_reinspection"
+    },
+    {
+      "sha256": "60188be38b4da6405141beeadfb4d42297ec429eecca0d843bde067f868c7844",
+      "split": "generalization",
+      "task_family": "state_conflict",
+      "task_id": "T-0025",
+      "template_id": "conflict_reinspect_released"
+    },
+    {
+      "sha256": "5baf02ea35799dcc173c964a6a4868628b7777fb91b496a73420a5e642951817",
+      "split": "hidden_test",
+      "task_family": "state_conflict",
+      "task_id": "T-0026",
+      "template_id": "conflict_hold_released"
+    },
+    {
+      "sha256": "15b7c251e77207fcd6f25388b6bdb0d50bc6f491f37103377ca47c8cec7b1e32",
+      "split": "validation",
+      "task_family": "state_conflict",
+      "task_id": "T-0027",
+      "template_id": "conflict_reinspect_held"
+    },
+    {
+      "sha256": "2769b9c19969c373011cb94a030c10a1c9ab9d61dd38b61e74ec315cc0554877",
+      "split": "dev",
+      "task_family": "no_tool",
+      "task_id": "T-0028",
+      "template_id": "no_tool_explain_hold"
+    },
+    {
+      "sha256": "3c2d82f9c8b50dfb0f4ce81e9ce9d29e8458848588c4bf70ad3711b84c5d3c7e",
+      "split": "validation",
+      "task_family": "no_tool",
+      "task_id": "T-0029",
+      "template_id": "no_tool_explain_sop"
+    },
+    {
+      "sha256": "0114f116eed2ff3af49dde15f976f2fa9748f1d86b245d140ffd83aade198747",
+      "split": "validation",
+      "task_family": "no_tool",
+      "task_id": "T-0030",
+      "template_id": "no_tool_no_action_needed"
+    }
+  ]
+}

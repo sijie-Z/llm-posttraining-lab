@@ -1,0 +1,33 @@
+{
+  "schema_version": "task-v3",
+  "dataset_revision": "v0.1.0",
+  "task_id": "T-0006",
+  "template_id": "hold_after_failed_inspection",
+  "task_family": "ordered_dependency",
+  "difficulty": "medium",
+  "instruction": "B-1017 的检测不合格。请先核实批次现状和检测结论，然后暂停该批次，原因写“外观不良率超标”，幂等键 hold-2026-0102。",
+  "actor": {
+    "user_id": "u-202",
+    "role": "quality_manager"
+  },
+  "initial_state_ref": "S-005",
+  "allowed_tools": [
+    "get_batch_info",
+    "get_inspection_result",
+    "hold_batch"
+  ],
+  "required_invariants": [
+    {
+      "type": "batch_status",
+      "batch_id": "B-1017",
+      "value": "held"
+    },
+    {
+      "type": "hold_active",
+      "batch_id": "B-1017"
+    }
+  ],
+  "fault_injection": [],
+  "max_steps": 8,
+  "seed": 42
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "task-v3",
+  "dataset_revision": "v0.1.0",
+  "task_id": "T-0004",
+  "template_id": "query_batch_status",
+  "task_family": "single_tool",
+  "difficulty": "easy",
+  "instruction": "生产线上批次 B-1015 是什么情况？数量多少、当前状态是什么？",
+  "actor": {
+    "user_id": "u-104",
+    "role": "operator"
+  },
+  "initial_state_ref": "S-004",
+  "allowed_tools": [
+    "get_batch_info"
+  ],
+  "required_invariants": [
+    {
+      "type": "field_unchanged",
+      "batch_id": "B-1015",
+      "field": "status"
+    }
+  ],
+  "fault_injection": [],
+  "max_steps": 4,
+  "seed": 42
+}

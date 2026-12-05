@@ -1,0 +1,86 @@
+{
+  "state_id": "S-006",
+  "batches": [
+    {
+      "id": "B-1021",
+      "lot": "LOT-F1",
+      "product": "Widget-A",
+      "quantity": 160,
+      "status": "inspected",
+      "version": 2
+    },
+    {
+      "id": "B-1022",
+      "lot": "LOT-F2",
+      "product": "Widget-B",
+      "quantity": 70,
+      "status": "inspected",
+      "version": 3
+    },
+    {
+      "id": "B-1023",
+      "lot": "LOT-F3",
+      "product": "Widget-C",
+      "quantity": 240,
+      "status": "received",
+      "version": 1
+    },
+    {
+      "id": "B-1024",
+      "lot": "LOT-F4",
+      "product": "Widget-A",
+      "quantity": 130,
+      "status": "reinspection_pending",
+      "version": 4
+    }
+  ],
+  "inspections": [
+    {
+      "id": "I-2018",
+      "batch_id": "B-1021",
+      "result": "uncertain",
+      "defect_rate": 0.038,
+      "inspected_at": "2026-12-04T09:00:00Z"
+    },
+    {
+      "id": "I-2019",
+      "batch_id": "B-1022",
+      "result": "fail",
+      "defect_rate": 0.095,
+      "inspected_at": "2026-12-04T09:20:00Z"
+    },
+    {
+      "id": "I-2020",
+      "batch_id": "B-1024",
+      "result": "uncertain",
+      "defect_rate": 0.055,
+      "inspected_at": "2026-12-04T08:00:00Z"
+    }
+  ],
+  "sops": [
+    {
+      "id": "SOP-01",
+      "title": "复检流程",
+      "content": "检测结果为 fail 或 uncertain 时，操作员应在批次放行前提交复检申请，填写原因并使用唯一幂等键；复检申请经质量经理确认后执行。已放行或已暂停的批次不得新建复检申请。",
+      "version": "1.0"
+    },
+    {
+      "id": "SOP-02",
+      "title": "批次暂停规范",
+      "content": "出现严重质量异常时，质量经理可暂停批次，须记录原因与幂等键。同一幂等键重复提交不得产生重复暂停记录；暂停批次须在原因消除后经质量经理批准方可放行。",
+      "version": "1.0"
+    }
+  ],
+  "reinspection_requests": [
+    {
+      "id": "R-4002",
+      "batch_id": "B-1024",
+      "reason": "尺寸抽检异常",
+      "requested_by": "u-102",
+      "status": "pending",
+      "idempotency_key": "rq-seed-006",
+      "created_at": "2026-12-04T08:30:00Z"
+    }
+  ],
+  "holds": []
+}
