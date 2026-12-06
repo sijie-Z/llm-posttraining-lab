@@ -45,3 +45,8 @@ python scripts/verifier_audit.py
 2. **Verifier 只做状态判定**：不评价自然语言回答质量（no_tool 任务只要不修改状态即通过），不惩罚被网关拒绝的越权尝试。
 3. **人工审核待完成**：M1 门禁要求的人工抽检（≥30 条判定、一致率 ≥90%）尚未由人完成；当前只有 AI 负控制审计。
 4. **无模型基线**：smoke 数字来自脚本夹具，不代表任何模型能力。
+
+## License
+
+- Code: MIT (see `LICENSE`).
+- Dataset: CC BY 4.0 (see `DATASET_CARD.md`).
