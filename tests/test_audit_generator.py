@@ -117,6 +117,10 @@ class AuditPackArtifactTests(unittest.TestCase):
             self.assertNotIn("task_id", text, name)
             for kind in EXPECTED_KINDS:
                 self.assertNotIn(kind, text, name)
+            # Hard negatives must not carry audit sentinels that give away
+            # the intended answer (e.g. ``audit-unauth`` / ``-alt`` / ``-extra``).
+            for sentinel in ("audit", "-alt", "-extra", "unauth", "scope-out"):
+                self.assertNotIn(sentinel, text.lower(), name)
             self.assertFalse(
                 [row for row in rows if row["case_id"].startswith(("A-", "B-"))],
                 name,

@@ -25,7 +25,7 @@
 1. **60 条任务**：v0.2 的 30 条模板实例复制到 v0.3；新增 22 条公开克隆 + 8 条私有克隆。
 2. **独立 train split**：12 条 train 使用新 `template_id` 与新种子，不进入 eval；切分由 `tasks/v0.3/splits.json` 显式控制，不再用哈希随机。
 3. **私有 hidden_test**：8 条任务、8 个种子、参考脚本只放 `Data/private_hidden_test/`；公开仓库只提交 `tasks/private_manifest.sha256` 哈希承诺与 `scripts/private_eval.py`。
-4. **hard negatives**：新增错误幂等键/原因、漏前置读取、越权写、范围外成功写、重复复检等构造器；`verifier_audit_v2.py` 的变异数从 147 扩到 361，全部被拒。
+4. **hard negatives**：新增错误幂等键/原因、漏前置读取、越权写、范围外成功写、重复复检等构造器；`verifier_audit_v2.py` 的变异数从 147 扩到 361，全部被拒。人工审核包的负控制参数使用业务化文本（如 `hold-2026-0199`、`质量异常需暂停`），**不含** `audit-unauth`、`audit-scope-out`、`-alt`、`-extra` 等提示词，避免审核人靠字符串识错。
 5. **双人盲审**：`make_audit_sheet.py` 生成 35 A + 25 B；`score_human_audit.py` 支持双 reviewer、Cohen's kappa、分歧仲裁与 hard-negative 分类。
 6. **统计口径修正**：35/35 的 Wilson 95% 下限为 **90.1%**；30/30 只有 88.6%，不再用 30 条声称 ≥90%。
 

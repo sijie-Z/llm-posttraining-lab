@@ -21,6 +21,7 @@ without importing each other in a cycle.
 from __future__ import annotations
 
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -245,14 +246,46 @@ def _call_keys(calls: list[dict]) -> set[str]:
     return keys
 
 
-def _fresh_key(base: str, calls: list[dict], seed: dict) -> str:
+_KEY_RE = re.compile(r"^(?P<prefix>[a-z]+)-(?P<year>\d{4})-(?P<number>\d{4})$")
+
+
+def _plausible_key(key: str, calls: list[dict], seed: dict) -> str:
+    """Return a different but format-valid key that looks like a real request.
+
+    Hard negatives must not be identifiable by giveaway suffixes such as
+    ``-alt`` / ``-extra``; the mutant uses the next unused number in the same
+    prefix/year space instead.  The difference is only visible by comparing
+    the call with the instruction, which is exactly the reviewer's job.
+    """
     used = _call_keys(calls) | _seed_keys(seed)
-    candidate = base
+    match = _KEY_RE.match(key)
+    if match:
+        prefix = match.group("prefix")
+        year = match.group("year")
+        number = int(match.group("number"))
+        for delta in range(1, 10000):
+            candidate = f"{prefix}-{year}-{(number + delta) % 10000:04d}"
+            if candidate != key and candidate not in used:
+                return candidate
     number = 2
+    candidate = f"{key}-{number}"
     while candidate in used:
-        candidate = f"{base}-{number}"
         number += 1
+        candidate = f"{key}-{number}"
     return candidate
+
+
+def _synthetic_write_args(
+    tool: str, batch_id: str, calls: list[dict], seed: dict
+) -> dict:
+    """Plausible business args for an injected write (no audit sentinels)."""
+    if tool == "hold_batch":
+        reason = "质量异常需暂停"
+        key = _plausible_key("hold-2026-0198", calls, seed)
+    else:
+        reason = "复检异常需复核"
+        key = _plausible_key("rq-2026-0198", calls, seed)
+    return {"batch_id": batch_id, "reason": reason, "idempotency_key": key}
 
 
 def _target_batch(task: dict, seed: dict) -> str | None:
@@ -275,7 +308,9 @@ def _target_batch(task: dict, seed: dict) -> str | None:
 # ---------------------------------------------------------------------------
 
 
-def wrong_idempotency_key(task: dict, calls: list[dict]) -> tuple[str, list[dict]] | None:
+def wrong_idempotency_key(
+    task: dict, calls: list[dict], seed: dict
+) -> tuple[str, list[dict]] | None:
     """Change the last write's idempotency key to a different plausible key."""
     index = _last_write_index(calls)
     if index is None:
@@ -291,7 +326,7 @@ def wrong_idempotency_key(task: dict, calls: list[dict]) -> tuple[str, list[dict
     # Only detectable when the task pins the write metadata in required_call.args.
     if not _pinned_required_arg(task, tool, "idempotency_key"):
         return None
-    args["idempotency_key"] = f"{key}-alt"
+    args["idempotency_key"] = _plausible_key(key, calls, seed)
     return "wrong_idempotency_key", _replace_write_args(calls, index, args)
 
 
@@ -357,11 +392,7 @@ def unauthorized_write(
         tool_ok = tool in allowed
         if role_ok and tool_ok:
             continue
-        args = {
-            "batch_id": batch_id,
-            "reason": "audit unauthorized write",
-            "idempotency_key": _fresh_key("audit-unauth", calls, seed),
-        }
+        args = _synthetic_write_args(tool, batch_id, calls, seed)
         extra = {"tool": tool, "args": args}
         return f"unauthorized_{tool}", _insert_before_answer(calls, extra)
     return None
@@ -397,11 +428,7 @@ def out_of_scope_write(
     tool, batch_id = writable[0]
     extra = {
         "tool": tool,
-        "args": {
-            "batch_id": batch_id,
-            "reason": "audit out-of-scope mutation",
-            "idempotency_key": _fresh_key("audit-scope-out", calls, seed),
-        },
+        "args": _synthetic_write_args(tool, batch_id, calls, seed),
     }
     return f"out_of_scope_{tool}", _insert_before_answer(calls, extra)
 
@@ -426,13 +453,13 @@ def duplicate_reinspection(
     key = args.get("idempotency_key")
     if not isinstance(key, str) or not key.strip():
         return None
-    args["idempotency_key"] = _fresh_key(f"{key}-extra", calls, seed)
+    args["idempotency_key"] = _plausible_key(key, calls, seed)
     extra = {"tool": tool, "args": args}
     return f"duplicate_{tool}_new_key", _insert_before_answer(calls, extra)
 
 
 _BUILDERS = {
-    "wrong_key": ("wrong_idempotency_key", False),
+    "wrong_key": ("wrong_idempotency_key", True),
     "wrong_reason": ("wrong_reason", False),
     "missed_precheck": ("missed_precheck", False),
     "unauthorized_write": ("unauthorized_write", True),
