@@ -158,6 +158,7 @@ def score_audit(
     *,
     reviewer: str = "anonymous",
     kind: str = "human",
+    review_note: str = "",
     min_agreement: float = 0.90,
     kill_threshold: float = 0.85,
     form_label: str = "reports/human_audit_form.csv",
@@ -239,6 +240,7 @@ def score_audit(
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "reviewer": reviewer,
         "kind": kind,
+        "review_note": review_note,
         "eligible_for_human_gate": bool(kind == "human" and gate_passed),
         "form": form_label,
         "key": key_label,
@@ -333,6 +335,10 @@ def render_markdown(result: dict) -> str:
         f"- Reviewer: {result['reviewer']}",
         f"- Cases: {result['n_cases']}; completed: {result['n_completed']}; "
         f"missing: {result['n_missing']}",
+    ]
+    if result.get("review_note"):
+        lines.append(f"- Note: {result['review_note']}")
+    lines += [
         f"- Gate calculation: **{'PASS' if gate['passed'] else 'FAIL'}** "
         f"(table A human-vs-Verifier and human-vs-expected both >= "
         f"{gate['min_agreement']:.0%}; complete form; no Verifier error)",
@@ -418,6 +424,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--reviewer", default="anonymous")
     parser.add_argument(
+        "--note",
+        default="",
+        help="short disclosure, e.g. AI-assisted confirmation or spot-check scope",
+    )
+    parser.add_argument(
         "--kind",
         choices=("human", "ai-preaudit"),
         default="human",
@@ -448,6 +459,7 @@ def main(argv: list[str] | None = None) -> int:
             key,
             reviewer=args.reviewer,
             kind=args.kind,
+            review_note=args.note,
             min_agreement=args.min_agreement,
             kill_threshold=args.kill_threshold,
             form_label=form_label,

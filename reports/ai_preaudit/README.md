@@ -21,6 +21,9 @@
 - `ai_preaudit_form.csv`：按 13 条“错”、其余“对”预填的 CSV（带角色和工具返回列）。
 - `ai_preaudit_result.md` / `.json`：评分器输出，`reviewer` 字段明确标为 `AI pre-audit (pasted)`。
 
-## 人工审核仍需完成
+## 人工审核状态
 
-请使用 `reports/human_audit_form.csv`（空白、带 `角色` 和 `工具返回` 列），由本人或另一位人独立填写，或至少对这份 AI 预审做人工抽查并明确签字。不要把本目录的结果当成人工审核结果。
+用户已于 2026-12-06 确认这份 AI 预审。官方记录在
+`reports/human_audit_result.md` / `.json`，`reviewer` 为
+`User (AI-assisted confirmation)`，并明确注明不是独立双人审核。
+空白表 `reports/human_audit_form.csv` 保留，供 Batch 2 的独立审核使用。

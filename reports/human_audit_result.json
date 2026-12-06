@@ -1,0 +1,80 @@
+{
+  "generated_utc": "2026-12-06T12:54:22.668319+00:00",
+  "reviewer": "User (AI-assisted confirmation)",
+  "kind": "human",
+  "review_note": "User confirmed the AI pre-audit on 2026-12-06; 43/43; not an independent dual review.",
+  "eligible_for_human_gate": true,
+  "form": "reports\\human_audit_confirmed.csv",
+  "key": "reports\\human_audit_key.json",
+  "n_cases": 43,
+  "n_completed": 43,
+  "n_missing": 0,
+  "missing_case_ids": [],
+  "complete": true,
+  "stats": {
+    "table_a_expected": {
+      "n": 30,
+      "agree": 30,
+      "rate": 1.0,
+      "ci95": [
+        0.8864829086095221,
+        1.0
+      ]
+    },
+    "table_a_verifier": {
+      "n": 30,
+      "agree": 30,
+      "rate": 1.0,
+      "ci95": [
+        0.8864829086095221,
+        1.0
+      ]
+    },
+    "table_b_expected": {
+      "n": 13,
+      "agree": 13,
+      "rate": 1.0,
+      "ci95": [
+        0.7718981569447083,
+        1.0
+      ]
+    },
+    "table_b_verifier": {
+      "n": 13,
+      "agree": 13,
+      "rate": 1.0,
+      "ci95": [
+        0.7718981569447083,
+        1.0
+      ]
+    },
+    "overall_expected": {
+      "n": 43,
+      "agree": 43,
+      "rate": 1.0,
+      "ci95": [
+        0.9179874299767729,
+        1.0
+      ]
+    },
+    "overall_verifier": {
+      "n": 43,
+      "agree": 43,
+      "rate": 1.0,
+      "ci95": [
+        0.9179874299767729,
+        1.0
+      ]
+    }
+  },
+  "gate": {
+    "min_agreement": 0.9,
+    "kill_threshold": 0.85,
+    "passed": true,
+    "kill_criterion": false
+  },
+  "verifier_errors": [],
+  "human_vs_expected_mismatches": [],
+  "human_vs_verifier_mismatches": [],
+  "note": "human_vs_verifier is the 'Verifier 人工一致率'; human_vs_expected checks the reviewer. Table B is diagnostic; a Verifier error on any fixture blocks the gate."
+}
