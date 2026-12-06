@@ -135,7 +135,7 @@ def main(argv: list[str] | None = None) -> int:
 
     token = load_token()
     try:
-        from huggingface_hub import HfApi
+        from huggingface_hub import CommitOperationAdd, HfApi
     except ImportError:
         print("huggingface_hub is required: python -m pip install huggingface_hub")
         return 2
@@ -149,21 +149,20 @@ def main(argv: list[str] | None = None) -> int:
     readme = ROOT / "releases" / "hf_dataset_README.md"
     readme.parent.mkdir(parents=True, exist_ok=True)
     readme.write_text(README_TEMPLATE, encoding="utf-8")
-    api.upload_file(
-        path_or_fileobj=str(readme),
-        path_in_repo="README.md",
+
+    operations = [
+        CommitOperationAdd(path_in_repo="README.md", path_or_fileobj=str(readme))
+    ]
+    for path, dest in files:
+        operations.append(
+            CommitOperationAdd(path_in_repo=dest, path_or_fileobj=str(path))
+        )
+    api.create_commit(
         repo_id=repo_id,
         repo_type="dataset",
-        commit_message="v0.1.0: dataset card",
+        operations=operations,
+        commit_message="v0.1.0: benchmark tasks, seeds, manifest and dataset card",
     )
-    for path, dest in files:
-        api.upload_file(
-            path_or_fileobj=str(path),
-            path_in_repo=dest,
-            repo_id=repo_id,
-            repo_type="dataset",
-            commit_message="v0.1.0: benchmark tasks and seeds",
-        )
     print(f"done: https://huggingface.co/datasets/{repo_id}")
     return 0
 

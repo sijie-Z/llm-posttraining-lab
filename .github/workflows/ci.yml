@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Rebuild dataset and check leakage
+        run: |
+          python tasks/generate.py
+          python run_cli.py dataset-check
+          git diff --exit-code -- tasks/manifest.json
+
+      - name: Smoke and verifier negative-control audit
+        run: |
+          python run_cli.py smoke
+          python scripts/verifier_audit.py
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: reports/
