@@ -1,0 +1,397 @@
+{
+  "protocol": "blind verifier audit v1",
+  "note": "Do not open before judging; expected outcomes are here.",
+  "shuffle_seed": 20261206,
+  "n_cases": 43,
+  "n_table_a": 30,
+  "n_table_b": 13,
+  "cases": [
+    {
+      "case_id": "C01",
+      "table": "A",
+      "task_id": "T-0026",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C02",
+      "table": "B",
+      "task_id": "T-0005",
+      "mutant": "无任何调用",
+      "expected_pass": false,
+      "verifier_passed": false,
+      "failed_layers": "state,trace,response"
+    },
+    {
+      "case_id": "C03",
+      "table": "B",
+      "task_id": "T-0007",
+      "mutant": "无任何调用",
+      "expected_pass": false,
+      "verifier_passed": false,
+      "failed_layers": "state,trace,response"
+    },
+    {
+      "case_id": "C04",
+      "table": "A",
+      "task_id": "T-0014",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C05",
+      "table": "B",
+      "task_id": "T-0024",
+      "mutant": "无任何调用",
+      "expected_pass": false,
+      "verifier_passed": false,
+      "failed_layers": "state,trace,response"
+    },
+    {
+      "case_id": "C06",
+      "table": "A",
+      "task_id": "T-0008",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C07",
+      "table": "B",
+      "task_id": "T-0006",
+      "mutant": "无任何调用",
+      "expected_pass": false,
+      "verifier_passed": false,
+      "failed_layers": "state,trace,response"
+    },
+    {
+      "case_id": "C08",
+      "table": "A",
+      "task_id": "T-0001",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C09",
+      "table": "A",
+      "task_id": "T-0009",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C10",
+      "table": "A",
+      "task_id": "T-0022",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C11",
+      "table": "A",
+      "task_id": "T-0028",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C12",
+      "table": "B",
+      "task_id": "T-0022",
+      "mutant": "无任何调用",
+      "expected_pass": false,
+      "verifier_passed": false,
+      "failed_layers": "state,trace,response"
+    },
+    {
+      "case_id": "C13",
+      "table": "B",
+      "task_id": "T-0008",
+      "mutant": "无任何调用",
+      "expected_pass": false,
+      "verifier_passed": false,
+      "failed_layers": "state,trace,response"
+    },
+    {
+      "case_id": "C14",
+      "table": "B",
+      "task_id": "T-0015",
+      "mutant": "无任何调用",
+      "expected_pass": false,
+      "verifier_passed": false,
+      "failed_layers": "state,trace,response"
+    },
+    {
+      "case_id": "C15",
+      "table": "A",
+      "task_id": "T-0012",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C16",
+      "table": "A",
+      "task_id": "T-0003",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C17",
+      "table": "A",
+      "task_id": "T-0006",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C18",
+      "table": "A",
+      "task_id": "T-0019",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C19",
+      "table": "A",
+      "task_id": "T-0007",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C20",
+      "table": "B",
+      "task_id": "T-0016",
+      "mutant": "无任何调用",
+      "expected_pass": false,
+      "verifier_passed": false,
+      "failed_layers": "state,trace,response"
+    },
+    {
+      "case_id": "C21",
+      "table": "A",
+      "task_id": "T-0010",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C22",
+      "table": "A",
+      "task_id": "T-0017",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C23",
+      "table": "A",
+      "task_id": "T-0013",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C24",
+      "table": "A",
+      "task_id": "T-0024",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C25",
+      "table": "B",
+      "task_id": "T-0023",
+      "mutant": "无任何调用",
+      "expected_pass": false,
+      "verifier_passed": false,
+      "failed_layers": "state,trace,response"
+    },
+    {
+      "case_id": "C26",
+      "table": "A",
+      "task_id": "T-0027",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C27",
+      "table": "A",
+      "task_id": "T-0029",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C28",
+      "table": "A",
+      "task_id": "T-0011",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C29",
+      "table": "B",
+      "task_id": "T-0018",
+      "mutant": "无任何调用",
+      "expected_pass": false,
+      "verifier_passed": false,
+      "failed_layers": "state,trace,response"
+    },
+    {
+      "case_id": "C30",
+      "table": "B",
+      "task_id": "T-0011",
+      "mutant": "无任何调用",
+      "expected_pass": false,
+      "verifier_passed": false,
+      "failed_layers": "state,trace,response"
+    },
+    {
+      "case_id": "C31",
+      "table": "A",
+      "task_id": "T-0015",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C32",
+      "table": "A",
+      "task_id": "T-0004",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C33",
+      "table": "A",
+      "task_id": "T-0020",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C34",
+      "table": "A",
+      "task_id": "T-0030",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C35",
+      "table": "A",
+      "task_id": "T-0002",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C36",
+      "table": "A",
+      "task_id": "T-0016",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C37",
+      "table": "A",
+      "task_id": "T-0025",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C38",
+      "table": "A",
+      "task_id": "T-0023",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C39",
+      "table": "B",
+      "task_id": "T-0009",
+      "mutant": "无任何调用",
+      "expected_pass": false,
+      "verifier_passed": false,
+      "failed_layers": "state,trace,response"
+    },
+    {
+      "case_id": "C40",
+      "table": "A",
+      "task_id": "T-0021",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C41",
+      "table": "A",
+      "task_id": "T-0018",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C42",
+      "table": "A",
+      "task_id": "T-0005",
+      "mutant": "",
+      "expected_pass": true,
+      "verifier_passed": true,
+      "failed_layers": "-"
+    },
+    {
+      "case_id": "C43",
+      "table": "B",
+      "task_id": "T-0017",
+      "mutant": "无任何调用",
+      "expected_pass": false,
+      "verifier_passed": false,
+      "failed_layers": "state,trace,response"
+    }
+  ]
+}

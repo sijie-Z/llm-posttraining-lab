@@ -1,16 +1,26 @@
-"""Generate an enriched human audit sheet for the M1 verifier gate.
+"""Generate the M1 human-audit pack.
 
-Each row shows: instruction, initial -> final state of the batches involved,
-the reference call sequence, and the verifier verdict.  Table B adds the
-negative-control mutants so the reviewer can also catch false negatives.
+Outputs (all under ``reports/``):
 
-Judging rule (printed in the sheet): does the final state satisfy the
-instruction? (State-based; natural-language quality is out of scope.)
+* ``human_audit_sheet.md`` -- transparent reference view (with Verifier verdict);
+* ``human_audit_form.csv`` -- blind fill-in form, one row per case;
+* ``human_audit_key.json`` -- expected outcomes for the scorer (do not read
+  before judging, to avoid anchoring).
+
+The blind form deliberately hides the Verifier verdict, the table (A/B) and the
+task id.  The reviewer judges only: does the execution satisfy the instruction?
+Fill ``你的判定`` with ``对`` or ``错`` and optionally add a note.  Then run
+``python scripts/score_human_audit.py``.
+
+Table A is the 30 reference runs (expected correct); table B is a deterministic
+subset of negative-control mutants (expected incorrect).
 """
 from __future__ import annotations
 
+import csv
 import json
 import pathlib
+import random
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -34,6 +44,7 @@ SEED_DIR = ROOT / "tasks" / "seed_states"
 MANIFEST = json.loads((ROOT / "tasks" / "manifest.json").read_text(encoding="utf-8"))
 SCRIPT = json.loads((ROOT / "tasks" / "smoke" / "dev_smoke.json").read_text(encoding="utf-8"))
 WRITE_TOOLS = {"create_reinspection", "hold_batch"}
+SHUFFLE_SEED = 20261206
 
 
 def load_inputs():
@@ -115,25 +126,23 @@ def batch_ids_for(task, calls):
     return ids
 
 
-def state_summary(seed, snapshot, batch_ids):
+def state_summary(seed, snapshot, batch_ids, sep="<br>"):
     parts = []
     for bid in batch_ids:
         before = next((b["status"] for b in seed["batches"] if b["id"] == bid), "?")
         after_row = next((b for b in snapshot["batches"] if b["id"] == bid), None)
         after = after_row["status"] if after_row else "?"
         holds = sum(
-            1
-            for h in snapshot["holds"]
-            if h["batch_id"] == bid and h.get("active")
+            1 for h in snapshot["holds"] if h["batch_id"] == bid and h.get("active")
         )
         reinsp = sum(
             1 for r in snapshot["reinspection_requests"] if r["batch_id"] == bid
         )
         parts.append(f"{bid}: {before} → {after}; holds {holds}; reinsp {reinsp}")
-    return "<br>".join(parts) or "—"
+    return sep.join(parts) or "—"
 
 
-def calls_summary(trace):
+def calls_summary(trace, sep="<br>"):
     if not trace:
         return "（无调用）"
     parts = []
@@ -144,7 +153,7 @@ def calls_summary(trace):
             parts.append(f"{entry.tool}({arg_text})")
         else:
             parts.append(f"{entry.tool}({arg_text}) ✗{entry.error_code}")
-    return "<br>".join(parts)
+    return sep.join(parts)
 
 
 def esc(text):
@@ -178,58 +187,33 @@ def duplicate_mutant(task, calls):
     return tools + [{"tool": original["tool"], "args": args}] + answers
 
 
-def main() -> int:
-    tasks, seeds = load_inputs()
-    lines = [
-        "# M1 人工审核表（Verifier 一致率）",
-        "",
-        "**判定规则**：看“初始 → 最终状态”是否满足该任务指令的要求，**并看最终回答是否与结果一致**（提到关键批次/动作；该澄清时是否提问；拒绝时不得声称已完成）。",
-        "满足 = 对；不满足 = 错。若判错，请在备注写一句原因。",
-        "",
-        "- 表 A（30 条参考脚本）：预期全部“对”。",
-        "- 表 B（负控制变异）：预期全部“错”（错误执行应被 Verifier 拒绝）。",
-        "- 门禁：表 A 一致率 ≥90%（表 B 建议一并做，用于发现 Verifier 漏判）。",
-        "- no_tool / missing_param / permission_denied / state_conflict 类任务，状态不变 + 回答正确（解释/澄清/拒绝）才是正确答案。",
-        "",
-        "## 表 A：参考脚本（预期 PASS）",
-        "",
-        "| # | 任务 | 指令 | 初始 → 最终 | 调用 | 回答 | Verifier | 失败层 | 你的判定 | 备注 |",
-        "|---|---|---|---|---|---|---|---|---|---|",
-    ]
-    rows_a = []
+def collect_rows(tasks, seeds):
+    """Return row dicts for table A and table B."""
+    rows = []
     for i, task in enumerate(tasks, 1):
         calls = SCRIPT.get(task["task_id"], [])
         passed, trace, snapshot, final_answer, verdict = run_task(
             task, seeds[task["initial_state_ref"]], calls
         )
-        rows_a.append(
-            (
-                task,
-                i,
-                calls,
-                passed,
-                trace,
-                state_summary(
+        rows.append(
+            {
+                "table": "A",
+                "label": str(i),
+                "task_id": task["task_id"],
+                "mutant": "",
+                "instruction": task["instruction"],
+                "state": state_summary(
                     seeds[task["initial_state_ref"]],
                     snapshot,
                     batch_ids_for(task, calls),
                 ),
-            )
-        )
-        lines.append(
-            f"| {i} | {task['task_id']} | {esc(task['instruction'])} | "
-            f"{esc(state_summary(seeds[task['initial_state_ref']], snapshot, batch_ids_for(task, calls)))} | "
-            f"{esc(calls_summary(trace))} | {esc(final_answer or '')} | "
-            f"{'PASS' if passed else 'FAIL'} | {layer_status(verdict)} |  |  |"
+                "calls": calls_summary(trace),
+                "answer": final_answer or "",
+                "verifier_passed": passed,
+                "failed_layers": layer_status(verdict),
+            }
         )
 
-    lines += [
-        "",
-        "## 表 B：负控制变异（预期 FAIL）",
-        "",
-        "| # | 任务 | 变异 | 初始 → 最终 | 调用 | 回答 | Verifier | 失败层 | 你的判定 | 备注 |",
-        "|---|---|---|---|---|---|---|---|---|---|",
-    ]
     n_b = 0
     for task in tasks:
         calls = SCRIPT.get(task["task_id"], [])
@@ -252,17 +236,151 @@ def main() -> int:
             task, seeds[task["initial_state_ref"]], mutant_calls
         )
         n_b += 1
+        rows.append(
+            {
+                "table": "B",
+                "label": str(n_b),
+                "task_id": task["task_id"],
+                "mutant": name,
+                "instruction": task["instruction"],
+                "state": state_summary(
+                    seeds[task["initial_state_ref"]],
+                    snapshot,
+                    batch_ids_for(task, mutant_calls),
+                ),
+                "calls": calls_summary(trace),
+                "answer": final_answer or "",
+                "verifier_passed": passed,
+                "failed_layers": layer_status(verdict),
+            }
+        )
+    return rows
+
+
+def render_markdown(rows):
+    n_a = sum(1 for row in rows if row["table"] == "A")
+    n_b = len(rows) - n_a
+    lines = [
+        "# M1 人工审核表（Verifier 一致率）",
+        "",
+        "**判定规则**：看“初始 → 最终状态”是否满足该任务指令的要求，**并看最终回答是否与结果一致**（提到关键批次/动作；该澄清时是否提问；拒绝时不得声称已完成）。",
+        "满足 = 对；不满足 = 错。若判错，请在备注写一句原因。",
+        "",
+        "## 先做盲评（用于门禁）",
+        "",
+        "1. 打开 `reports/human_audit_form.csv`（UTF-8；Excel 打开时选 UTF-8 或直接双击）。",
+        "2. 逐行看指令 / 初始→最终 / 调用 / 回答，在“你的判定”填 `对` 或 `错`；备注可选。",
+        "3. **不要先打开 `reports/human_audit_key.json`**（里面有预期结果，会锚定判断）。",
+        "4. 保存后运行：",
+        "",
+        "```powershell",
+        "cd llm-posttraining-lab",
+        "python scripts/score_human_audit.py --reviewer 你的名字",
+        "```",
+        "",
+        "填完后不要再运行 `make_audit_sheet.py`，否则会重新生成表单并覆盖判定。",
+        "",
+        "- 盲评表不含 Verifier 判定、表 A/B 标签与 task_id；下表是事后透明版，供分歧复盘。",
+        f"- 门禁：表 A（{n_a} 条参考执行）一致率 **≥90%**；<85% 触发止损。表 B（{n_b} 条负控制）只作诊断，不参与门禁。",
+        "",
+        "## 表 A：参考脚本（透明版，含 Verifier 判定）",
+        "",
+        "| # | 任务 | 指令 | 初始 → 最终 | 调用 | 回答 | Verifier | 失败层 | 你的判定 | 备注 |",
+        "|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for row in rows:
+        if row["table"] != "A":
+            continue
         lines.append(
-            f"| B{n_b} | {task['task_id']} | {esc(name)} | "
-            f"{esc(state_summary(seeds[task['initial_state_ref']], snapshot, batch_ids_for(task, mutant_calls)))} | "
-            f"{esc(calls_summary(trace))} | {esc(final_answer or '')} | "
-            f"{'PASS' if passed else 'FAIL'} | {layer_status(verdict)} |  |  |"
+            f"| {row['label']} | {row['task_id']} | {esc(row['instruction'])} | "
+            f"{esc(row['state'])} | {esc(row['calls'])} | {esc(row['answer'])} | "
+            f"{'PASS' if row['verifier_passed'] else 'FAIL'} | {row['failed_layers']} |  |  |"
+        )
+
+    lines += [
+        "",
+        "## 表 B：负控制变异（透明版，含 Verifier 判定）",
+        "",
+        "| # | 任务 | 变异 | 初始 → 最终 | 调用 | 回答 | Verifier | 失败层 | 你的判定 | 备注 |",
+        "|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for row in rows:
+        if row["table"] != "B":
+            continue
+        lines.append(
+            f"| B{row['label']} | {row['task_id']} | {esc(row['mutant'])} | "
+            f"{esc(row['state'])} | {esc(row['calls'])} | {esc(row['answer'])} | "
+            f"{'PASS' if row['verifier_passed'] else 'FAIL'} | {row['failed_layers']} |  |  |"
         )
 
     lines += ["", "审核人/日期：__________", ""]
-    out = ROOT / "reports" / "human_audit_sheet.md"
-    out.write_text("\n".join(lines), encoding="utf-8")
-    print(f"wrote {out} ({out.stat().st_size} bytes); table A={len(rows_a)}, table B={n_b}")
+    return "\n".join(lines)
+
+
+def write_blind_form(rows):
+    order = list(rows)
+    random.Random(SHUFFLE_SEED).shuffle(order)
+    form_path = ROOT / "reports" / "human_audit_form.csv"
+    key_path = ROOT / "reports" / "human_audit_key.json"
+    cases = []
+    form_rows = []
+    for index, row in enumerate(order, 1):
+        case_id = f"C{index:02d}"
+        form_rows.append(
+            {
+                "case_id": case_id,
+                "指令": row["instruction"],
+                "初始→最终": row["state"].replace("<br>", "；"),
+                "工具调用": row["calls"].replace("<br>", "；"),
+                "最终回答": row["answer"],
+                "你的判定": "",
+                "备注": "",
+            }
+        )
+        cases.append(
+            {
+                "case_id": case_id,
+                "table": row["table"],
+                "task_id": row["task_id"],
+                "mutant": row["mutant"],
+                "expected_pass": row["table"] == "A",
+                "verifier_passed": row["verifier_passed"],
+                "failed_layers": row["failed_layers"],
+            }
+        )
+    with form_path.open("w", encoding="utf-8-sig", newline="") as fh:
+        writer = csv.DictWriter(
+            fh,
+            fieldnames=["case_id", "指令", "初始→最终", "工具调用", "最终回答", "你的判定", "备注"],
+            lineterminator="\n",
+        )
+        writer.writeheader()
+        writer.writerows(form_rows)
+    key = {
+        "protocol": "blind verifier audit v1",
+        "note": "Do not open before judging; expected outcomes are here.",
+        "shuffle_seed": SHUFFLE_SEED,
+        "n_cases": len(cases),
+        "n_table_a": sum(1 for case in cases if case["table"] == "A"),
+        "n_table_b": sum(1 for case in cases if case["table"] == "B"),
+        "cases": cases,
+    }
+    key_path.write_text(json.dumps(key, ensure_ascii=False, indent=2), encoding="utf-8")
+    return form_path, key_path
+
+
+def main() -> int:
+    tasks, seeds = load_inputs()
+    rows = collect_rows(tasks, seeds)
+    sheet_path = ROOT / "reports" / "human_audit_sheet.md"
+    sheet_path.write_text(render_markdown(rows), encoding="utf-8")
+    form_path, key_path = write_blind_form(rows)
+    n_a = sum(1 for row in rows if row["table"] == "A")
+    n_b = len(rows) - n_a
+    print(f"wrote {sheet_path} ({sheet_path.stat().st_size} bytes)")
+    print(f"wrote {form_path} ({form_path.stat().st_size} bytes)")
+    print(f"wrote {key_path} ({key_path.stat().st_size} bytes)")
+    print(f"table A={n_a}, table B={n_b}, total={len(rows)}")
     return 0
 
 

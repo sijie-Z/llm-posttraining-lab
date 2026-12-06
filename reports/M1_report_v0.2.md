@@ -8,7 +8,7 @@
 
 | 项目 | 结果 | 证据 |
 |---|---|---|
-| 单元测试 | **156 / 156 通过** | `python -m unittest discover -s tests -v` |
+| 单元测试 | **166 / 166 通过** | `python -m unittest discover -s tests -v` |
 | 任务集 | **30 条**，9 个 task_family 全覆盖（每个 ≥2） | `tasks/v0.2/`、`tasks/manifest.json` |
 | 种子状态 | **10 个**（40 批次、20 条中文 SOP） | `tasks/seed_states/` |
 | 切分 | dev=6 / validation=12 / hidden_test=5 / generalization=7 | `tasks/manifest.json` |
@@ -17,7 +17,7 @@
 | Verifier 负控制 v2 | 参考脚本 **30/30 通过**；适用变异 **147/147 被拒绝**；蜕变用例 **9/9 通过** | `reports/verifier_audit_v2.*` |
 | 云端 CI | GitHub Actions `ci`（push 自动跑） | 见仓库 badge |
 | CU 消耗 | **0**（未使用 Colab，未调用任何 API） | — |
-| 人工 Verifier 审核 | **未完成（待用户）** | `reports/human_audit_sheet.md` |
+| 人工 Verifier 审核 | **未完成（工具已就绪，待人工填写）** | `reports/human_audit_form.csv`、`reports/human_audit_result.*` |
 
 ## 2. v0.2 改了什么（相对 v0.1）
 
@@ -111,7 +111,7 @@
 1. **样本量小**：30 条任务，dev 仅 6 条；不能支撑能力结论。M2 门禁要求先扩到 200–300 条独立评测任务。
 2. **hidden_test 不是秘密**：v0.2 全部任务公开；私有隐藏集从 Batch 2 开始。
 3. **回答评分是确定性的**：只查非空、关键事实、澄清提问、拒绝措辞；rubric 是子串匹配，不解析否定语义，也不评价推理质量与细微事实错误。LLM Judge 属于 v1，且不替代确定性门禁。
-4. **人工审核未完成**：Batch 2 目标 60 条、双人独立、一致率 ≥90%；当前只有负控制审计。
+4. **人工审核未完成**：审核材料已生成（`human_audit_form.csv` 盲评 + `human_audit_sheet.md` 透明版 + `score_human_audit.py` 评分），但还没有人工判定结果。Batch 2 目标 60 条、双人独立、一致率 ≥90%。
 5. **无模型基线**：smoke 数字来自脚本夹具，不代表任何模型能力。
 6. **单轮、5 工具**：没有多轮用户模拟器、没有 ask_user；Batch 3 再做。
 7. **没有真实训练结果**：项目定位应写成“Agent 评测与后训练工程”，不能暗示已完成 SFT/DPO/GRPO。
@@ -125,6 +125,8 @@ python tasks/generate.py
 python run_cli.py smoke
 python run_cli.py dataset-check
 python scripts/verifier_audit_v2.py
+python scripts/make_audit_sheet.py
+python scripts/score_human_audit.py --reviewer 你的名字
 ```
 
 ## 8. 下一步（Batch 2/3）

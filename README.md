@@ -32,13 +32,15 @@ python scripts/verifier_audit_v2.py
 - `tasks/v0.2/`：任务集（schema：task-v3，`dataset_revision=v0.2.0`）
 - `tasks/generate.py`：按 template_id 生成 split、manifest 与泄漏检查
 - `scripts/verifier_audit_v2.py`：分层负控制审计（状态 / trace / 安全 / 回答 / 审计 + 蜕变用例）
+- `scripts/make_audit_sheet.py`：生成人工审核材料（透明表 + 盲评 CSV + 评分 key）
+- `scripts/score_human_audit.py`：读取填好的盲评 CSV，计算一致率、Wilson CI 与门禁
 - `notebooks/colab_m1_smoke.ipynb`：Colab 冒烟 notebook（跑完即断开）
 - `tests/`：unittest
 - `reports/`：评测输出（JSON + Markdown）
 
 ## v0.2 验收（M1）
 
-- 单元测试 156 个全部通过
+- 单元测试 166 个全部通过
 - 任务 30 条，覆盖 9 个 task_family（每个 ≥2 条）；10 个种子状态
 - `generate.py` 重建 manifest 且泄漏检查 0 违规；manifest 额外做结构检查
 - StubPolicy 在 dev split 跑通并产出 `reports/smoke_report.*`
@@ -50,11 +52,20 @@ python scripts/verifier_audit_v2.py
   - efficiency：只作诊断，不参与通过判定
 - 负控制审计 v2：参考脚本 30/30 通过；147 个适用变异全部被拒绝；9 个蜕变用例全部通过
 
+## 人工审核（M1 门禁）
+
+1. 生成审核材料：`python scripts/make_audit_sheet.py`（填完后不要重跑，否则会覆盖判定）
+2. 打开 `reports/human_audit_form.csv`，逐行填“你的判定”（`对` / `错`）；不要先看 `reports/human_audit_key.json`。
+3. 保存后运行：`python scripts/score_human_audit.py --reviewer 你的名字`
+4. 结果写入 `reports/human_audit_result.md` / `.json`；表 A 一致率 ≥90% 才通过，<85% 触发止损。
+
+盲评表隐藏了 Verifier 判定、表 A/B 标签和 task_id；`reports/human_audit_sheet.md` 是事后透明版，用于复盘分歧。表 B（负控制）只作诊断，但 Verifier 在任一 fixture 上判错都会阻止门禁通过。
+
 ## v0.2 已知限制（如实声明）
 
 1. **hidden_test 不是秘密**：v0.2 全部任务公开，`hidden_test` 只是约定性留出 split；真正的私有隐藏集从 Batch 2（v1）开始。
 2. **回答评分是确定性的**：只检查非空、关键事实、是否提问、是否错误声称完成；rubric 是子串匹配，不解析否定语义，也不评价措辞、推理质量或事实的细微错误。LLM Judge 属于 v1，且不会替代确定性门禁。
-3. **人工审核待完成**：M1 门禁要求的人工抽检（Batch 2 目标 60 条、双人独立、一致率 ≥90%）尚未由人完成；当前只有负控制审计。
+3. **人工审核待完成**：审核表、盲评 CSV 与评分脚本已就绪；需要人工填写 43 条判定（30 条参考 + 13 条负控制）。Batch 2 目标 60 条、双人独立、一致率 ≥90%；当前还没有人工结果。
 4. **无模型基线**：smoke 数字来自脚本夹具，不代表任何模型能力。
 5. **样本量小**：30 条任务不能支撑能力结论；M2 的训练门禁要求先扩到 200–300 条独立评测任务。
 6. **单轮、5 工具**：没有多轮用户模拟器、没有 ask_user；这些是 Batch 3 的工作。
