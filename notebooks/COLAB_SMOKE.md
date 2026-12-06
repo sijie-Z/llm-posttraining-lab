@@ -20,7 +20,7 @@
 
 ## 2. 代码从哪里来
 
-- notebook 的第 3 个代码单元格会自动下载：
+- notebook 的第 2 个代码单元格（显示 `downloading:` 的那个）会自动下载：
   `https://github.com/sijie-Z/llm-posttraining-lab/archive/refs/tags/v0.2.1.zip`
   然后解压到 `/content/llm-posttraining-lab`。
 - 如果 GitHub 下载失败，手动把 `llm-posttraining-lab-v0.2.1.zip` 上传到 `/content`（左侧文件夹图标 → 上传），再重跑该单元格；它会优先用你上传的 zip。
@@ -77,7 +77,7 @@ runtime.unassign()
 
 ## 常见问题
 
-- `HTTP Error 404`：tag `v0.2.1` 还没发布，或 GitHub 暂时不可达；手动上传 `llm-posttraining-lab-v0.2.1.zip` 到 `/content` 后重跑第 3 个单元格。
+- `HTTP Error 404`：tag `v0.2.1` 还没发布，或 GitHub 暂时不可达；手动上传 `llm-posttraining-lab-v0.2.1.zip` 到 `/content` 后重跑第 2 个代码单元格。
 - `ModuleNotFoundError`：确认在 `/content/llm-posttraining-lab` 下运行；notebook 的 bash 单元格已 `cd`。
 - `nvidia-smi: command not found`：CPU 运行时；本项目不需要 GPU，继续。
 - Drive 授权弹窗：按提示允许；只读写你自己的 Drive。
