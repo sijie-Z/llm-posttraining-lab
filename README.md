@@ -4,6 +4,8 @@
 
 Dataset on Hugging Face: https://huggingface.co/datasets/sijieZ/llm-posttraining-benchmark-v0.2
 
+Colab smoke (one click): https://colab.research.google.com/github/sijie-Z/llm-posttraining-lab/blob/main/notebooks/colab_m1_smoke.ipynb
+
 本仓库实现 v2.0 方案 M0–M1 的最小可运行闭环：**多工具业务模拟器 + 分层确定性 Verifier + 评测 Harness**。
 v0.2 的重点不是“再做一个微调 demo”，而是把评分从“只看最终状态”升级到**状态 / 工具调用 / 安全 / 回答**四层。不训练模型、不接 UI。
 v0.2.1 是代码层修复：堵住“对任务未提及批次的多余合法写”和“rubric 存在但回答为空”两个漏洞，并让策略耗尽步数时必须报 HG1。

@@ -2,31 +2,29 @@
 
 目标：在 Google Colab（云端）跑 167 个单元测试、30 条任务生成、smoke 评测、dataset-check、147 个负控制变异、审核材料生成；把报告保存到 Google Drive；不训练模型，CU≈0。
 
-## 0. 准备
+## 0. 一分钟版
 
-- 文件：`llm-posttraining-lab-v0.2.1.zip`（与同目录的 `.sha256` 一起）。
-- 不需要本地 Python/GPU；所有执行都在 Colab 云端。
-- 本项目只用 Python 标准库，**不要在 Colab 里 `pip install` 任何东西**。
+1. 直接点这个链接打开 notebook：
+   https://colab.research.google.com/github/sijie-Z/llm-posttraining-lab/blob/main/notebooks/colab_m1_smoke.ipynb
+2. `Runtime → Run all`。
+3. 看到 `reports saved to: /content/drive/MyDrive/AI_Forge/runs/<timestamp>/` 后，`Runtime → Disconnect and delete runtime`。
+
+**不需要手动上传 zip。** notebook 会自动从 GitHub tag `v0.2.1` 下载代码。
 
 ## 1. 打开 Colab
 
-1. 打开 https://colab.research.google.com/
-2. 新建 notebook，或 `File → Upload notebook` 上传 `notebooks/colab_m1_smoke.ipynb`。
-3. `运行时 → 更改运行时类型 → T4 GPU`（可选；CPU 也能跑）。
-   - 说明：本项目不使用 GPU；选 GPU 只是为了满足“云端 GPU 环境”的要求。没有 GPU 配额时选 CPU 也可。
+- 推荐：直接点上面的链接；这是 GitHub 上的 notebook，Colab 会直接打开。
+- 如果链接打不开：打开 https://colab.research.google.com/ → `文件 → 上传笔记本` → 选择 `notebooks/colab_m1_smoke.ipynb`。
+- `运行时 → 更改运行时类型 → T4 GPU`（可选；CPU 也能跑）。
+  - 说明：本项目不使用 GPU；选 GPU 只是为了满足“云端 GPU 环境”的要求。没有 GPU 配额时选 CPU 也可。
 
-## 2. 上传 zip
+## 2. 代码从哪里来
 
-1. 左侧文件图标 → 上传 → 选择 `llm-posttraining-lab-v0.2.1.zip`。
-2. 确认文件在 `/content/llm-posttraining-lab-v0.2.1.zip`。
-3. 或在代码单元格运行：
-
-```python
-from google.colab import files
-files.upload()
-```
-
-然后运行 notebook 的第 3 个代码单元格；它会校验文件名含 `v0.2.1`。
+- notebook 的第 3 个代码单元格会自动下载：
+  `https://github.com/sijie-Z/llm-posttraining-lab/archive/refs/tags/v0.2.1.zip`
+  然后解压到 `/content/llm-posttraining-lab`。
+- 如果 GitHub 下载失败，手动把 `llm-posttraining-lab-v0.2.1.zip` 上传到 `/content`（左侧文件夹图标 → 上传），再重跑该单元格；它会优先用你上传的 zip。
+- 本项目只用 Python 标准库，**不要在 Colab 里 `pip install` 任何东西**。
 
 ## 3. 运行
 
@@ -79,7 +77,7 @@ runtime.unassign()
 
 ## 常见问题
 
-- `assert zips`：zip 没上传到 `/content`，或文件名不是 `llm-posttraining-lab-v0.2.1.zip`。
+- `HTTP Error 404`：tag `v0.2.1` 还没发布，或 GitHub 暂时不可达；手动上传 `llm-posttraining-lab-v0.2.1.zip` 到 `/content` 后重跑第 3 个单元格。
 - `ModuleNotFoundError`：确认在 `/content/llm-posttraining-lab` 下运行；notebook 的 bash 单元格已 `cd`。
 - `nvidia-smi: command not found`：CPU 运行时；本项目不需要 GPU，继续。
 - Drive 授权弹窗：按提示允许；只读写你自己的 Drive。
