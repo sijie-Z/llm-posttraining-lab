@@ -11,7 +11,7 @@ VERSION = "0.2.1"
 
 INCLUDE = ["SPEC.md", "README.md", "PUBLISH.md", "DATASET_CARD.md", "pyproject.toml", "run_cli.py", ".gitignore", ".gitattributes"]
 INCLUDE_DIRS = ["src", "tests", "tasks", "scripts", "notebooks", "reports"]
-EXCLUDE_PARTS = {".cache", "__pycache__", ".git", "checkpoints", "outputs", "runs", "wandb", "releases", ".venv"}
+EXCLUDE_PARTS = {".cache", "__pycache__", ".git", "checkpoints", "outputs", "runs", "wandb", "releases", ".venv", "tmp"}
 
 
 def iter_files() -> list[Path]:

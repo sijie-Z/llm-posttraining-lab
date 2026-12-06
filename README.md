@@ -35,6 +35,7 @@ python scripts/verifier_audit_v2.py
 - `scripts/make_audit_sheet.py`：生成人工审核材料（透明表 + 盲评 CSV + 评分 key）
 - `scripts/score_human_audit.py`：读取填好的盲评 CSV，计算一致率、Wilson CI 与门禁
 - `notebooks/colab_m1_smoke.ipynb`：Colab 冒烟 notebook（跑完即断开）
+- `notebooks/COLAB_SMOKE.md`：Colab 冒烟逐步说明（上传 zip、保存 Drive、断开）
 - `tests/`：unittest
 - `reports/`：评测输出（JSON + Markdown）
 
