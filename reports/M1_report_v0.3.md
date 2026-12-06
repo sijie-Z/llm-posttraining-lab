@@ -1,7 +1,7 @@
 # M1 报告 v0.3.0 — Batch 2 数据扩展与审核工具
 
-日期：2026-12-06
-仓库：`llm-posttraining-lab`（SPEC v0.3.0；公开数据集 `dataset_revision=v0.3.0`）
+日期：2026-12-06（工具更新 2026-12-07）
+仓库：`llm-posttraining-lab`（SPEC v0.3.0；公开数据集 `dataset_revision=v0.3.0`；代码/审核工具 v0.3.1）
 状态：**数据/评测/审核工具已实现并通过自测；双人人工审核待完成；无模型训练**
 
 ## 1. 结论摘要
