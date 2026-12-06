@@ -1,5 +1,9 @@
 # LLM Post-training Lab（v0 最小闭环）
 
+[![ci](https://github.com/sijie-Z/llm-posttraining-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/sijie-Z/llm-posttraining-lab/actions/workflows/ci.yml)
+
+Dataset on Hugging Face: https://huggingface.co/datasets/sijieZ/llm-posttraining-benchmark-v0.1
+
 本仓库实现 v2.0 方案 M0–M1 的最小可运行闭环：**多工具业务模拟器 + 确定性 Verifier + 评测 Harness**。
 不训练模型、不接 UI；先证明"环境可运行、评分器可信"。
 
