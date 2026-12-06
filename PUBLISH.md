@@ -1,7 +1,13 @@
 # 发布指南（GitHub / Hugging Face）
 
-当前状态（2026-12-06）：本机 GitHub CLI 未登录、Hugging Face 无 token，因此**尚未上传**。
-本文件给出登录后的一键发布步骤；所有产物先打包在 `releases/`。
+当前状态（2026-12-06）：**已发布**
+
+- GitHub：https://github.com/sijie-Z/llm-posttraining-lab （public；CI 已通过）
+- Hugging Face 数据集：https://huggingface.co/datasets/sijieZ/llm-posttraining-benchmark-v0.1 （public，44 文件）
+- 云端执行：GitHub Actions `ci` 在每次 push 时自动跑测试/评测；`publish-hf-dataset` 可手动重发（`HF_TOKEN` 已存入仓库 Secret）。
+- 本地不再承担测试/评测计算；训练在 Colab。
+
+本文件保留为重新发布/迁移时的步骤。
 
 ## 0. 每次发布前
 
