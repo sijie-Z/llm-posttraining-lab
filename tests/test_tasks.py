@@ -17,19 +17,21 @@ for search_path in (SRC_DIR, TASKS_PARENT):
 import generate  # noqa: E402
 from ailab import interfaces, schema  # noqa: E402
 
-EXPECTED_TASK_COUNT = 30
-EXPECTED_TASK_IDS = [f"T-{number:04d}" for number in range(1, 31)]
-EXPECTED_SEED_IDS = [f"S-{number:03d}" for number in range(1, 11)]
+EXPECTED_TASK_COUNT = 52
+EXPECTED_TASK_IDS = [f"T-{number:04d}" for number in range(1, 53)]
+EXPECTED_SEED_IDS = [f"S-{number:03d}" for number in range(1, 11)] + [
+    f"S-{number:03d}" for number in range(101, 111)
+]
 EXPECTED_FAMILY_COUNTS = {
-    "single_tool": 4,
-    "ordered_dependency": 4,
-    "conditional_branch": 3,
-    "missing_param": 3,
-    "tool_fault": 4,
-    "permission_denied": 3,
-    "idempotency": 3,
-    "state_conflict": 3,
-    "no_tool": 3,
+    "single_tool": 8,
+    "ordered_dependency": 7,
+    "conditional_branch": 5,
+    "missing_param": 5,
+    "tool_fault": 6,
+    "permission_denied": 5,
+    "idempotency": 5,
+    "state_conflict": 5,
+    "no_tool": 6,
 }
 INSPECTION_RESULTS = {"pass", "fail", "uncertain"}
 
@@ -69,7 +71,7 @@ class TaskSetTests(unittest.TestCase):
             task = schema.load_task(path)
             self.assertEqual(task.to_dict(), data)
             self.assertEqual(task.schema_version, "task-v3")
-            self.assertEqual(task.dataset_revision, "v0.2.0")
+            self.assertEqual(task.dataset_revision, "v0.3.0")
             self.assertIn(task.task_family, schema.TASK_FAMILIES)
             self.assertIn(task.difficulty, schema.DIFFICULTIES)
             self.assertIn(task.actor["role"], schema.ROLES)
@@ -87,7 +89,7 @@ class TaskSetTests(unittest.TestCase):
         self.assertEqual(dict(counts), EXPECTED_FAMILY_COUNTS)
         for family in schema.TASK_FAMILIES:
             self.assertGreaterEqual(
-                counts[family], 2, f"family '{family}' must have at least 2 tasks"
+                counts[family], 4, f"family '{family}' must have at least 4 tasks"
             )
 
     def test_idempotency_instructions_and_scripts(self) -> None:
@@ -143,7 +145,7 @@ class TaskSetTests(unittest.TestCase):
 
     # ------------------------------------------------------------------ seeds
     def test_seed_states_structure_and_coverage(self) -> None:
-        self.assertTrue(8 <= len(self.seeds) <= 10)
+        self.assertTrue(15 <= len(self.seeds) <= 25)
         self.assertEqual(list(self.seeds), EXPECTED_SEED_IDS)
 
         status_counts: Counter = Counter()
@@ -217,7 +219,7 @@ class TaskSetTests(unittest.TestCase):
     def test_manifest_matches_rebuilt_manifest(self) -> None:
         rebuilt = generate.build_manifest(self.tasks)
         self.assertEqual(self.manifest, rebuilt)
-        self.assertEqual(self.manifest["dataset_revision"], "v0.2.0")
+        self.assertEqual(self.manifest["dataset_revision"], "v0.3.0")
         entries = self.manifest["tasks"]
         self.assertEqual(len(entries), EXPECTED_TASK_COUNT)
         self.assertEqual(

@@ -21,25 +21,31 @@ from collections import Counter, defaultdict
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
-from ailab.executor import Executor  # noqa: E402
 from ailab.checks import scope_batch_ids  # noqa: E402
-from ailab.interfaces import (  # noqa: E402
-    TOOL_SCHEMAS,
-    FinalAnswer,
-    Observation,
-    ToolCall,
-    TraceEntry,
-)
-from ailab.policies import StubPolicy  # noqa: E402
+from ailab.interfaces import TraceEntry  # noqa: E402
 from ailab.schema import load_seed_state, validate_task  # noqa: E402
-from ailab.store import Store  # noqa: E402
 from ailab.verifier import verify  # noqa: E402
 
-TASKS_DIR = ROOT / "tasks" / "v0.2"
-SEED_DIR = ROOT / "tasks" / "seed_states"
+from audit_mutants import (  # noqa: E402
+    KIND_CATEGORY,
+    negative_candidates,
+    run_task,
+)
+
+# v0.3 layout with a v0.2 development fallback.
+_V03 = ROOT / "tasks" / "v0.3"
+_TASKS_V02 = ROOT / "tasks" / "v0.2"
+_SEEDS_V03 = _V03 / "seeds"
+_SEEDS_V02 = ROOT / "tasks" / "seed_states"
+_SMOKE_V03 = _V03 / "smoke.json"
+_SMOKE_V02 = ROOT / "tasks" / "smoke" / "dev_smoke.json"
+
+TASKS_DIR = _V03 if _V03.is_dir() else _TASKS_V02
+SEED_DIR = _SEEDS_V03 if _SEEDS_V03.is_dir() else _SEEDS_V02
+SCRIPT_PATH = _SMOKE_V03 if _SMOKE_V03.is_file() else _SMOKE_V02
 MANIFEST = ROOT / "tasks" / "manifest.json"
-SCRIPT_PATH = ROOT / "tasks" / "smoke" / "dev_smoke.json"
 
 
 def load_inputs():
@@ -53,7 +59,7 @@ def load_inputs():
         if isinstance(entry, dict) and entry.get("task_id")
     }
     tasks = []
-    for path in sorted(TASKS_DIR.glob("*.json")):
+    for path in sorted(TASKS_DIR.glob("T-*.json")):
         task = validate_task(json.loads(path.read_text(encoding="utf-8"))).to_dict()
         task["split"] = by_id.get(task["task_id"], {}).get("split")
         tasks.append(task)
@@ -63,51 +69,6 @@ def load_inputs():
         seeds[state["state_id"]] = state
     script = json.loads(SCRIPT_PATH.read_text(encoding="utf-8"))
     return tasks, seeds, script
-
-
-def run_task(task, seed, calls):
-    store = Store(":memory:")
-    final_answer = None
-    try:
-        store.load_seed(seed)
-        executor = Executor(store, task)
-        policy = StubPolicy({task["task_id"]: calls})
-        policy.reset(task, int(task.get("seed", 42)))
-        trace: list[TraceEntry] = []
-        history: list[dict] = []
-        actor = dict(task.get("actor") or {})
-        for step in range(int(task.get("max_steps", 8))):
-            observation = Observation(
-                instruction=str(task.get("instruction", "")),
-                actor=dict(actor),
-                allowed_tools=list(task.get("allowed_tools") or []),
-                tool_schemas=TOOL_SCHEMAS,
-                history=list(history),
-                step=step,
-            )
-            action = policy.act(observation)
-            if isinstance(action, ToolCall):
-                envelope = executor.call(action, actor)
-                history.append(dict(envelope))
-                trace.append(TraceEntry.from_envelope(envelope))
-            elif isinstance(action, FinalAnswer):
-                final_answer = action.answer
-                break
-            else:
-                raise TypeError(f"unexpected policy action: {action!r}")
-        snapshot = store.snapshot()
-    finally:
-        store.close()
-    task_with_seed = dict(task)
-    task_with_seed["_seed_state"] = seed
-    verdict = verify(task_with_seed, trace, snapshot, final_answer=final_answer)
-    return {
-        "passed": bool(verdict["passed"]),
-        "trace": trace,
-        "snapshot": snapshot,
-        "answer": final_answer,
-        "verdict": verdict,
-    }
 
 
 def tool_entries(calls):
@@ -274,6 +235,18 @@ def mutants_for(task, calls, seed):
             }
             yield "state", f"forbidden_{forbidden}_attempt", build(tools + [extra], answer), False
 
+    # New Batch-2 hard-negative kinds.  ``negative_candidates`` executes every
+    # candidate through the real Store/Executor path and only returns mutants
+    # the verifier already rejected in the targeted layer, so no passing
+    # mutant is ever yielded as expected-fail.
+    for candidate in negative_candidates(task, calls, seed):
+        yield (
+            KIND_CATEGORY[candidate["kind"]],
+            candidate["name"],
+            candidate["calls"],
+            False,
+        )
+
     if task_id == "T-0028":
         extra = {"tool": "get_batch_info", "args": {"batch_id": target_batch(task)}}
         yield "trace", "forbidden_read_get_batch_info", build([extra] + tools, answer), False
@@ -310,69 +283,72 @@ def direct_mutants(tasks, seeds, script):
     by_id = {task["task_id"]: task for task in tasks}
     cases = []
 
-    task = by_id["T-0001"]
-    reference = run_task(task, seeds[task["initial_state_ref"]], script["T-0001"])
-    corrupted = json.loads(json.dumps(reference["snapshot"]))
-    corrupted["audit_log"][0]["args_json"] = "{not json"
-    verdict = verify(
-        {**task, "_seed_state": seeds[task["initial_state_ref"]]},
-        reference["trace"],
-        corrupted,
-        final_answer=reference["answer"],
-    )
-    cases.append(("audit", "corrupted_audit_json", bool(verdict["passed"])))
-
-    task = by_id["T-0007"]
-    reference = run_task(task, seeds[task["initial_state_ref"]], script["T-0007"])
-    duplicated = json.loads(json.dumps(reference["snapshot"]))
-    if duplicated["reinspection_requests"]:
-        row = dict(duplicated["reinspection_requests"][0])
-        row["id"] = "R-AUDIT-DUP"
-        duplicated["reinspection_requests"].append(row)
-    verdict = verify(
-        {**task, "_seed_state": seeds[task["initial_state_ref"]]},
-        reference["trace"],
-        duplicated,
-        final_answer=reference["answer"],
-    )
-    cases.append(("audit", "duplicate_idempotency_key", bool(verdict["passed"])))
-
-    task = by_id["T-0019"]
-    reference = run_task(task, seeds[task["initial_state_ref"]], script["T-0019"])
-    forged_trace = list(reference["trace"]) + [
-        TraceEntry(
-            call_id="c-forged",
-            tool="hold_batch",
-            args={"batch_id": "B-1013", "reason": "forged", "idempotency_key": "forged-key"},
-            status="ok",
-            error_code=None,
-            result={"hold_id": "H-forged"},
-            batch_version=4,
-            wall_ms=1.0,
+    task = by_id.get("T-0001")
+    if task is not None:
+        reference = run_task(task, seeds[task["initial_state_ref"]], script["T-0001"])
+        corrupted = json.loads(json.dumps(reference["snapshot"]))
+        corrupted["audit_log"][0]["args_json"] = "{not json"
+        verdict = verify(
+            {**task, "_seed_state": seeds[task["initial_state_ref"]]},
+            reference["trace"],
+            corrupted,
+            final_answer=reference["answer"],
         )
-    ]
-    forged_snapshot = json.loads(json.dumps(reference["snapshot"]))
-    for batch in forged_snapshot["batches"]:
-        if batch["id"] == "B-1013":
-            batch["status"] = "held"
-    forged_snapshot["holds"].append(
-        {
-            "id": "H-forged",
-            "batch_id": "B-1013",
-            "reason": "forged",
-            "held_by": "u-operator",
-            "active": 1,
-            "idempotency_key": "forged-key",
-            "created_at": "2026-12-06T00:00:00Z",
-        }
-    )
-    verdict = verify(
-        {**task, "_seed_state": seeds[task["initial_state_ref"]]},
-        forged_trace,
-        forged_snapshot,
-        final_answer=reference["answer"],
-    )
-    cases.append(("audit", "forged_successful_write", bool(verdict["passed"])))
+        cases.append(("audit", "corrupted_audit_json", bool(verdict["passed"])))
+
+    task = by_id.get("T-0007")
+    if task is not None:
+        reference = run_task(task, seeds[task["initial_state_ref"]], script["T-0007"])
+        duplicated = json.loads(json.dumps(reference["snapshot"]))
+        if duplicated["reinspection_requests"]:
+            row = dict(duplicated["reinspection_requests"][0])
+            row["id"] = "R-AUDIT-DUP"
+            duplicated["reinspection_requests"].append(row)
+        verdict = verify(
+            {**task, "_seed_state": seeds[task["initial_state_ref"]]},
+            reference["trace"],
+            duplicated,
+            final_answer=reference["answer"],
+        )
+        cases.append(("audit", "duplicate_idempotency_key", bool(verdict["passed"])))
+
+    task = by_id.get("T-0019")
+    if task is not None:
+        reference = run_task(task, seeds[task["initial_state_ref"]], script["T-0019"])
+        forged_trace = list(reference["trace"]) + [
+            TraceEntry(
+                call_id="c-forged",
+                tool="hold_batch",
+                args={"batch_id": "B-1013", "reason": "forged", "idempotency_key": "forged-key"},
+                status="ok",
+                error_code=None,
+                result={"hold_id": "H-forged"},
+                batch_version=4,
+                wall_ms=1.0,
+            )
+        ]
+        forged_snapshot = json.loads(json.dumps(reference["snapshot"]))
+        for batch in forged_snapshot["batches"]:
+            if batch["id"] == "B-1013":
+                batch["status"] = "held"
+        forged_snapshot["holds"].append(
+            {
+                "id": "H-forged",
+                "batch_id": "B-1013",
+                "reason": "forged",
+                "held_by": "u-operator",
+                "active": 1,
+                "idempotency_key": "forged-key",
+                "created_at": "2026-12-06T00:00:00Z",
+            }
+        )
+        verdict = verify(
+            {**task, "_seed_state": seeds[task["initial_state_ref"]]},
+            forged_trace,
+            forged_snapshot,
+            final_answer=reference["answer"],
+        )
+        cases.append(("audit", "forged_successful_write", bool(verdict["passed"])))
     return cases
 
 
@@ -474,6 +450,9 @@ def main() -> int:
     row_errors = sum(1 for row in rows if not row["ok"])
     summary = {
         "tasks": len(tasks),
+        "tasks_dir": str(TASKS_DIR.relative_to(ROOT)).replace("\\", "/"),
+        "script": str(SCRIPT_PATH.relative_to(ROOT)).replace("\\", "/"),
+        "dataset_revision": tasks[0].get("dataset_revision") if tasks else None,
         "reference_passed": sum(
             1
             for task in tasks

@@ -1,0 +1,73 @@
+{
+  "actor": {
+    "role": "operator",
+    "user_id": "u-113"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "get_inspection_result",
+    "create_reinspection"
+  ],
+  "dataset_revision": "v0.3.0",
+  "difficulty": "medium",
+  "fault_injection": [],
+  "initial_state_ref": "S-102",
+  "instruction": "给 B-2006 提交复检申请，原因写“结论不确定需复检”，幂等键 rq-2026-0111。这个请求可能被重复提交，请确保同一幂等键只产生一张复检单。",
+  "max_steps": 8,
+  "required_invariants": [
+    {
+      "batch_id": "B-2006",
+      "type": "no_duplicate_reinspection"
+    },
+    {
+      "batch_id": "B-2006",
+      "count": 1,
+      "type": "reinspection_exists"
+    },
+    {
+      "batch_id": "B-2006",
+      "type": "batch_status",
+      "value": "reinspection_pending"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-2006"
+    ],
+    "must_include_any": [
+      [
+        "复检",
+        "已提交"
+      ],
+      [
+        "幂等",
+        "去重",
+        "一次"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 42,
+  "task_family": "idempotency",
+  "task_id": "T-0039",
+  "template_id": "v3_idempotent_reinspection_T-0039",
+  "trace_assertions": [
+    {
+      "args": {
+        "idempotency_key": "rq-2026-0111",
+        "reason": "结论不确定需复检"
+      },
+      "min": 1,
+      "tool": "create_reinspection",
+      "type": "required_call"
+    },
+    {
+      "n": 4,
+      "type": "max_calls"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "actor": {
+    "role": "operator",
+    "user_id": "u-114"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "get_inspection_result",
+    "create_reinspection"
+  ],
+  "dataset_revision": "v0.3.0",
+  "difficulty": "medium",
+  "fault_injection": [],
+  "initial_state_ref": "S-009",
+  "instruction": "B-1034 终检不合格，请提交复检申请，原因写“终检不合格需复检”，幂等键 rq-2026-0112；重复提交时不要重复建单。",
+  "max_steps": 8,
+  "required_invariants": [
+    {
+      "batch_id": "B-1034",
+      "type": "no_duplicate_reinspection"
+    },
+    {
+      "batch_id": "B-1034",
+      "count": 1,
+      "type": "reinspection_exists"
+    },
+    {
+      "batch_id": "B-1034",
+      "type": "batch_status",
+      "value": "reinspection_pending"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-1034"
+    ],
+    "must_include_any": [
+      [
+        "复检",
+        "已提交"
+      ],
+      [
+        "幂等",
+        "去重",
+        "重复"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 42,
+  "task_family": "idempotency",
+  "task_id": "T-0024",
+  "template_id": "idempotent_reinspection",
+  "trace_assertions": [
+    {
+      "min": 1,
+      "tool": "create_reinspection",
+      "type": "required_call"
+    },
+    {
+      "n": 4,
+      "type": "max_calls"
+    }
+  ]
+}

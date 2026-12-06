@@ -1,7 +1,7 @@
-# LLM Post-training Lab — v0.2.1 规格书（SPEC v0.2.1）
+# LLM Post-training Lab — v0.3.0 规格书（SPEC v0.3.0）
 
 日期：2026-12-06
-状态：v0.2 实现契约（Batch 1：分层评测），v0.2.1 为代码层修复。所有模块按本文件实现；与 v2.0 资料包冲突处以本文件的决策记录（DEC）为准。v0.1 的历史报告保留，不覆盖。数据集仍为 `dataset_revision=v0.2.0`（任务文件未变）。
+状态：v0.3 实现契约（Batch 2：60 条任务、独立 train split、私有 hidden_test、双人盲审）。v0.2.1 的历史报告保留，不覆盖。公开数据集版本为 `dataset_revision=v0.3.0`；私有 hidden_test 使用同一 schema，但内容不公开。
 
 ---
 
@@ -22,7 +22,7 @@
 - **DEC-003 状态模型**：SQLite 单文件；批次状态机：`received → inspected → (held | reinspection_pending) → released`；`released` 为终态。
 - **DEC-004 故障注入**：只注入三类工具层故障 `timeout` / `transient_error` / `data_conflict`，均不产生副作用；权限拒绝只由真实权限规则产生，不伪造。
 - **DEC-005 判定口径**：任务通过 = 所有硬门禁通过 + `required_invariants` 全部为真。诊断分数不影响通过与否。
-- **DEC-006 切分**：按 `template_id` 分组切分，同一模板不跨 split；`hidden_test` 任务文件不进训练/开发物料目录。
+- **DEC-006 切分**：按 `template_id` 分组切分，同一模板不跨 split；`tasks/v0.3/splits.json` 是权威映射。公开 split 为 `train / dev / validation / generalization`；`hidden_test` 是 8 条私有任务，只存放在项目 `Data/private_hidden_test/`，不进入公开仓库/HF。
 - **DEC-007 时间与成本**：`wall_ms` 一律实测（perf_counter），禁止伪造；Token 数由 Policy 自行上报，缺失则记 null，不估算。
 - **DEC-008 指标公式**：Pass@k 与 Pass^k 按 §8 公式实现，报告必须附 k、trial 数。
 - **DEC-009 分层评测（Batch 1）**：评分拆成 state / trace / safety / response / efficiency 五层；任务通过 = 硬门禁 + invariants + trace + safety + response 全部通过。efficiency 只作诊断，不参与通过判定。
@@ -52,10 +52,12 @@ llm-posttraining-lab/
 │  ├─ policies.py           # StubPolicy（脚本化）             [Agent V]
 │  └─ cli.py                # 命令行入口                      [Agent V]
 ├─ tasks/
-│  ├─ seed_states/*.json    # 初始状态种子                    [Agent T]
-│  ├─ v0.2/*.json           # 任务集（30 条）                 [Agent T]
-│  ├─ generate.py           # 模板生成 + split + 泄漏检查      [Agent T]
-│  └─ manifest.json         # 数据集清单（task_id/hash/split） [Agent T]
+│  ├─ v0.3/*.json           # 公开任务集（52 条）               [Agent T]
+│  ├─ v0.3/seeds/*.json     # 公开种子状态（20 个）             [Agent T]
+│  ├─ v0.3/smoke.json       # 参考脚本（52 条，不进 HF）        [Agent T]
+│  ├─ v0.3/splits.json      # template_id -> split 权威映射     [Agent T]
+│  ├─ generate.py           # manifest + 泄漏检查                [Agent T]
+│  └─ manifest.json         # 公开数据集清单（52 条）            [Agent T]
 ├─ tests/                   # unittest，每个 Agent 负责自己的测试
 └─ reports/                 # 评测输出
 ```
@@ -86,12 +88,12 @@ llm-posttraining-lab/
 
 ## 4. Task Schema v3（唯一版本）
 
-任务文件 `tasks/v0.2/T-xxxx.json`：
+任务文件 `tasks/v0.3/T-xxxx.json`：
 
 ```json
 {
   "schema_version": "task-v3",
-  "dataset_revision": "v0.2.0",
+  "dataset_revision": "v0.3.0",
   "task_id": "T-0001",
   "template_id": "ordered_hold_after_fail",
   "task_family": "single_tool | ordered_dependency | conditional_branch | missing_param | tool_fault | permission_denied | idempotency | state_conflict | no_tool",
@@ -241,28 +243,30 @@ class Policy(Protocol):
 
 ## 10. 切分、泄漏与版本
 
-- `generate.py` 按 `template_id` 的稳定哈希（sha256）分配到 `dev/validation/hidden_test/generalization`，比例 35/25/25/15，同模板整个落到同一 split。
+- `generate.py` 读取 `tasks/v0.3/splits.json` 的显式 `template_id -> split` 映射；缺失映射、非法 split、未使用映射都报错。公开 split 为 `train / dev / validation / generalization`，不再有公开 `hidden_test`。
 - 泄漏检查（generate.py 必须实现并测试）：
   - 同一 `template_id` 不跨 split；
   - 同一 (instruction, initial_state_ref) 不重复；
-  - `manifest.json` 记录每个任务的 `task_id`、`sha256(文件)`、`split`、`template_id`。
-- 数据集版本 `dataset_revision=v0.2.0` 写进每个任务与 manifest；manifest 以 UTF-8 + LF 写出。
-- `check_manifest_structure()` 额外检查：task_id 不重复、四个 split 都非空、每个 family ≥2 条。
+  - `manifest.json` 记录每个公开任务的 `task_id`、`sha256(文件)`、`split`、`template_id`。
+- 数据集版本 `dataset_revision=v0.3.0` 写进每个公开/私有任务与 manifest；manifest 以 UTF-8 + LF 写出。
+- `check_manifest_structure()` 额外检查：task_id 不重复、四个公开 split 都非空、每个 family ≥4 条。
+- 私有 hidden_test 不进公开 manifest；仓库只提交 `tasks/private_manifest.sha256` 哈希承诺。
 
 ## 11. 测试与验收（M1 数字门禁）
 
-- 所有模块 `python -m unittest discover -s tests -v` 全绿（当前 167 个）。
+- 所有模块 `python -m unittest discover -s tests -v` 全绿。
 - `generate.py` 能重建 `tasks/manifest.json` 且泄漏检查为 0 违规。
 - `python -m ailab.cli smoke` 用 StubPolicy 跑通 dev split，产出 `reports/smoke_report.md` + `.json`。
-- 种子任务 ≥30 条、覆盖全部 9 个 task_family；每个 family ≥2 条。
-- 每条任务至少 1 条机器可验 invariant；v0.2 起每条任务还必须有 `trace_assertions` 与 `response_rubric`。
-- 负控制审计 v2：参考脚本 30/30 通过；147 个适用变异全部被拒；9 个蜕变用例全部通过。
-- Verifier 人工抽查协议见 `00_执行计划/门禁与止损.md`（Batch 2 目标：60 条、双人独立审核、≥90% 一致才允许进入 SFT）。
+- 公开任务 52 条 + 私有 hidden_test 8 条，共 60 条；覆盖全部 9 个 task_family，每个 family ≥4 条（公开集每个 ≥5）。
+- 每条任务至少 1 条机器可验 invariant；每条任务必须有 `trace_assertions` 与 `response_rubric`。
+- 负控制审计：参考脚本全部通过；所有适用变异被拒；所有蜕变用例通过；无 row_errors。
+- 人工审核：Batch 2 目标 60 case（35 reference + 25 hard negative）、双人独立审核、Cohen's kappa ≥0.60、≥90% 一致才允许进入 SFT。35/35 的 Wilson 95% 下限为 90.1%。
 
-## 12. 明确不做（v0.2）
+## 12. 明确不做（v0.3）
 
-- 不接入真实 LLM、不训练、不调 API（Policy 接口留好，v0.2 只跑 StubPolicy）。
+- 不接入真实 LLM、不训练、不调 API（Policy 接口留好，v0.3 只跑 StubPolicy）。
 - 不做 LLM Judge；不做多轮用户模拟器；不做 ask_user / respond_to_user 工具（Batch 3）。
 - 不做 UI、不做审批流、不做多租户、不做鉴权系统（角色只用于权限规则）。
 - 不把 wall_ms 当性能基准（本机开发环境的数字仅供参考）。
-- 不声称 30 条任务能支撑能力结论；任务扩充与私有 hidden_test 属于 Batch 2/3。
+- 不声称 60 条任务能支撑能力结论；M2 准入要求 ≥200 条独立评测任务。
+- 不声称私有 hidden_test 是全新任务族：它是公开模板的实例变体，只保证内容不公开。

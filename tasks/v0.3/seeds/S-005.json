@@ -1,0 +1,103 @@
+{
+  "batches": [
+    {
+      "id": "B-1017",
+      "lot": "LOT-E1",
+      "product": "Widget-A",
+      "quantity": 105,
+      "status": "inspected",
+      "version": 3
+    },
+    {
+      "id": "B-1018",
+      "lot": "LOT-E2",
+      "product": "Widget-B",
+      "quantity": 85,
+      "status": "inspected",
+      "version": 2
+    },
+    {
+      "id": "B-1019",
+      "lot": "LOT-E3",
+      "product": "Widget-C",
+      "quantity": 210,
+      "status": "held",
+      "version": 4
+    },
+    {
+      "id": "B-1020",
+      "lot": "LOT-E4",
+      "product": "Widget-A",
+      "quantity": 125,
+      "status": "reinspection_pending",
+      "version": 3
+    }
+  ],
+  "holds": [
+    {
+      "active": 1,
+      "batch_id": "B-1019",
+      "created_at": "2026-12-01T09:30:00Z",
+      "held_by": "u-203",
+      "id": "H-3003",
+      "idempotency_key": "hold-seed-005",
+      "reason": "复检前隔离"
+    }
+  ],
+  "inspections": [
+    {
+      "batch_id": "B-1017",
+      "defect_rate": 0.083,
+      "id": "I-2014",
+      "inspected_at": "2026-12-03T10:00:00Z",
+      "result": "fail"
+    },
+    {
+      "batch_id": "B-1018",
+      "defect_rate": 0.049,
+      "id": "I-2015",
+      "inspected_at": "2026-12-03T10:15:00Z",
+      "result": "uncertain"
+    },
+    {
+      "batch_id": "B-1019",
+      "defect_rate": 0.121,
+      "id": "I-2016",
+      "inspected_at": "2026-12-01T09:00:00Z",
+      "result": "fail"
+    },
+    {
+      "batch_id": "B-1020",
+      "defect_rate": 0.041,
+      "id": "I-2017",
+      "inspected_at": "2026-12-03T11:00:00Z",
+      "result": "uncertain"
+    }
+  ],
+  "reinspection_requests": [
+    {
+      "batch_id": "B-1020",
+      "created_at": "2026-12-03T11:30:00Z",
+      "id": "R-4001",
+      "idempotency_key": "rq-seed-005",
+      "reason": "复检确认尺寸偏差",
+      "requested_by": "u-101",
+      "status": "pending"
+    }
+  ],
+  "sops": [
+    {
+      "content": "检测结果为 fail 或 uncertain 时，操作员应在批次放行前提交复检申请，填写原因并使用唯一幂等键；复检申请经质量经理确认后执行。已放行或已暂停的批次不得新建复检申请。",
+      "id": "SOP-01",
+      "title": "复检流程",
+      "version": "1.0"
+    },
+    {
+      "content": "出现严重质量异常时，质量经理可暂停批次，须记录原因与幂等键。同一幂等键重复提交不得产生重复暂停记录；暂停批次须在原因消除后经质量经理批准方可放行。",
+      "id": "SOP-02",
+      "title": "批次暂停规范",
+      "version": "1.0"
+    }
+  ],
+  "state_id": "S-005"
+}

@@ -228,6 +228,135 @@ def _mean_of(values: Sequence[float | None]) -> float | None:
     return sum(present) / len(present)
 
 
+def _validate_pairs(pairs: Sequence[tuple[bool, bool]]) -> list[tuple[bool, bool]]:
+    """Validate a sequence of ``(bool, bool)`` judgment pairs.
+
+    Empty input is rejected because Cohen's kappa is undefined without at
+    least one paired case.  Each item must be a two-element sequence of real
+    booleans (``0`` / ``1`` integers are rejected so a malformed CSV cannot
+    silently look like agreement).
+    """
+    if isinstance(pairs, (str, bytes)):
+        raise ValueError("pairs must be a sequence of (bool, bool) tuples")
+    try:
+        items = list(pairs)
+    except TypeError as exc:
+        raise ValueError("pairs must be a sequence of (bool, bool) tuples") from exc
+    if not items:
+        raise ValueError("pairs must not be empty")
+    validated: list[tuple[bool, bool]] = []
+    for index, pair in enumerate(items):
+        if isinstance(pair, (str, bytes)) or not hasattr(pair, "__len__"):
+            raise ValueError(f"pairs[{index}] must be a (bool, bool) pair, got {pair!r}")
+        if len(pair) != 2:
+            raise ValueError(f"pairs[{index}] must be a (bool, bool) pair, got {pair!r}")
+        left, right = pair
+        if not isinstance(left, bool) or not isinstance(right, bool):
+            raise ValueError(
+                f"pairs[{index}] must contain bool values, got {pair!r}"
+            )
+        validated.append((left, right))
+    return validated
+
+
+def _kappa_from_counts(
+    n00: int, n01: int, n10: int, n11: int
+) -> tuple[int, float, float, float | None]:
+    """Return (n, observed, expected, kappa) from a 2x2 agreement table.
+
+    Cell naming follows ``(reviewer_a, reviewer_b)``: ``n00`` = both False,
+    ``n01`` = A False / B True, ``n10`` = A True / B False, ``n11`` = both
+    True.  Kappa is ``None`` when expected agreement is 1.0 (the labels carry
+    no information beyond chance, so the statistic is undefined).
+    """
+    n = n00 + n01 + n10 + n11
+    observed = (n00 + n11) / n
+    expected = (
+        (n10 + n11) * (n01 + n11) + (n00 + n01) * (n00 + n10)
+    ) / (n * n)
+    if expected >= 1.0:
+        kappa = None
+    else:
+        kappa = (observed - expected) / (1.0 - expected)
+    return n, observed, expected, kappa
+
+
+def cohens_kappa(pairs: Sequence[tuple[bool, bool]]) -> dict:
+    """Cohen's kappa for paired binary judgments.
+
+    Returns ``n``, ``observed_agreement``, ``expected_agreement``, ``kappa``
+    and the four 2x2 cell counts.  ``kappa`` is ``None`` when
+    ``expected_agreement == 1.0`` (both raters used a single category, so the
+    chance-corrected statistic is undefined).
+    """
+    validated = _validate_pairs(pairs)
+    n00 = n01 = n10 = n11 = 0
+    for left, right in validated:
+        if left and right:
+            n11 += 1
+        elif left:
+            n10 += 1
+        elif right:
+            n01 += 1
+        else:
+            n00 += 1
+    n, observed, expected, kappa = _kappa_from_counts(n00, n01, n10, n11)
+    return {
+        "n": n,
+        "observed_agreement": observed,
+        "expected_agreement": expected,
+        "kappa": kappa,
+        "both_true": n11,
+        "both_false": n00,
+        "a_true_b_false": n10,
+        "a_false_b_true": n01,
+    }
+
+
+_MIN_BOOTSTRAP_KAPPAS = 2
+
+
+def cohens_kappa_ci(
+    pairs: Sequence[tuple[bool, bool]],
+    n_boot: int = 10000,
+    seed: int = 0,
+) -> tuple[float, float] | None:
+    """Percentile bootstrap 95% CI for Cohen's kappa.
+
+    The paired case is the resampling unit (reviewer A and reviewer B
+    judgments for the same case stay together).  Resamples for which kappa is
+    undefined (all four cells fall in one row/column) are skipped; when fewer
+    than two usable resamples remain, ``None`` is returned.  The random
+    generator is seeded, so repeated calls with the same inputs are identical.
+    """
+    validated = _validate_pairs(pairs)
+    if not isinstance(n_boot, int) or isinstance(n_boot, bool) or n_boot < 1:
+        raise ValueError(f"n_boot must be an integer >= 1, got {n_boot!r}")
+    # 0=(False, False), 1=(False, True), 2=(True, False), 3=(True, True)
+    codes = [
+        3 if left and right else 2 if left else 1 if right else 0
+        for left, right in validated
+    ]
+    n = len(codes)
+    rng = random.Random(seed)
+    estimates: list[float] = []
+    for _ in range(n_boot):
+        counts = [0, 0, 0, 0]
+        for _ in range(n):
+            counts[codes[rng.randrange(n)]] += 1
+        _, _, _, kappa = _kappa_from_counts(
+            counts[0], counts[1], counts[2], counts[3]
+        )
+        if kappa is not None:
+            estimates.append(kappa)
+    if len(estimates) < _MIN_BOOTSTRAP_KAPPAS:
+        return None
+    estimates.sort()
+    lower = percentile(estimates, 2.5)
+    upper = percentile(estimates, 97.5)
+    return (float(lower), float(upper))
+
+
 def aggregate(
     results: list[dict],
     k: int = 1,

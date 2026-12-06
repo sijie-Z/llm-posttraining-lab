@@ -8,6 +8,7 @@ venv/
 # 项目内缓存（模型、数据集、pip、临时文件）
 .cache/
 .cache/**
+.scratch/
 
 # 训练中间产物
 checkpoints/

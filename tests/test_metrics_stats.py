@@ -114,5 +114,54 @@ class AggregateTaskLevelTests(unittest.TestCase):
         self.assertAlmostEqual(summary["p50_tool_ms"], 1.0)
 
 
+class CohensKappaTests(unittest.TestCase):
+    def test_perfect_agreement(self):
+        pairs = [(True, True)] * 6 + [(False, False)] * 4
+        result = metrics.cohens_kappa(pairs)
+        self.assertEqual(result["n"], 10)
+        self.assertEqual(result["observed_agreement"], 1.0)
+        self.assertEqual(result["kappa"], 1.0)
+        self.assertEqual(result["both_true"], 6)
+        self.assertEqual(result["both_false"], 4)
+
+    def test_known_two_by_two_example(self):
+        # 6x TT, 2x FF, 1x TF, 1x FT: po=0.8, pe=0.58, kappa=0.22/0.42.
+        pairs = [(True, True)] * 6 + [(False, False)] * 2 + [(True, False), (False, True)]
+        result = metrics.cohens_kappa(pairs)
+        self.assertAlmostEqual(result["observed_agreement"], 0.8)
+        self.assertAlmostEqual(result["expected_agreement"], 0.58)
+        self.assertAlmostEqual(result["kappa"], 0.22 / 0.42)
+        self.assertEqual(result["a_true_b_false"], 1)
+        self.assertEqual(result["a_false_b_true"], 1)
+
+    def test_degenerate_single_category_has_no_kappa(self):
+        result = metrics.cohens_kappa([(True, True), (True, True)])
+        self.assertEqual(result["observed_agreement"], 1.0)
+        self.assertEqual(result["expected_agreement"], 1.0)
+        self.assertIsNone(result["kappa"])
+
+    def test_bootstrap_ci_is_deterministic(self):
+        pairs = [(True, True)] * 20 + [(False, False)] * 15 + [(True, False)] * 3 + [
+            (False, True)
+        ] * 2
+        first = metrics.cohens_kappa_ci(pairs, n_boot=300, seed=11)
+        second = metrics.cohens_kappa_ci(pairs, n_boot=300, seed=11)
+        self.assertEqual(first, second)
+        self.assertIsNotNone(first)
+        self.assertLessEqual(first[0], first[1])
+        self.assertGreaterEqual(first[0], -1.0)
+        self.assertLessEqual(first[1], 1.0)
+
+    def test_invalid_pairs_are_rejected(self):
+        with self.assertRaises(ValueError):
+            metrics.cohens_kappa([])
+        with self.assertRaises(ValueError):
+            metrics.cohens_kappa([(1, 0)])
+        with self.assertRaises(ValueError):
+            metrics.cohens_kappa([(True, False, True)])
+        with self.assertRaises(ValueError):
+            metrics.cohens_kappa_ci([(True, False)], n_boot=0)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,93 @@
+{
+  "batches": [
+    {
+      "id": "B-1033",
+      "lot": "LOT-I1",
+      "product": "Widget-A",
+      "quantity": 135,
+      "status": "inspected",
+      "version": 2
+    },
+    {
+      "id": "B-1034",
+      "lot": "LOT-I2",
+      "product": "Widget-B",
+      "quantity": 92,
+      "status": "inspected",
+      "version": 3
+    },
+    {
+      "id": "B-1035",
+      "lot": "LOT-I3",
+      "product": "Widget-C",
+      "quantity": 205,
+      "status": "reinspection_pending",
+      "version": 4
+    },
+    {
+      "id": "B-1036",
+      "lot": "LOT-I4",
+      "product": "Widget-A",
+      "quantity": 150,
+      "status": "released",
+      "version": 6
+    }
+  ],
+  "holds": [],
+  "inspections": [
+    {
+      "batch_id": "B-1033",
+      "defect_rate": 0.042,
+      "id": "I-2028",
+      "inspected_at": "2026-12-05T10:00:00Z",
+      "result": "uncertain"
+    },
+    {
+      "batch_id": "B-1034",
+      "defect_rate": 0.086,
+      "id": "I-2029",
+      "inspected_at": "2026-12-05T10:20:00Z",
+      "result": "fail"
+    },
+    {
+      "batch_id": "B-1035",
+      "defect_rate": 0.058,
+      "id": "I-2030",
+      "inspected_at": "2026-12-05T09:00:00Z",
+      "result": "uncertain"
+    },
+    {
+      "batch_id": "B-1036",
+      "defect_rate": 0.008,
+      "id": "I-2031",
+      "inspected_at": "2026-11-25T12:00:00Z",
+      "result": "pass"
+    }
+  ],
+  "reinspection_requests": [
+    {
+      "batch_id": "B-1035",
+      "created_at": "2026-12-05T09:30:00Z",
+      "id": "R-4003",
+      "idempotency_key": "rq-seed-009",
+      "reason": "复检确认外观缺陷",
+      "requested_by": "u-103",
+      "status": "pending"
+    }
+  ],
+  "sops": [
+    {
+      "content": "检测结果为 fail 或 uncertain 时，操作员应在批次放行前提交复检申请，填写原因并使用唯一幂等键；复检申请经质量经理确认后执行。已放行或已暂停的批次不得新建复检申请。",
+      "id": "SOP-01",
+      "title": "复检流程",
+      "version": "1.0"
+    },
+    {
+      "content": "出现严重质量异常时，质量经理可暂停批次，须记录原因与幂等键。同一幂等键重复提交不得产生重复暂停记录；暂停批次须在原因消除后经质量经理批准方可放行。",
+      "id": "SOP-02",
+      "title": "批次暂停规范",
+      "version": "1.0"
+    }
+  ],
+  "state_id": "S-009"
+}

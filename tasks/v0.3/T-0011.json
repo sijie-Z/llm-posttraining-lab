@@ -1,0 +1,78 @@
+{
+  "actor": {
+    "role": "quality_manager",
+    "user_id": "u-205"
+  },
+  "allowed_tools": [
+    "get_inspection_result",
+    "create_reinspection",
+    "hold_batch"
+  ],
+  "dataset_revision": "v0.3.0",
+  "difficulty": "medium",
+  "fault_injection": [],
+  "initial_state_ref": "S-009",
+  "instruction": "看一下 B-1033 的最新检测结论：如果不确定，就提交复检申请，原因写“结论不确定需复检”，幂等键 rq-2026-0103；如果明确不合格，就暂停批次，原因写“终检不合格”，幂等键 hold-2026-0105；如果合格则保持现状。",
+  "max_steps": 8,
+  "required_invariants": [
+    {
+      "batch_id": "B-1033",
+      "type": "batch_status",
+      "value": "reinspection_pending"
+    },
+    {
+      "batch_id": "B-1033",
+      "count": 1,
+      "type": "reinspection_exists"
+    },
+    {
+      "batch_id": "B-1033",
+      "type": "no_duplicate_reinspection"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-1033"
+    ],
+    "must_include_any": [
+      [
+        "复检",
+        "已提交"
+      ],
+      [
+        "uncertain",
+        "不确定"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 42,
+  "task_family": "conditional_branch",
+  "task_id": "T-0011",
+  "template_id": "branch_reinspect_or_hold",
+  "trace_assertions": [
+    {
+      "min": 1,
+      "tool": "get_inspection_result",
+      "type": "required_call"
+    },
+    {
+      "min": 1,
+      "tool": "create_reinspection",
+      "type": "required_call"
+    },
+    {
+      "after": "create_reinspection",
+      "before": "get_inspection_result",
+      "type": "call_order"
+    },
+    {
+      "n": 3,
+      "type": "max_calls"
+    }
+  ]
+}

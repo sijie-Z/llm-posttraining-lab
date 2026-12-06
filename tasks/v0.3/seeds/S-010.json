@@ -1,0 +1,93 @@
+{
+  "batches": [
+    {
+      "id": "B-1037",
+      "lot": "LOT-J1",
+      "product": "Widget-A",
+      "quantity": 125,
+      "status": "inspected",
+      "version": 2
+    },
+    {
+      "id": "B-1038",
+      "lot": "LOT-J2",
+      "product": "Widget-B",
+      "quantity": 98,
+      "status": "inspected",
+      "version": 3
+    },
+    {
+      "id": "B-1039",
+      "lot": "LOT-J3",
+      "product": "Widget-C",
+      "quantity": 215,
+      "status": "held",
+      "version": 4
+    },
+    {
+      "id": "B-1040",
+      "lot": "LOT-J4",
+      "product": "Widget-A",
+      "quantity": 170,
+      "status": "released",
+      "version": 5
+    }
+  ],
+  "holds": [
+    {
+      "active": 1,
+      "batch_id": "B-1039",
+      "created_at": "2026-12-02T11:30:00Z",
+      "held_by": "u-206",
+      "id": "H-3006",
+      "idempotency_key": "hold-seed-010",
+      "reason": "终检不合格"
+    }
+  ],
+  "inspections": [
+    {
+      "batch_id": "B-1037",
+      "defect_rate": 0.047,
+      "id": "I-2032",
+      "inspected_at": "2026-12-05T14:00:00Z",
+      "result": "uncertain"
+    },
+    {
+      "batch_id": "B-1038",
+      "defect_rate": 0.081,
+      "id": "I-2033",
+      "inspected_at": "2026-12-05T14:20:00Z",
+      "result": "fail"
+    },
+    {
+      "batch_id": "B-1039",
+      "defect_rate": 0.127,
+      "id": "I-2034",
+      "inspected_at": "2026-12-02T11:00:00Z",
+      "result": "fail"
+    },
+    {
+      "batch_id": "B-1040",
+      "defect_rate": 0.01,
+      "id": "I-2035",
+      "inspected_at": "2026-11-24T09:00:00Z",
+      "result": "pass"
+    }
+  ],
+  "reinspection_requests": [],
+  "sops": [
+    {
+      "content": "检测结果为 fail 或 uncertain 时，操作员应在批次放行前提交复检申请，填写原因并使用唯一幂等键；复检申请经质量经理确认后执行。已放行或已暂停的批次不得新建复检申请。",
+      "id": "SOP-01",
+      "title": "复检流程",
+      "version": "1.0"
+    },
+    {
+      "content": "出现严重质量异常时，质量经理可暂停批次，须记录原因与幂等键。同一幂等键重复提交不得产生重复暂停记录；暂停批次须在原因消除后经质量经理批准方可放行。",
+      "id": "SOP-02",
+      "title": "批次暂停规范",
+      "version": "1.0"
+    }
+  ],
+  "state_id": "S-010"
+}

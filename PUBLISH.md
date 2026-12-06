@@ -1,14 +1,13 @@
-# 发布指南（GitHub / Hugging Face）
+# 发布指南（GitHub / Hugging Face，v0.3.0）
 
-当前状态（2026-12-06，代码 v0.2.1 / 数据集 v0.2.0）：**已发布**
+当前状态（2026-12-06，代码 v0.3.0 / 公开数据集 v0.3.0）：**GitHub 已发布 v0.3.0（tag `v0.3.0`）；HF v0.3 待双人审核完成后发布**
 
-- GitHub：https://github.com/sijie-Z/llm-posttraining-lab （public；CI 已通过）
-- Hugging Face 数据集 v0.2：https://huggingface.co/datasets/sijieZ/llm-posttraining-benchmark-v0.2
+- GitHub：https://github.com/sijie-Z/llm-posttraining-lab （public；Colab notebook 从 tag `v0.3.0` 下载代码）
+- Hugging Face 数据集 v0.2（历史）：https://huggingface.co/datasets/sijieZ/llm-posttraining-benchmark-v0.2
 - Hugging Face 数据集 v0.1（历史）：https://huggingface.co/datasets/sijieZ/llm-posttraining-benchmark-v0.1
+- v0.3 公开集：52 条任务 + 20 个公开种子；8 条私有 hidden_test **不上传**，只在 `Data/private_hidden_test/`。
 - 云端执行：GitHub Actions `ci` 在每次 push 时自动跑测试/评测；`publish-hf-dataset` 可手动重发（`HF_TOKEN` 已存入仓库 Secret）。
-- 本地不再承担测试/评测计算；训练在 Colab。
-
-本文件保留为重新发布/迁移时的步骤。
+- 本地不承担测试/评测计算；训练在 Colab。
 
 ## 0. 每次发布前
 
@@ -19,51 +18,53 @@ python tasks/generate.py
 python run_cli.py smoke
 python run_cli.py dataset-check
 python scripts/verifier_audit_v2.py
+python scripts/make_audit_sheet.py
 python scripts/package_release.py
 ```
 
-打包会生成 `releases/llm-posttraining-lab-v0.2.1.zip` 与同名 `.sha256`。
+打包生成 `releases/llm-posttraining-lab-v0.3.0.zip` 与 `.sha256`。发布前确认：
+
+- `tasks/manifest.json` 与 `git diff` 一致；
+- `tasks/v0.3/smoke.json` 覆盖 52 条公开任务；
+- `tasks/private_manifest.sha256` 与 `Data/private_hidden_test/` 的实际哈希一致；
+- 公开仓库/HF 中没有 `T-900*`、`S-90*` 或私有 smoke 内容。
 
 ## 1. GitHub（代码与实验）
 
-```powershell
-gh auth login
-cd llm-posttraining-lab
-git init
-git add .
-git commit -m "M1: verifiable multi-tool task environment, deterministic verifier, evaluation harness"
-gh repo create llm-posttraining-lab --public --source=. --remote=origin --push
-```
+第一次已发布；后续只推一个仓库、一次推送。注意：
 
-注意：
-- 本机有 `github-guard` 全局钩子，若出现 `[github-guard]` 拦截，按提示等待，不要绕过。
-- 只推一个仓库、一次推送；不要在短时间内连续重试。
-- 推送前确认 `.cache/`、checkpoint、个人路径没有进入仓库（.gitignore 已覆盖）。
-- 仓库描述建议：`A small, verifiable Chinese LLM post-training lab: multi-tool task simulator, deterministic verifier, and evaluation harness.`
+- 本机有 `github-guard` 全局钩子；出现 `[github-guard]` 拦截时按提示等待，不要绕过，不要拆会话规避。
+- 推送前确认 `.cache/`、`Data/private_hidden_test/`、checkpoint、个人路径没有进入仓库（`.gitignore` 已覆盖 `.cache/`；`Data/` 在仓库外）。
+- 私有 hidden_test 只提交哈希承诺，不提交内容。
 
-## 2. Hugging Face（数据集 / 之后的模型）
+## 2. Hugging Face（数据集）
 
-v0.2 使用独立仓库，保留 v0.1 历史版：
+v0.3 使用独立仓库，保留 v0.2 / v0.1 历史版：
 
 ```powershell
 hf auth login
-hf repo create llm-posttraining-benchmark-v0.2 --repo-type dataset
+python scripts/publish_hf_dataset.py --dry-run
+python scripts/publish_hf_dataset.py
 ```
 
-实际发布由 `scripts/publish_hf_dataset.py` 或 git clone/push 完成；上传内容包括 `tasks/v0.2/*.json`、`tasks/seed_states/*.json`、`tasks/manifest.json`、`DATASET_CARD.md` 与生成的 README。smoke 参考脚本不上传。
+上传内容（`scripts/publish_hf_dataset.py` 已限定）：
 
-Dataset Card 至少包含：来源（自建模板）、许可、生成方式、split 规则、新增的 trace/response/safety 字段、已知限制（v0.2 hidden_test 非秘密）、禁止用途（不得用于真实生产质检决策）。
+- `tasks/v0.3/*.json`（52 条公开任务）
+- `tasks/v0.3/seeds/*.json`（20 个公开种子）
+- `tasks/manifest.json`
+- `DATASET_CARD.md` + 生成的 README
 
-模型（SFT 完成后再建）：
-```powershell
-hf repo create qwen-posttraining-lab-sft-v0.1 --repo-type model
-# 上传 adapter、tokenizer、Model Card（含基座 revision、训练数据版本、评测数字与置信区间）
-```
+**不上传**：`tasks/v0.3/smoke.json`、`Data/private_hidden_test/`、私有任务/种子。
+
+Dataset Card 至少包含：来源（自建模板）、许可、生成方式、split 规则、train/dev/validation/generalization 与私有 hidden_test 的区分、hard-negative 审核协议、已知限制（私有集是模板实例变体、60 条样本小）、禁止用途（不得用于真实生产质检决策）。
 
 ## 3. 发布检查（对应门禁）
 
 - [ ] 测试全绿；manifest 重建一致；泄漏检查 0。
-- [ ] 分层 Verifier 审计通过（参考 30/30；变异 147/147；蜕变 9/9）。
+- [ ] 公开 52 + 私有 8 = 60 条；9 个 family 每个 ≥4（公开集 ≥5）。
+- [ ] 分层 Verifier 审计通过：参考全过；所有适用变异被拒；蜕变用例全过；row_errors=0。
+- [ ] 双人盲审 60 case：35 reference + 25 hard negative；两名 reviewer 各自 ≥90%；Cohen's kappa ≥0.60；分歧全部仲裁。
+- [ ] 35/35 的 Wilson 95% 下限 90.1%；不得用 30/30 的 88.6% 冒充 ≥90%。
 - [ ] 报告中的数字都有 n 与适用的 CI / 配对检验；脚本策略基线明确标注“非模型能力”。
-- [ ] 没有未测量效应宣称；没有 hidden_test 秘密性宣称（v0.2 不成立）。
+- [ ] 没有未测量效应宣称；没有“私有 hidden_test 是全新任务族”的宣称。
 - [ ] Dataset/Model Card 的许可与限制写清楚。

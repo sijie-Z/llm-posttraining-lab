@@ -1,0 +1,74 @@
+# M1 报告 v0.3.0 — Batch 2 数据扩展与审核工具
+
+日期：2026-12-06
+仓库：`llm-posttraining-lab`（SPEC v0.3.0；公开数据集 `dataset_revision=v0.3.0`）
+状态：**数据/评测/审核工具已实现并通过自测；双人人工审核待完成；无模型训练**
+
+## 1. 结论摘要
+
+| 项目 | 结果 | 证据 |
+|---|---|---|
+| 任务总量 | **60 条** = 52 条公开 + 8 条私有 hidden_test | `tasks/v0.3/`、`Data/private_hidden_test/` |
+| 公开切分 | **train 12 / dev 8 / validation 16 / generalization 16** | `tasks/v0.3/splits.json`、`tasks/manifest.json` |
+| 9 个 family | 公开集每个 ≥5；含私有集每个 ≥6 | `tasks/manifest.json` |
+| 公开种子 | **20 个**（10 个原始 + 10 个 v0.3 克隆） | `tasks/v0.3/seeds/` |
+| 泄漏检查 | **0 违规**；manifest 可确定性重建 | `python tasks/generate.py` |
+| dev 冒烟 | **8 / 8 PASS**（StubPolicy，非模型能力） | `reports/smoke_report.*` |
+| 分层 Verifier 审计 | 参考 **52/52**；适用变异 **361/361 被拒**；蜕变 **14/14**；`row_errors=0` | `reports/verifier_audit_v2.*` |
+| 私有 hidden 回放 | **8 / 8 PASS**；哈希承诺 17 个文件 | `scripts/private_eval.py`、`tasks/private_manifest.sha256` |
+| 单元测试 | **191 / 191 通过** | `python -m unittest discover -s tests` |
+| 双人盲审 | **60 case = 35 reference + 25 hard negative**；盲表 case_id 为不透明 `C-…`，不泄露表/task/negative kind；双审评分 + 仲裁已用合成表单端到端验证 | `scripts/make_audit_sheet.py`、`scripts/score_human_audit.py`、`tests/test_dual_review.py` |
+| CU 消耗 | **≈0**（未训练、未调用 API） | — |
+
+## 2. v0.3 改了什么
+
+1. **60 条任务**：v0.2 的 30 条模板实例复制到 v0.3；新增 22 条公开克隆 + 8 条私有克隆。
+2. **独立 train split**：12 条 train 使用新 `template_id` 与新种子，不进入 eval；切分由 `tasks/v0.3/splits.json` 显式控制，不再用哈希随机。
+3. **私有 hidden_test**：8 条任务、8 个种子、参考脚本只放 `Data/private_hidden_test/`；公开仓库只提交 `tasks/private_manifest.sha256` 哈希承诺与 `scripts/private_eval.py`。
+4. **hard negatives**：新增错误幂等键/原因、漏前置读取、越权写、范围外成功写、重复复检等构造器；`verifier_audit_v2.py` 的变异数从 147 扩到 361，全部被拒。
+5. **双人盲审**：`make_audit_sheet.py` 生成 35 A + 25 B；`score_human_audit.py` 支持双 reviewer、Cohen's kappa、分歧仲裁与 hard-negative 分类。
+6. **统计口径修正**：35/35 的 Wilson 95% 下限为 **90.1%**；30/30 只有 88.6%，不再用 30 条声称 ≥90%。
+
+## 3. 公开/私有边界
+
+- 公开：`tasks/v0.3/*.json`（52 条）、`tasks/v0.3/seeds/*.json`（20 个）、`tasks/v0.3/smoke.json`（52 条参考脚本，**不上传 HF**）、`tasks/v0.3/splits.json`、`tasks/manifest.json`。
+- 私有：`Data/private_hidden_test/`（8 条任务、8 个种子、参考脚本、私有报告）。
+- 公开承诺：`tasks/private_manifest.sha256`（17 个文件的 SHA-256；不含任务内容）。
+- 私有集是公开模板的实例变体，不是全新任务族；它防内容泄露，不防模板污染。
+
+## 4. 人工审核（Batch 2 门禁）
+
+- 60 case：35 条 reference（表 A）+ 25 条 hard negative（表 B）。
+- 两名独立 reviewer 各自填写盲评表；表里不显示 Verifier 判定、表 A/B 标签、task_id、negative kind。
+- 盲表 case_id 使用 `C-<sha256(case_key)[:10]>` 不透明 ID；内部 `case_key`（`A-<task_id>` / `B-<task_id>-<kind>`）只存在于 key 文件，表单本身不含 `T-0xxx` 或负控制类型字样。
+- 门禁：两名 reviewer 各自 vs expected ≥90%；Cohen's kappa ≥0.60；所有分歧完成仲裁；无 Verifier error。
+- 35/35 的 Wilson 95% 下限 90.1%，满足“95% 水平下 ≥90%”的样本量要求。
+- 当前状态：**待两名人工审核者填写**。AI 预审只作第三信号，不计入双人门禁。
+
+## 5. 已知限制
+
+1. 60 条任务仍不能支撑能力结论；M2 准入要求 ≥200 条独立评测任务。
+2. 私有 hidden_test 是公开模板的实例变体，不是全新任务族。
+3. 回答评分是确定性 rubric；不评价推理质量、细微事实错误或多轮对话。
+4. 无模型基线；smoke 数字来自脚本夹具。
+5. 双人审核尚未完成；本报告不宣称人工门禁已通过。
+
+## 6. 复现
+
+```powershell
+cd llm-posttraining-lab
+python -m unittest discover -s tests -v
+python tasks/generate.py
+python run_cli.py smoke
+python run_cli.py dataset-check
+python scripts/verifier_audit_v2.py
+python scripts/private_eval.py
+python scripts/make_audit_sheet.py
+```
+
+## 7. 下一步
+
+1. 两名独立审核者填写 `reports/human_audit_batch2_form_r1.csv` / `_r2.csv`。
+2. 运行 `score_human_audit.py --dual`，检查 90% / kappa 0.60 / 仲裁。
+3. 若通过，发布 HF v0.3（只上传 52 条公开任务 + 20 个公开种子）。
+4. Batch 3：200–300 条独立评测任务、私有隐藏集、模型基线。

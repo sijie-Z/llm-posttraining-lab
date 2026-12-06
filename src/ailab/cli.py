@@ -6,7 +6,7 @@ smoke
     Run the StubPolicy smoke script over the manifest's ``dev`` split and write
     ``reports/smoke_report.json`` / ``.md``.
 run --split X --trials K --out DIR
-    Run one split of ``tasks/v0.2`` with the (smoke) StubPolicy script.
+    Run one split of ``tasks/v0.3`` with the (smoke) StubPolicy script.
 dataset-check
     Import ``tasks/generate.py`` and print its ``check_leakage()`` result.
 
@@ -28,10 +28,10 @@ from .schema import load_seed_state, validate_task
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TASKS_DIR = REPO_ROOT / "tasks"
-TASK_FILES_DIR = TASKS_DIR / "v0.2"
-SEED_DIR = TASKS_DIR / "seed_states"
+TASK_FILES_DIR = TASKS_DIR / "v0.3"
+SEED_DIR = TASK_FILES_DIR / "seeds"
 MANIFEST_PATH = TASKS_DIR / "manifest.json"
-DEFAULT_SCRIPT_PATH = TASKS_DIR / "smoke" / "dev_smoke.json"
+DEFAULT_SCRIPT_PATH = TASK_FILES_DIR / "smoke.json"
 REPORTS_DIR = REPO_ROOT / "reports"
 
 _SUMMARY_KEYS = (
@@ -415,7 +415,7 @@ def _cmd_dataset_check(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="ailab",
-        description="LLM post-training lab CLI: smoke / run / dataset-check (SPEC v0.1)",
+        description="LLM post-training lab CLI: smoke / run / dataset-check (SPEC v0.3)",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 

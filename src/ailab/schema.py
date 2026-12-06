@@ -12,7 +12,10 @@ from .checks import (
     TRACE_ASSERTION_TYPES,
 )
 
-DATASET_REVISION = "v0.2.0"
+DATASET_REVISION = "v0.3.0"
+# v0.2 tasks remain loadable during the v0.3 migration; new tasks must use
+# DATASET_REVISION. The manifest records DATASET_REVISION.
+ALLOWED_DATASET_REVISIONS = ("v0.2.0", "v0.3.0")
 
 TASK_FAMILIES = (
     "single_tool",
@@ -223,9 +226,9 @@ def validate_task(data: dict) -> Task:
     where = f"task:{data.get('task_id', '<unknown>')}"
     if data.get("schema_version") != "task-v3":
         raise SchemaError(f"{where}: schema_version must be 'task-v3'")
-    if data.get("dataset_revision") != DATASET_REVISION:
+    if data.get("dataset_revision") not in ALLOWED_DATASET_REVISIONS:
         raise SchemaError(
-            f"{where}: dataset_revision must be '{DATASET_REVISION}'"
+            f"{where}: dataset_revision must be one of {ALLOWED_DATASET_REVISIONS}"
         )
     task_id = _require(data, "task_id", str, where)
     template_id = _require(data, "template_id", str, where)

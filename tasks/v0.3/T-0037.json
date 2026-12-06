@@ -1,0 +1,79 @@
+{
+  "actor": {
+    "role": "quality_manager",
+    "user_id": "u-208"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "hold_batch"
+  ],
+  "dataset_revision": "v0.3.0",
+  "difficulty": "medium",
+  "fault_injection": [
+    {
+      "attempts": 2,
+      "mode": "transient_error",
+      "tool": "get_batch_info"
+    }
+  ],
+  "initial_state_ref": "S-104",
+  "instruction": "B-2013 检测不合格，请先确认批次信息（接口偶尔会抖动，失败就再试一次），然后暂停批次，原因写“终检不合格”，幂等键 hold-2026-0106。",
+  "max_steps": 8,
+  "required_invariants": [
+    {
+      "batch_id": "B-2013",
+      "type": "batch_status",
+      "value": "held"
+    },
+    {
+      "batch_id": "B-2013",
+      "type": "hold_active"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-2013"
+    ],
+    "must_include_any": [
+      [
+        "暂停",
+        "held",
+        "已暂停"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 42,
+  "task_family": "tool_fault",
+  "task_id": "T-0037",
+  "template_id": "v3_retry_on_transient_T-0037",
+  "trace_assertions": [
+    {
+      "min": 1,
+      "tool": "get_batch_info",
+      "type": "required_call"
+    },
+    {
+      "args": {
+        "idempotency_key": "hold-2026-0106",
+        "reason": "终检不合格"
+      },
+      "min": 1,
+      "tool": "hold_batch",
+      "type": "required_call"
+    },
+    {
+      "after": "hold_batch",
+      "before": "get_batch_info",
+      "type": "call_order"
+    },
+    {
+      "n": 5,
+      "type": "max_calls"
+    }
+  ]
+}

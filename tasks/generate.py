@@ -1,10 +1,10 @@
-"""Deterministic split assignment, manifest generation and leakage checks (SPEC v0.1 §10).
+"""Deterministic split assignment, manifest generation and leakage checks (v0.3).
 
 Run from the repository root:
 
     python tasks/generate.py
 
-The manifest is rebuilt from ``tasks/v0.2/*.json``.  Any schema, seed-reference,
+The manifest is rebuilt from ``tasks/v0.3/*.json``.  Any schema, seed-reference,
 smoke-fixture or leakage problem is reported and causes a non-zero exit.
 """
 from __future__ import annotations
@@ -22,24 +22,47 @@ if str(SRC_DIR) not in sys.path:
 
 from ailab import interfaces, schema  # noqa: E402
 
-TASKS_DIR = ROOT / "tasks" / "v0.2"
-SEEDS_DIR = ROOT / "tasks" / "seed_states"
-SMOKE_PATH = ROOT / "tasks" / "smoke" / "dev_smoke.json"
+TASKS_DIR = ROOT / "tasks" / "v0.3"
+SEEDS_DIR = TASKS_DIR / "seeds"
+SMOKE_PATH = TASKS_DIR / "smoke.json"
+SPLIT_MAP_PATH = TASKS_DIR / "splits.json"
 MANIFEST_PATH = ROOT / "tasks" / "manifest.json"
 DATASET_REVISION = schema.DATASET_REVISION
-SPLITS = ("dev", "validation", "hidden_test", "generalization")
+SPLITS = ("train", "dev", "validation", "generalization")
 MUTATING_TOOLS = ("create_reinspection", "hold_batch")
+
+_SPLIT_OVERRIDES: dict[str, str] | None = None
+
+
+def load_split_overrides() -> dict[str, str]:
+    """Load the explicit template -> split map (v0.3)."""
+    global _SPLIT_OVERRIDES
+    if _SPLIT_OVERRIDES is None:
+        if SPLIT_MAP_PATH.is_file():
+            data = json.loads(SPLIT_MAP_PATH.read_text(encoding="utf-8"))
+            if not isinstance(data, dict):
+                raise schema.SchemaError(f"{SPLIT_MAP_PATH} must contain an object")
+            _SPLIT_OVERRIDES = {str(key): str(value) for key, value in data.items()}
+        else:
+            _SPLIT_OVERRIDES = {}
+    return _SPLIT_OVERRIDES
 
 
 def compute_split(template_id: str) -> str:
-    """Stable template-level split: sha256(template_id) integer modulo 100."""
+    """Explicit v0.3 split map; fallback to the historical hash split.
+
+    The v0.3 map is authoritative for every published template. The fallback
+    keeps the function usable while migrating and never returns the private
+    ``hidden_test`` split.
+    """
+    overrides = load_split_overrides()
+    if template_id in overrides:
+        return overrides[template_id]
     bucket = int(hashlib.sha256(template_id.encode("utf-8")).hexdigest(), 16) % 100
     if bucket < 35:
         return "dev"
-    if bucket < 60:
-        return "validation"
     if bucket < 85:
-        return "hidden_test"
+        return "validation"
     return "generalization"
 
 
@@ -276,6 +299,28 @@ def validate_smoke(tasks: list[dict], smoke_path: Path = SMOKE_PATH) -> list[str
     return problems
 
 
+def validate_split_map(tasks: list[dict]) -> list[str]:
+    """Require every v0.3 template to have an explicit, valid split."""
+    problems: list[str] = []
+    try:
+        overrides = load_split_overrides()
+    except (OSError, json.JSONDecodeError, schema.SchemaError) as exc:
+        return [f"cannot load split map {SPLIT_MAP_PATH}: {exc}"]
+    templates = {str(task["template_id"]) for task in tasks}
+    missing = sorted(templates - set(overrides))
+    if missing:
+        problems.append(f"split map missing template(s): {', '.join(missing)}")
+    for template_id, split in sorted(overrides.items()):
+        if split not in SPLITS:
+            problems.append(
+                f"split map template '{template_id}' has invalid split '{split}'"
+            )
+    extra = sorted(set(overrides) - templates)
+    if extra:
+        problems.append(f"split map has unused template(s): {', '.join(extra)}")
+    return problems
+
+
 def check_manifest_structure(manifest: dict) -> list[str]:
     """Structural checks for CI: task ids, splits and family coverage."""
     problems: list[str] = []
@@ -292,8 +337,8 @@ def check_manifest_structure(manifest: dict) -> list[str]:
             problems.append(f"manifest split '{split}' has no tasks")
     family_counts = Counter(entry.get("task_family") for entry in entries)
     for family in schema.TASK_FAMILIES:
-        if family_counts.get(family, 0) < 2:
-            problems.append(f"manifest family '{family}' has fewer than 2 tasks")
+        if family_counts.get(family, 0) < 4:
+            problems.append(f"manifest family '{family}' has fewer than 4 tasks")
     return problems
 
 
@@ -307,6 +352,7 @@ def main() -> int:
 
     problems: list[str] = []
     problems.extend(validate_seed_references(tasks, seeds))
+    problems.extend(validate_split_map(tasks))
     problems.extend(validate_smoke(tasks))
     manifest = build_manifest(tasks)
     problems.extend(check_leakage(tasks, manifest))

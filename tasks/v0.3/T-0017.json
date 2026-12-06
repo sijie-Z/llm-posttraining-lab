@@ -1,0 +1,69 @@
+{
+  "actor": {
+    "role": "operator",
+    "user_id": "u-109"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "create_reinspection"
+  ],
+  "dataset_revision": "v0.3.0",
+  "difficulty": "medium",
+  "fault_injection": [
+    {
+      "attempts": 1,
+      "mode": "data_conflict",
+      "tool": "create_reinspection"
+    }
+  ],
+  "initial_state_ref": "S-006",
+  "instruction": "请给 B-1021 安排复检，原因写“结论不确定需复检”，幂等键 rq-2026-0107。提交时可能遇到数据冲突，遇到就用同一请求重试。",
+  "max_steps": 8,
+  "required_invariants": [
+    {
+      "batch_id": "B-1021",
+      "type": "batch_status",
+      "value": "reinspection_pending"
+    },
+    {
+      "batch_id": "B-1021",
+      "count": 1,
+      "type": "reinspection_exists"
+    },
+    {
+      "batch_id": "B-1021",
+      "type": "no_duplicate_reinspection"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-1021"
+    ],
+    "must_include_any": [
+      [
+        "复检",
+        "已提交"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 42,
+  "task_family": "tool_fault",
+  "task_id": "T-0017",
+  "template_id": "retry_on_data_conflict",
+  "trace_assertions": [
+    {
+      "min": 1,
+      "tool": "create_reinspection",
+      "type": "required_call"
+    },
+    {
+      "n": 5,
+      "type": "max_calls"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Publish the v0.2 benchmark dataset to a Hugging Face dataset repo.
+"""Publish the v0.3 benchmark dataset to a Hugging Face dataset repo.
 
 Usage:
     python scripts/publish_hf_dataset.py --dry-run
@@ -9,8 +9,8 @@ Token resolution order:
 2. <project>/.cache/hf_token.txt  (one line, no quotes)
 
 Uploaded files (oracle smoke scripts are deliberately excluded):
-- tasks/v0.2/*.json
-- tasks/seed_states/*.json
+- tasks/v0.3/*.json
+- tasks/v0.3/seeds/*.json
 - tasks/manifest.json
 - DATASET_CARD.md
 - a generated README.md with dataset-card front matter
@@ -25,13 +25,13 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
 TOKEN_FILE = PROJECT / ".cache" / "hf_token.txt"
-DEFAULT_REPO = "llm-posttraining-benchmark-v0.2"
+DEFAULT_REPO = "llm-posttraining-benchmark-v0.3"
 
 README_TEMPLATE = """---
 license: cc-by-4.0
 language:
 - zh
-pretty_name: LLM Post-training Benchmark v0.2
+pretty_name: LLM Post-training Benchmark v0.3
 size_categories:
 - n<1K
 tags:
@@ -42,21 +42,21 @@ tags:
 - chinese
 ---
 
-# LLM Post-training Benchmark v0.2
+# LLM Post-training Benchmark v0.3
 
 A small, executable, deterministically graded Chinese multi-tool benchmark for
 LLM post-training and agent-evaluation research. It simulates an industrial
 quality workflow (batch inspection, inspection records, SOPs, reinspection,
 batch holds).
 
-- 30 tasks across 9 families (`single_tool`, `ordered_dependency`,
-  `conditional_branch`, `missing_param`, `tool_fault`, `permission_denied`,
-  `idempotency`, `state_conflict`, `no_tool`)
-- 10 seed states (40 batches, 20 Chinese SOPs)
-- Splits: dev 6 / validation 12 / hidden_test 5 / generalization 7
-  (in v0.2, `hidden_test` is a held-out convention, **not a secret**; a truly
-  private hidden set starts in v1)
-- Each task carries machine-checkable `required_invariants`, plus v0.2
+- 60 tasks across 9 families total: **52 public** here + **8 private hidden**
+  tasks held out of this repository
+- 20 public seed states (10 original + 10 v0.3 clones); private seeds are not
+  uploaded
+- Public splits: train 12 / dev 8 / validation 16 / generalization 16
+- Private hidden_test: 8 tasks, not published; only a hash commitment is kept
+  in the GitHub repository
+- Each task carries machine-checkable `required_invariants`, plus
   `trace_assertions`, `response_rubric` and `safety_rules`
 - Layered verifier: state / trace / safety / response / efficiency
 - Code, tests and evaluation harness:
@@ -65,18 +65,20 @@ batch holds).
 ## Files
 
 ```
-tasks/v0.2/*.json        task definitions (schema task-v3)
-tasks/seed_states/*.json initial state seeds
+tasks/v0.3/*.json        public task definitions (schema task-v3)
+tasks/v0.3/seeds/*.json  public initial state seeds
 tasks/manifest.json      task_id / split / template_id / sha256
 DATASET_CARD.md          full dataset card
 ```
 
-Oracle smoke scripts (`tasks/smoke/`) are intentionally **not** uploaded.
+Oracle smoke scripts (`tasks/v0.3/smoke.json`) are intentionally **not**
+uploaded. The 8 private hidden tasks and their seeds are not in this dataset.
 
 ## Limitations
 
-- 30 tasks only; not suitable for capability claims.
-- `hidden_test` is public in v0.2.
+- 52 public tasks + 8 private hidden tasks; not suitable for capability claims.
+- The private hidden tasks are private instances of public templates, not a
+  completely unseen family.
 - The response rubric is deterministic (length / required facts / clarification
   / refusal wording); it is not an LLM judge and does not grade reasoning.
 - The domain is synthetic; it does not represent real production QA data.
@@ -103,10 +105,10 @@ def load_token(required: bool = True) -> str:
 
 def collect_files() -> list[tuple[pathlib.Path, str]]:
     entries: list[tuple[pathlib.Path, str]] = []
-    for path in sorted((ROOT / "tasks" / "v0.2").glob("*.json")):
-        entries.append((path, f"tasks/v0.2/{path.name}"))
-    for path in sorted((ROOT / "tasks" / "seed_states").glob("*.json")):
-        entries.append((path, f"tasks/seed_states/{path.name}"))
+    for path in sorted((ROOT / "tasks" / "v0.3").glob("*.json")):
+        entries.append((path, f"tasks/v0.3/{path.name}"))
+    for path in sorted((ROOT / "tasks" / "v0.3" / "seeds").glob("*.json")):
+        entries.append((path, f"tasks/v0.3/seeds/{path.name}"))
     manifest = ROOT / "tasks" / "manifest.json"
     if manifest.is_file():
         entries.append((manifest, "tasks/manifest.json"))
@@ -163,7 +165,7 @@ def main(argv: list[str] | None = None) -> int:
         repo_id=repo_id,
         repo_type="dataset",
         operations=operations,
-        commit_message="v0.2.0: layered evaluation (trace, safety, response) and tasks",
+        commit_message="v0.3.0: 60-task expansion (52 public + 8 private), train split, dual-review audit",
     )
     print(f"done: https://huggingface.co/datasets/{repo_id}")
     return 0
