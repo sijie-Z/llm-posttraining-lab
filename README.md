@@ -40,7 +40,7 @@ python scripts/verifier_audit_v2.py
 
 ## v0.2 验收（M1）
 
-- 单元测试 166 个全部通过
+- 单元测试 167 个全部通过
 - 任务 30 条，覆盖 9 个 task_family（每个 ≥2 条）；10 个种子状态
 - `generate.py` 重建 manifest 且泄漏检查 0 违规；manifest 额外做结构检查
 - StubPolicy 在 dev split 跑通并产出 `reports/smoke_report.*`
@@ -55,7 +55,7 @@ python scripts/verifier_audit_v2.py
 ## 人工审核（M1 门禁）
 
 1. 生成审核材料：`python scripts/make_audit_sheet.py`（填完后不要重跑，否则会覆盖判定）
-2. 打开 `reports/human_audit_form.csv`，逐行填“你的判定”（`对` / `错`）；不要先看 `reports/human_audit_key.json`。
+2. 打开 `reports/human_audit_form.csv`，逐行看角色 / 指令 / 状态 / 调用 / 工具返回 / 回答，在“你的判定”填 `对` / `错`；不要先看 `reports/human_audit_key.json`。
 3. 保存后运行：`python scripts/score_human_audit.py --reviewer 你的名字`
 4. 结果写入 `reports/human_audit_result.md` / `.json`；表 A 一致率 ≥90% 才通过，<85% 触发止损。
 

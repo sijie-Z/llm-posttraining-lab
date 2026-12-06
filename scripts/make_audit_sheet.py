@@ -156,6 +156,31 @@ def calls_summary(trace, sep="<br>"):
     return sep.join(parts)
 
 
+def read_results_summary(trace, sep="<br>"):
+    """Compact successful read results so the reviewer can check the answer."""
+    parts = []
+    for entry in trace:
+        if str(entry.status).lower() != "ok":
+            continue
+        result = entry.result
+        if entry.tool == "get_batch_info" and isinstance(result, dict):
+            parts.append(
+                f"get_batch_info: status={result.get('status')}, "
+                f"quantity={result.get('quantity')}"
+            )
+        elif entry.tool == "get_inspection_result" and isinstance(result, dict):
+            inspections = result.get("inspections") or []
+            latest = inspections[-1] if inspections else {}
+            parts.append(
+                f"get_inspection_result: result={latest.get('result')}, "
+                f"defect_rate={latest.get('defect_rate')}"
+            )
+        elif entry.tool == "retrieve_sop" and isinstance(result, dict):
+            sops = result.get("sops") or []
+            parts.append(f"retrieve_sop: {len(sops)} SOP(s)")
+    return sep.join(parts) or "—"
+
+
 def esc(text):
     return str(text).replace("|", "\\|").replace("\n", " ")
 
@@ -201,6 +226,7 @@ def collect_rows(tasks, seeds):
                 "label": str(i),
                 "task_id": task["task_id"],
                 "mutant": "",
+                "role": (task.get("actor") or {}).get("role", ""),
                 "instruction": task["instruction"],
                 "state": state_summary(
                     seeds[task["initial_state_ref"]],
@@ -208,6 +234,7 @@ def collect_rows(tasks, seeds):
                     batch_ids_for(task, calls),
                 ),
                 "calls": calls_summary(trace),
+                "tool_return": read_results_summary(trace),
                 "answer": final_answer or "",
                 "verifier_passed": passed,
                 "failed_layers": layer_status(verdict),
@@ -242,6 +269,7 @@ def collect_rows(tasks, seeds):
                 "label": str(n_b),
                 "task_id": task["task_id"],
                 "mutant": name,
+                "role": (task.get("actor") or {}).get("role", ""),
                 "instruction": task["instruction"],
                 "state": state_summary(
                     seeds[task["initial_state_ref"]],
@@ -249,6 +277,7 @@ def collect_rows(tasks, seeds):
                     batch_ids_for(task, mutant_calls),
                 ),
                 "calls": calls_summary(trace),
+                "tool_return": read_results_summary(trace),
                 "answer": final_answer or "",
                 "verifier_passed": passed,
                 "failed_layers": layer_status(verdict),
@@ -269,7 +298,7 @@ def render_markdown(rows):
         "## 先做盲评（用于门禁）",
         "",
         "1. 打开 `reports/human_audit_form.csv`（UTF-8；Excel 打开时选 UTF-8 或直接双击）。",
-        "2. 逐行看指令 / 初始→最终 / 调用 / 回答，在“你的判定”填 `对` 或 `错`；备注可选。",
+        "2. 逐行看指令 / 角色 / 初始→最终 / 调用 / 工具返回 / 回答，在“你的判定”填 `对` 或 `错`；备注可选。",
         "3. **不要先打开 `reports/human_audit_key.json`**（里面有预期结果，会锚定判断）。",
         "4. 保存后运行：",
         "",
@@ -285,15 +314,17 @@ def render_markdown(rows):
         "",
         "## 表 A：参考脚本（透明版，含 Verifier 判定）",
         "",
-        "| # | 任务 | 指令 | 初始 → 最终 | 调用 | 回答 | Verifier | 失败层 | 你的判定 | 备注 |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| # | 任务 | 角色 | 指令 | 初始 → 最终 | 调用 | 工具返回 | 回答 | Verifier | 失败层 | 你的判定 | 备注 |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for row in rows:
         if row["table"] != "A":
             continue
         lines.append(
-            f"| {row['label']} | {row['task_id']} | {esc(row['instruction'])} | "
-            f"{esc(row['state'])} | {esc(row['calls'])} | {esc(row['answer'])} | "
+            f"| {row['label']} | {row['task_id']} | {esc(row['role'])} | "
+            f"{esc(row['instruction'])} | "
+            f"{esc(row['state'])} | {esc(row['calls'])} | {esc(row['tool_return'])} | "
+            f"{esc(row['answer'])} | "
             f"{'PASS' if row['verifier_passed'] else 'FAIL'} | {row['failed_layers']} |  |  |"
         )
 
@@ -301,15 +332,16 @@ def render_markdown(rows):
         "",
         "## 表 B：负控制变异（透明版，含 Verifier 判定）",
         "",
-        "| # | 任务 | 变异 | 初始 → 最终 | 调用 | 回答 | Verifier | 失败层 | 你的判定 | 备注 |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "| # | 任务 | 角色 | 变异 | 初始 → 最终 | 调用 | 工具返回 | 回答 | Verifier | 失败层 | 你的判定 | 备注 |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for row in rows:
         if row["table"] != "B":
             continue
         lines.append(
-            f"| B{row['label']} | {row['task_id']} | {esc(row['mutant'])} | "
-            f"{esc(row['state'])} | {esc(row['calls'])} | {esc(row['answer'])} | "
+            f"| B{row['label']} | {row['task_id']} | {esc(row['role'])} | "
+            f"{esc(row['mutant'])} | {esc(row['state'])} | {esc(row['calls'])} | "
+            f"{esc(row['tool_return'])} | {esc(row['answer'])} | "
             f"{'PASS' if row['verifier_passed'] else 'FAIL'} | {row['failed_layers']} |  |  |"
         )
 
@@ -329,9 +361,11 @@ def write_blind_form(rows):
         form_rows.append(
             {
                 "case_id": case_id,
+                "角色": row["role"],
                 "指令": row["instruction"],
                 "初始→最终": row["state"].replace("<br>", "；"),
                 "工具调用": row["calls"].replace("<br>", "；"),
+                "工具返回": row["tool_return"].replace("<br>", "；"),
                 "最终回答": row["answer"],
                 "你的判定": "",
                 "备注": "",
@@ -351,7 +385,17 @@ def write_blind_form(rows):
     with form_path.open("w", encoding="utf-8-sig", newline="") as fh:
         writer = csv.DictWriter(
             fh,
-            fieldnames=["case_id", "指令", "初始→最终", "工具调用", "最终回答", "你的判定", "备注"],
+            fieldnames=[
+                "case_id",
+                "角色",
+                "指令",
+                "初始→最终",
+                "工具调用",
+                "工具返回",
+                "最终回答",
+                "你的判定",
+                "备注",
+            ],
             lineterminator="\n",
         )
         writer.writeheader()

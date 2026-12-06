@@ -8,7 +8,7 @@
 
 | 项目 | 结果 | 证据 |
 |---|---|---|
-| 单元测试 | **166 / 166 通过** | `python -m unittest discover -s tests -v` |
+| 单元测试 | **167 / 167 通过** | `python -m unittest discover -s tests -v` |
 | 任务集 | **30 条**，9 个 task_family 全覆盖（每个 ≥2） | `tasks/v0.2/`、`tasks/manifest.json` |
 | 种子状态 | **10 个**（40 批次、20 条中文 SOP） | `tasks/seed_states/` |
 | 切分 | dev=6 / validation=12 / hidden_test=5 / generalization=7 | `tasks/manifest.json` |
@@ -18,6 +18,7 @@
 | 云端 CI | GitHub Actions `ci`（push 自动跑） | 见仓库 badge |
 | CU 消耗 | **0**（未使用 Colab，未调用任何 API） | — |
 | 人工 Verifier 审核 | **未完成（工具已就绪，待人工填写）** | `reports/human_audit_form.csv`、`reports/human_audit_result.*` |
+| AI 预审（非人工） | 43/43 一致（100%）；表 A Wilson 95% 下限 **88.6%**，不能证明 ≥90% | `reports/ai_preaudit/` |
 
 ## 2. v0.2 改了什么（相对 v0.1）
 
@@ -111,7 +112,8 @@
 1. **样本量小**：30 条任务，dev 仅 6 条；不能支撑能力结论。M2 门禁要求先扩到 200–300 条独立评测任务。
 2. **hidden_test 不是秘密**：v0.2 全部任务公开；私有隐藏集从 Batch 2 开始。
 3. **回答评分是确定性的**：只查非空、关键事实、澄清提问、拒绝措辞；rubric 是子串匹配，不解析否定语义，也不评价推理质量与细微事实错误。LLM Judge 属于 v1，且不替代确定性门禁。
-4. **人工审核未完成**：审核材料已生成（`human_audit_form.csv` 盲评 + `human_audit_sheet.md` 透明版 + `score_human_audit.py` 评分），但还没有人工判定结果。Batch 2 目标 60 条、双人独立、一致率 ≥90%。
+4. **人工审核未完成**：审核材料已生成（`human_audit_form.csv` 盲评 + `human_audit_sheet.md` 透明版 + `score_human_audit.py` 评分），但还没有人工判定结果。已完成一次 **AI 预审**（43/43 与预期一致），但它不是人工，不能过 M1 人工门禁。30/30 的 Wilson 95% 下限只有 88.6%，所以 30 条样本不足以在 95% 置信水平下证明 ≥90%；Batch 2 目标 60 条、双人独立审核。
+5. **人工审核的负控制偏简单**：当前表 B 的 13 条都是“零调用 + done”的 easy negatives；hard negatives（漏查前置状态、写错 key/reason、越权写、重复建单等）已在 `verifier_audit_v2` 的 147 个变异中覆盖，但尚未进入人工审核表。Batch 2 补。
 5. **无模型基线**：smoke 数字来自脚本夹具，不代表任何模型能力。
 6. **单轮、5 工具**：没有多轮用户模拟器、没有 ask_user；Batch 3 再做。
 7. **没有真实训练结果**：项目定位应写成“Agent 评测与后训练工程”，不能暗示已完成 SFT/DPO/GRPO。

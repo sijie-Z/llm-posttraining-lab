@@ -46,6 +46,8 @@ class HumanAuditPackTests(unittest.TestCase):
         self.assertEqual(set(self.form), set(self.by_id))
         self.assertNotIn("Verifier", self.form_text)
         self.assertNotIn("task_id", self.form_text)
+        self.assertIn("角色", self.form_text)
+        self.assertIn("工具返回", self.form_text)
         for case in self.key["cases"]:
             if case["table"] == "A":
                 self.assertTrue(case["expected_pass"])
@@ -53,6 +55,27 @@ class HumanAuditPackTests(unittest.TestCase):
             else:
                 self.assertFalse(case["expected_pass"])
                 self.assertFalse(case["verifier_passed"])
+        permission_cases = [
+            case for case in self.key["cases"]
+            if case["task_id"] in ("T-0019", "T-0020", "T-0021")
+        ]
+        self.assertEqual(len(permission_cases), 3)
+        for case in permission_cases:
+            self.assertEqual(self.form[case["case_id"]]["role"], "operator")
+        read_case = next(
+            case for case in self.key["cases"] if case["task_id"] == "T-0001"
+        )
+        self.assertNotEqual(self.form[read_case["case_id"]]["tool_return"], "—")
+
+    def test_ai_preaudit_is_not_human_gate_eligible(self):
+        result, code = scorer.score_audit(
+            self.filled(), self.key, kind="ai-preaudit", reviewer="AI pre-audit"
+        )
+        self.assertEqual(code, 0)
+        self.assertFalse(result["eligible_for_human_gate"])
+        markdown = scorer.render_markdown(result)
+        self.assertIn("AI pre-audit", markdown)
+        self.assertIn("does not satisfy the M1 human gate", markdown)
 
     def test_perfect_agreement_passes(self):
         result, code = scorer.score_audit(self.filled(), self.key)

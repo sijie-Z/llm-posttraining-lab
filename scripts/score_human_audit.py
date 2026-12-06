@@ -133,6 +133,8 @@ def load_form_text(text: str, source: str = "<form>") -> dict[str, dict]:
         result[case_id] = {
             "judgment": judgment,
             "note": cell("备注").strip(),
+            "role": cell("角色") if "角色" in index else "",
+            "tool_return": cell("工具返回") if "工具返回" in index else "",
             "line": line_number,
         }
     return result
@@ -155,6 +157,7 @@ def score_audit(
     key: dict,
     *,
     reviewer: str = "anonymous",
+    kind: str = "human",
     min_agreement: float = 0.90,
     kill_threshold: float = 0.85,
     form_label: str = "reports/human_audit_form.csv",
@@ -235,6 +238,8 @@ def score_audit(
     result = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "reviewer": reviewer,
+        "kind": kind,
+        "eligible_for_human_gate": bool(kind == "human" and gate_passed),
         "form": form_label,
         "key": key_label,
         "n_cases": len(key_cases),
@@ -313,15 +318,25 @@ def render_markdown(result: dict) -> str:
 
     stats = result["stats"]
     gate = result["gate"]
+    is_human = result.get("kind", "human") == "human"
     lines = [
-        "# Human audit result",
+        "# Human audit result" if is_human else "# Audit result (AI pre-audit)",
         "",
+    ]
+    if not is_human:
+        lines += [
+            "> **This is an AI pre-audit, not a human audit. It does not satisfy "
+            "the M1 human gate.**",
+            "",
+        ]
+    lines += [
         f"- Reviewer: {result['reviewer']}",
         f"- Cases: {result['n_cases']}; completed: {result['n_completed']}; "
         f"missing: {result['n_missing']}",
-        f"- Gate: **{'PASS' if gate['passed'] else 'FAIL'}** "
+        f"- Gate calculation: **{'PASS' if gate['passed'] else 'FAIL'}** "
         f"(table A human-vs-Verifier and human-vs-expected both >= "
         f"{gate['min_agreement']:.0%}; complete form; no Verifier error)",
+        f"- Human-gate eligible: **{'YES' if result.get('eligible_for_human_gate') else 'NO'}**",
         f"- Kill criterion: **{'TRIGGERED' if gate['kill_criterion'] else 'not triggered'}** "
         f"(table A < {gate['kill_threshold']:.0%})",
         "",
@@ -396,7 +411,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--form", default=str(FORM_PATH))
     parser.add_argument("--key", default=str(KEY_PATH))
     parser.add_argument("--out-dir", default=str(ROOT / "reports"))
+    parser.add_argument(
+        "--basename",
+        default="human_audit_result",
+        help="output file stem (default: human_audit_result)",
+    )
     parser.add_argument("--reviewer", default="anonymous")
+    parser.add_argument(
+        "--kind",
+        choices=("human", "ai-preaudit"),
+        default="human",
+        help="human audit (M1 gate) or AI pre-audit (diagnostic only)",
+    )
     parser.add_argument("--min-agreement", type=float, default=0.90)
     parser.add_argument("--kill-threshold", type=float, default=0.85)
     args = parser.parse_args(argv)
@@ -421,6 +447,7 @@ def main(argv: list[str] | None = None) -> int:
             form,
             key,
             reviewer=args.reviewer,
+            kind=args.kind,
             min_agreement=args.min_agreement,
             kill_threshold=args.kill_threshold,
             form_label=form_label,
@@ -434,8 +461,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    json_path = out_dir / "human_audit_result.json"
-    md_path = out_dir / "human_audit_result.md"
+    json_path = out_dir / f"{args.basename}.json"
+    md_path = out_dir / f"{args.basename}.md"
     json_path.write_text(
         json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
     )

@@ -251,7 +251,7 @@ class Policy(Protocol):
 
 ## 11. 测试与验收（M1 数字门禁）
 
-- 所有模块 `python -m unittest discover -s tests -v` 全绿（当前 166 个）。
+- 所有模块 `python -m unittest discover -s tests -v` 全绿（当前 167 个）。
 - `generate.py` 能重建 `tasks/manifest.json` 且泄漏检查为 0 违规。
 - `python -m ailab.cli smoke` 用 StubPolicy 跑通 dev split，产出 `reports/smoke_report.md` + `.json`。
 - 种子任务 ≥30 条、覆盖全部 9 个 task_family；每个 family ≥2 条。
