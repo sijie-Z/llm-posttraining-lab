@@ -7,7 +7,7 @@ Dataset on Hugging Face（v0.2 历史版）: https://huggingface.co/datasets/sij
 Colab smoke (one click): https://colab.research.google.com/github/sijie-Z/llm-posttraining-lab/blob/main/notebooks/colab_m1_smoke.ipynb
 
 本仓库实现 v2.0 方案 M1 的可运行闭环：**多工具业务模拟器 + 分层确定性 Verifier + 评测 Harness**。
-v0.3 是 Batch 2 的数据与审核扩展：从 30 条扩到 **60 条**（52 条公开 + 8 条私有 hidden_test），加入 **独立 train split**、**35 条 reference + 25 条 hard-negative 的双人盲审工具**。不训练模型、不接 UI。代码/审核工具当前为 **v0.3.1**（修复审核表单中的 hard-negative 提示词泄露）；数据集 revision 仍为 `v0.3.0`。
+v0.3 是 Batch 2 的数据与审核扩展：从 30 条扩到 **60 条**（52 条公开 + 8 条私有 hidden_test），加入 **独立 train split**、**35 条 reference + 25 条 hard-negative 的双人盲审工具**。不训练模型、不接 UI。代码/审核工具当前为 **v0.3.2**（修复审核表单中的 hard-negative 提示词泄露，并把表 B 纳入双审门禁）；数据集 revision 仍为 `v0.3.0`。
 
 - 契约与决策：[SPEC.md](SPEC.md)
 - 数据集说明：[DATASET_CARD.md](DATASET_CARD.md)

@@ -1,8 +1,8 @@
-# 发布指南（GitHub / Hugging Face，工具 v0.3.1 / 数据集 v0.3.0）
+# 发布指南（GitHub / Hugging Face，工具 v0.3.2 / 数据集 v0.3.0）
 
-当前状态（2026-12-07，代码/审核工具 v0.3.1 / 公开数据集 v0.3.0）：**GitHub 已发布 v0.3.1（tag `v0.3.1`）；HF v0.3 待双人审核完成后发布**
+当前状态（2026-12-07，代码/审核工具 v0.3.2 / 公开数据集 v0.3.0）：**GitHub 已发布 v0.3.2（tag `v0.3.2`）；HF v0.3 待双人审核完成后发布**
 
-- GitHub：https://github.com/sijie-Z/llm-posttraining-lab （public；Colab notebook 从 tag `v0.3.1` 下载代码）
+- GitHub：https://github.com/sijie-Z/llm-posttraining-lab （public；Colab notebook 从 tag `v0.3.2` 下载代码）
 - Hugging Face 数据集 v0.2（历史）：https://huggingface.co/datasets/sijieZ/llm-posttraining-benchmark-v0.2
 - Hugging Face 数据集 v0.1（历史）：https://huggingface.co/datasets/sijieZ/llm-posttraining-benchmark-v0.1
 - v0.3 公开集：52 条任务 + 20 个公开种子；8 条私有 hidden_test **不上传**，只在 `Data/private_hidden_test/`。
@@ -22,7 +22,7 @@ python scripts/make_audit_sheet.py
 python scripts/package_release.py
 ```
 
-打包生成 `releases/llm-posttraining-lab-v0.3.1.zip` 与 `.sha256`。发布前确认：
+打包生成 `releases/llm-posttraining-lab-v0.3.2.zip` 与 `.sha256`。发布前确认：
 
 - `tasks/manifest.json` 与 `git diff` 一致；
 - `tasks/v0.3/smoke.json` 覆盖 52 条公开任务；
@@ -63,7 +63,7 @@ Dataset Card 至少包含：来源（自建模板）、许可、生成方式、s
 - [ ] 测试全绿；manifest 重建一致；泄漏检查 0。
 - [ ] 公开 52 + 私有 8 = 60 条；9 个 family 每个 ≥4（公开集 ≥5）。
 - [ ] 分层 Verifier 审计通过：参考全过；所有适用变异被拒；蜕变用例全过；row_errors=0。
-- [ ] 双人盲审 60 case：35 reference + 25 hard negative；两名 reviewer 各自 ≥90%；Cohen's kappa ≥0.60；分歧全部仲裁。
+- [ ] 双人盲审 60 case：35 reference + 25 hard negative；两名 reviewer 各自的表 A 与表 B 一致率均 ≥90%；Cohen's kappa ≥0.60；分歧全部仲裁。
 - [ ] 35/35 的 Wilson 95% 下限 90.1%；不得用 30/30 的 88.6% 冒充 ≥90%。
 - [ ] 报告中的数字都有 n 与适用的 CI / 配对检验；脚本策略基线明确标注“非模型能力”。
 - [ ] 没有未测量效应宣称；没有“私有 hidden_test 是全新任务族”的宣称。

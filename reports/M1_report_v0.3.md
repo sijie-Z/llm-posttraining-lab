@@ -1,7 +1,7 @@
 # M1 报告 v0.3.0 — Batch 2 数据扩展与审核工具
 
 日期：2026-12-06（工具更新 2026-12-07）
-仓库：`llm-posttraining-lab`（SPEC v0.3.0；公开数据集 `dataset_revision=v0.3.0`；代码/审核工具 v0.3.1）
+仓库：`llm-posttraining-lab`（SPEC v0.3.0；公开数据集 `dataset_revision=v0.3.0`；代码/审核工具 v0.3.2）
 状态：**数据/评测/审核工具已实现并通过自测；双人人工审核待完成；无模型训练**
 
 ## 1. 结论摘要
@@ -16,7 +16,7 @@
 | dev 冒烟 | **8 / 8 PASS**（StubPolicy，非模型能力） | `reports/smoke_report.*` |
 | 分层 Verifier 审计 | 参考 **52/52**；适用变异 **361/361 被拒**；蜕变 **14/14**；`row_errors=0` | `reports/verifier_audit_v2.*` |
 | 私有 hidden 回放 | **8 / 8 PASS**；哈希承诺 17 个文件 | `scripts/private_eval.py`、`tasks/private_manifest.sha256` |
-| 单元测试 | **191 / 191 通过** | `python -m unittest discover -s tests` |
+| 单元测试 | **192 / 192 通过** | `python -m unittest discover -s tests` |
 | 双人盲审 | **60 case = 35 reference + 25 hard negative**；盲表 case_id 为不透明 `C-…`，不泄露表/task/negative kind；双审评分 + 仲裁已用合成表单端到端验证 | `scripts/make_audit_sheet.py`、`scripts/score_human_audit.py`、`tests/test_dual_review.py` |
 | CU 消耗 | **≈0**（未训练、未调用 API） | — |
 
@@ -41,7 +41,8 @@
 - 60 case：35 条 reference（表 A）+ 25 条 hard negative（表 B）。
 - 两名独立 reviewer 各自填写盲评表；表里不显示 Verifier 判定、表 A/B 标签、task_id、negative kind。
 - 盲表 case_id 使用 `C-<sha256(case_key)[:10]>` 不透明 ID；内部 `case_key`（`A-<task_id>` / `B-<task_id>-<kind>`）只存在于 key 文件，表单本身不含 `T-0xxx` 或负控制类型字样。
-- 门禁：两名 reviewer 各自 vs expected ≥90%；Cohen's kappa ≥0.60；所有分歧完成仲裁；无 Verifier error。
+- 门禁：两名 reviewer 各自在表 A（35 reference）与表 B（25 hard negative）上的 expected 一致率均 ≥90%；Cohen's kappa ≥0.60；所有分歧完成仲裁；无 Verifier error。表 B 低于 85% 也触发止损。
+- 全选“对”的退化表单（表 A 35/35、表 B 0/25）会被表 B 门槛拒绝；双审门禁不再只检查表 A。
 - 35/35 的 Wilson 95% 下限 90.1%，满足“95% 水平下 ≥90%”的样本量要求。
 - 当前状态：**待两名人工审核者填写**。AI 预审只作第三信号，不计入双人门禁。
 

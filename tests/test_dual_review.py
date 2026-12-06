@@ -116,6 +116,24 @@ class DualReviewTests(unittest.TestCase):
             self.assertEqual(stats["table_b_expected"]["n"], 25)
             self.assertTrue(result["per_reviewer"][reviewer]["gate"]["passed"])
 
+    def test_all_yes_cannot_pass_with_zero_hard_negatives(self):
+        # Both reviewers mark every case 对: table A is 35/35, but every hard
+        # negative is wrong.  The old gate only checked table A and passed.
+        all_yes = {case_id: True for case_id in self.by_id}
+        form_a = self._write_form("all_yes_a.csv", FORM_R1, overrides=all_yes)
+        form_b = self._write_form("all_yes_b.csv", FORM_R2, overrides=all_yes)
+        result, code = self._score(form_a, form_b)
+        self.assertEqual(code, 1)
+        self.assertFalse(result["dual_gate"]["passed"])
+        self.assertFalse(result["eligible_for_human_gate"])
+        self.assertFalse(result["dual_gate"]["checks"]["table_b"])
+        self.assertEqual(
+            result["tables"]["B"]["human_a_vs_expected"]["agree"], 0
+        )
+        self.assertTrue(
+            any("table B" in failure for failure in result["dual_gate"]["failures"])
+        )
+
     def test_ai_preaudit_never_satisfies_the_human_gate(self):
         form_a = self._write_form("preaudit_a.csv", FORM_R1)
         form_b = self._write_form("preaudit_b.csv", FORM_R2)

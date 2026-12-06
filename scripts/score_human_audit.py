@@ -8,9 +8,11 @@ This script joins the form with ``reports/human_audit_key.json`` and reports:
 * Wilson 95% CI, per table A / table B / overall;
 * every disagreement, plus any Verifier error on the fixtures.
 
-Gate (M1): table A human-vs-Verifier agreement >= 90%, complete form, and no
-Verifier error on the audit fixtures.  Table A < 85% triggers the kill rule.
-Table B is diagnostic but a Verifier miss is reported and blocks the gate.
+Gate (M1): table A human-vs-Verifier and human-vs-expected agreement >= 90%,
+complete form, and no Verifier error on the audit fixtures.  The dual Batch 2
+scorer additionally requires table B (hard negatives) agreement >= 90% for
+each reviewer; a table B below 85% also triggers the kill rule.  A Verifier
+miss on either table blocks the gate.
 
 Usage:
     python scripts/score_human_audit.py --reviewer "name"
@@ -160,11 +162,18 @@ def score_audit(
     kind: str = "human",
     review_note: str = "",
     min_agreement: float = 0.90,
+    min_table_b: float = 0.0,
     kill_threshold: float = 0.85,
     form_label: str = "reports/human_audit_form.csv",
     key_label: str = "reports/human_audit_key.json",
 ) -> tuple[dict, int]:
     """Return (result, exit_code).  Raises AuditError on malformed input."""
+    if (
+        not isinstance(min_table_b, (int, float))
+        or isinstance(min_table_b, bool)
+        or not 0.0 <= float(min_table_b) <= 1.0
+    ):
+        raise AuditError(f"min_table_b must be within [0, 1], got {min_table_b!r}")
     key_cases = {case["case_id"]: case for case in key.get("cases", [])}
     unknown = sorted(set(form) - set(key_cases))
     missing_key = sorted(set(key_cases) - set(form))
@@ -219,6 +228,17 @@ def score_audit(
 
     table_a_rate = stats["table_a_verifier"]["rate"]
     table_a_expected_rate = stats["table_a_expected"]["rate"]
+    table_b_rate = stats["table_b_verifier"]["rate"]
+    table_b_expected_rate = stats["table_b_expected"]["rate"]
+    table_b_passed = bool(
+        float(min_table_b) <= 0.0
+        or (
+            table_b_rate is not None
+            and table_b_expected_rate is not None
+            and table_b_rate >= float(min_table_b)
+            and table_b_expected_rate >= float(min_table_b)
+        )
+    )
     complete = not missing_judgment and len(completed) == len(key_cases)
     gate_passed = bool(
         complete
@@ -226,13 +246,27 @@ def score_audit(
         and table_a_expected_rate is not None
         and table_a_rate >= min_agreement
         and table_a_expected_rate >= min_agreement
+        and table_b_passed
         and not verifier_errors
     )
-    kill = bool(
-        table_a_rate is not None
+    table_b_kill = bool(
+        float(min_table_b) > 0.0
         and (
-            table_a_rate < kill_threshold
-            or table_a_expected_rate < kill_threshold
+            (table_b_rate is not None and table_b_rate < kill_threshold)
+            or (
+                table_b_expected_rate is not None
+                and table_b_expected_rate < kill_threshold
+            )
+        )
+    )
+    kill = bool(
+        table_b_kill
+        or (
+            table_a_rate is not None
+            and (
+                table_a_rate < kill_threshold
+                or table_a_expected_rate < kill_threshold
+            )
         )
     )
 
@@ -252,8 +286,10 @@ def score_audit(
         "stats": stats,
         "gate": {
             "min_agreement": min_agreement,
+            "min_table_b": float(min_table_b),
             "kill_threshold": kill_threshold,
             "passed": gate_passed,
+            "table_b_passed": table_b_passed,
             "kill_criterion": kill,
         },
         "verifier_errors": [
@@ -613,6 +649,7 @@ def _base_dual_result(
     key_label: str,
     adjudication_label: str | None,
     n_cases: int,
+    min_table_b: float = 0.90,
 ) -> dict:
     return {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
@@ -633,6 +670,7 @@ def _base_dual_result(
         "adjudicated": {},
         "dual_gate": {
             "passed": False,
+            "min_table_b": float(min_table_b),
             "unadjudicated": False,
             "checks": {},
             "failures": [],
@@ -654,6 +692,7 @@ def _invalid_dual_result(
     min_agreement: float,
     kill_threshold: float,
     min_kappa: float,
+    min_table_b: float = 0.90,
 ) -> tuple[dict, int]:
     result = dict(base)
     missing_a = validation["missing_judgments"]["a"]
@@ -670,6 +709,7 @@ def _invalid_dual_result(
     result["dual_gate"] = {
         "passed": False,
         "min_agreement": float(min_agreement),
+        "min_table_b": float(min_table_b),
         "kill_threshold": float(kill_threshold),
         "min_kappa": float(min_kappa),
         "kappa_rule": None,
@@ -677,6 +717,7 @@ def _invalid_dual_result(
         "checks": {
             "valid_forms": False,
             "both_reviewers_pass": False,
+            "table_b": False,
             "kappa": False,
             "no_verifier_errors": not result["verifier_errors"],
             "no_unadjudicated_disagreements": True,
@@ -695,12 +736,15 @@ def score_dual_audit(
     min_agreement: float = 0.90,
     kill_threshold: float = 0.85,
     min_kappa: float = 0.60,
+    min_table_b: float = 0.90,
     adjudication_path: str | pathlib.Path | None = None,
     kind: str = "human",
 ) -> tuple[dict, int]:
     """Score two independent blind reviews against one hidden key.
 
-    Returns ``(result, exit_code)``.  Exit code 2 means the forms are
+    Each reviewer must pass both table A (references) and table B (hard
+    negatives) at ``min_agreement``; table B below ``kill_threshold`` kills the
+    audit.  Returns ``(result, exit_code)``.  Exit code 2 means the forms are
     incomplete, their case sets do not match each other or the key, or the
     adjudication does not cover exactly the human-human disagreements.  With
     valid inputs, the code is 0 when the dual gate passes and 1 when it fails.
@@ -709,6 +753,7 @@ def score_dual_audit(
         ("min_agreement", min_agreement),
         ("kill_threshold", kill_threshold),
         ("min_kappa", min_kappa),
+        ("min_table_b", min_table_b),
     ):
         if (
             not isinstance(value, (int, float))
@@ -742,6 +787,7 @@ def score_dual_audit(
         key_label=key_label,
         adjudication_label=adjudication_label,
         n_cases=len(key_cases),
+        min_table_b=min_table_b,
     )
     validation = _validate_dual_forms(form_a, form_b, by_id)
     if not validation["ok"]:
@@ -754,6 +800,7 @@ def score_dual_audit(
             min_agreement=min_agreement,
             kill_threshold=kill_threshold,
             min_kappa=min_kappa,
+            min_table_b=min_table_b,
         )
 
     # Run the existing single-review scorer for each reviewer, keeping its
@@ -764,6 +811,7 @@ def score_dual_audit(
         reviewer=reviewer_a,
         kind=kind,
         min_agreement=min_agreement,
+        min_table_b=min_table_b,
         kill_threshold=kill_threshold,
         form_label=form_a_label,
         key_label=key_label,
@@ -774,6 +822,7 @@ def score_dual_audit(
         reviewer=reviewer_b,
         kind=kind,
         min_agreement=min_agreement,
+        min_table_b=min_table_b,
         kill_threshold=kill_threshold,
         form_label=form_b_label,
         key_label=key_label,
@@ -929,6 +978,10 @@ def score_dual_audit(
     per_reviewer_passed = bool(
         result_a["gate"]["passed"] and result_b["gate"]["passed"]
     )
+    table_b_passed = bool(
+        result_a["gate"].get("table_b_passed", True)
+        and result_b["gate"].get("table_b_passed", True)
+    )
     kappa_value = kappa_stats["kappa"]
     if kappa_value is None:
         kappa_rule = "observed_agreement"
@@ -940,6 +993,7 @@ def score_dual_audit(
     unadjudicated = bool(disagreements) and adjudication_path is None
     dual_passed = bool(
         per_reviewer_passed
+        and table_b_passed
         and kappa_passed
         and verifier_error_free
         and not unadjudicated
@@ -950,6 +1004,10 @@ def score_dual_audit(
         failures.append(f"reviewer A gate failed ({reviewer_a})")
     if not result_b["gate"]["passed"]:
         failures.append(f"reviewer B gate failed ({reviewer_b})")
+    if not table_b_passed:
+        failures.append(
+            f"table B hard-negative agreement below {float(min_table_b):.2f}"
+        )
     if not kappa_passed:
         if kappa_value is None:
             failures.append(
@@ -1054,6 +1112,7 @@ def score_dual_audit(
             "dual_gate": {
                 "passed": dual_passed,
                 "min_agreement": float(min_agreement),
+                "min_table_b": float(min_table_b),
                 "kill_threshold": float(kill_threshold),
                 "min_kappa": float(min_kappa),
                 "kappa_rule": kappa_rule,
@@ -1061,6 +1120,7 @@ def score_dual_audit(
                 "checks": {
                     "valid_forms": True,
                     "both_reviewers_pass": per_reviewer_passed,
+                    "table_b": table_b_passed,
                     "kappa": kappa_passed,
                     "no_verifier_errors": verifier_error_free,
                     "no_unadjudicated_disagreements": not unadjudicated,
@@ -1482,6 +1542,15 @@ def main(argv: list[str] | None = None) -> int:
         help="human audit (M1 gate) or AI pre-audit (diagnostic only)",
     )
     parser.add_argument("--min-agreement", type=float, default=0.90)
+    parser.add_argument(
+        "--min-table-b",
+        type=float,
+        default=None,
+        help=(
+            "minimum table B (hard-negative) agreement; dual default 0.90, "
+            "single default 0 (diagnostic only)"
+        ),
+    )
     parser.add_argument("--kill-threshold", type=float, default=0.85)
     parser.add_argument("--form-a", default=None, help="blind form, reviewer A")
     parser.add_argument("--form-b", default=None, help="blind form, reviewer B")
@@ -1510,6 +1579,7 @@ def main(argv: list[str] | None = None) -> int:
             print("error: dual scoring requires --form-a and --form-b")
             return 2
         out_dir = pathlib.Path(args.out_dir)
+        min_table_b = 0.90 if args.min_table_b is None else args.min_table_b
         try:
             result, exit_code = score_dual_audit(
                 args.form_a,
@@ -1520,6 +1590,7 @@ def main(argv: list[str] | None = None) -> int:
                 min_agreement=args.min_agreement,
                 kill_threshold=args.kill_threshold,
                 min_kappa=args.min_kappa,
+                min_table_b=min_table_b,
                 adjudication_path=args.adjudication,
                 kind=args.kind,
             )
@@ -1571,6 +1642,9 @@ def main(argv: list[str] | None = None) -> int:
             kind=args.kind,
             review_note=args.note,
             min_agreement=args.min_agreement,
+            min_table_b=(
+                0.0 if args.min_table_b is None else args.min_table_b
+            ),
             kill_threshold=args.kill_threshold,
             form_label=form_label,
             key_label=key_label,

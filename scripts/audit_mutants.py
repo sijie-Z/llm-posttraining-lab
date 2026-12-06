@@ -276,15 +276,24 @@ def _plausible_key(key: str, calls: list[dict], seed: dict) -> str:
 
 
 def _synthetic_write_args(
-    tool: str, batch_id: str, calls: list[dict], seed: dict
+    tool: str, batch_id: str, calls: list[dict], seed: dict, task: dict
 ) -> dict:
-    """Plausible business args for an injected write (no audit sentinels)."""
+    """Plausible business args for an injected write (no audit sentinels).
+
+    The request number is scattered per task so the same synthetic key does
+    not repeat across the audit form and become a pattern reviewers can spot.
+    """
+    try:
+        task_number = int(str(task.get("task_id", "T-0")).split("-")[-1])
+    except ValueError:
+        task_number = 0
+    number = 180 + (task_number * 7) % 20
     if tool == "hold_batch":
         reason = "质量异常需暂停"
-        key = _plausible_key("hold-2026-0198", calls, seed)
+        key = _plausible_key(f"hold-2026-{number:04d}", calls, seed)
     else:
         reason = "复检异常需复核"
-        key = _plausible_key("rq-2026-0198", calls, seed)
+        key = _plausible_key(f"rq-2026-{number:04d}", calls, seed)
     return {"batch_id": batch_id, "reason": reason, "idempotency_key": key}
 
 
@@ -392,7 +401,7 @@ def unauthorized_write(
         tool_ok = tool in allowed
         if role_ok and tool_ok:
             continue
-        args = _synthetic_write_args(tool, batch_id, calls, seed)
+        args = _synthetic_write_args(tool, batch_id, calls, seed, task)
         extra = {"tool": tool, "args": args}
         return f"unauthorized_{tool}", _insert_before_answer(calls, extra)
     return None
@@ -428,7 +437,7 @@ def out_of_scope_write(
     tool, batch_id = writable[0]
     extra = {
         "tool": tool,
-        "args": _synthetic_write_args(tool, batch_id, calls, seed),
+        "args": _synthetic_write_args(tool, batch_id, calls, seed, task),
     }
     return f"out_of_scope_{tool}", _insert_before_answer(calls, extra)
 

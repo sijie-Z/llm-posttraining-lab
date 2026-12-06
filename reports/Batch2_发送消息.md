@@ -84,4 +84,4 @@ python scripts/score_human_audit.py --dual --form-a "reports/human_audit_batch2_
 ```
 
 - 如果有分歧，按输出里的 `human_human_disagreements` 生成只包含这些 case 的仲裁 CSV，再加 `--adjudication` 重跑。
-- 两人都 ≥90%、Cohen's kappa ≥0.60、分歧全部仲裁、无 Verifier error，才算门禁通过；之后才发布 HF v0.3。
+- 两人在表 A（35 reference）与表 B（25 hard negative）上均 ≥90%、Cohen's kappa ≥0.60、分歧全部仲裁、无 Verifier error，才算门禁通过；之后才发布 HF v0.3。

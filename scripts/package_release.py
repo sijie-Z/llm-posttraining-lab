@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "releases"
-VERSION = "0.3.1"
+VERSION = "0.3.2"
 
 INCLUDE = ["SPEC.md", "README.md", "PUBLISH.md", "DATASET_CARD.md", "PRIVATE_HIDDEN_TEST.md", "pyproject.toml", "run_cli.py", ".gitignore", ".gitattributes"]
 INCLUDE_DIRS = ["src", "tests", "tasks", "scripts", "notebooks", "reports"]
