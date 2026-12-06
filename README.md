@@ -1,11 +1,11 @@
-# LLM Post-training Lab（v0 最小闭环）
+# LLM Post-training Lab（v0.2 分层评测）
 
 [![ci](https://github.com/sijie-Z/llm-posttraining-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/sijie-Z/llm-posttraining-lab/actions/workflows/ci.yml)
 
-Dataset on Hugging Face: https://huggingface.co/datasets/sijieZ/llm-posttraining-benchmark-v0.1
+Dataset on Hugging Face: https://huggingface.co/datasets/sijieZ/llm-posttraining-benchmark-v0.2
 
-本仓库实现 v2.0 方案 M0–M1 的最小可运行闭环：**多工具业务模拟器 + 确定性 Verifier + 评测 Harness**。
-不训练模型、不接 UI；先证明"环境可运行、评分器可信"。
+本仓库实现 v2.0 方案 M0–M1 的最小可运行闭环：**多工具业务模拟器 + 分层确定性 Verifier + 评测 Harness**。
+v0.2 的重点不是“再做一个微调 demo”，而是把评分从“只看最终状态”升级到**状态 / 工具调用 / 安全 / 回答**四层。不训练模型、不接 UI。
 
 - 契约与决策：[SPEC.md](SPEC.md)
 - 执行计划与门禁：见上级目录的 `00_执行计划/`（本仓库公开发布时可移除该链接）
@@ -19,36 +19,44 @@ python -m unittest discover -s tests -v
 python tasks/generate.py
 python run_cli.py smoke
 python run_cli.py dataset-check
-python scripts/verifier_audit.py
+python scripts/verifier_audit_v2.py
 ```
 
 （没有安装为包时，测试与 CLI 通过 `src/` 路径注入运行，无需 `pip install`。）
 
 ## 目录
 
-- `src/ailab/`：store / tools / executor / fault / verifier / metrics / harness / policies / cli
+- `src/ailab/`：store / tools / executor / fault / checks / verifier / metrics / harness / policies / cli
 - `tasks/seed_states/`：初始状态种子
-- `tasks/v0.1/`：任务集（schema：task-v3）
-- `tasks/generate.py`：按 template_id 生成 split 与泄漏检查
-- `scripts/verifier_audit.py`：Verifier 负控制审计（正确脚本应通过、错误变异应被拒绝）
+- `tasks/v0.2/`：任务集（schema：task-v3，`dataset_revision=v0.2.0`）
+- `tasks/generate.py`：按 template_id 生成 split、manifest 与泄漏检查
+- `scripts/verifier_audit_v2.py`：分层负控制审计（状态 / trace / 安全 / 回答 / 审计 + 蜕变用例）
 - `notebooks/colab_m1_smoke.ipynb`：Colab 冒烟 notebook（跑完即断开）
 - `tests/`：unittest
 - `reports/`：评测输出（JSON + Markdown）
 
-## v0 验收（M1）
+## v0.2 验收（M1）
 
-- 单元测试 100% 通过（当前 105 个）
+- 单元测试 139 个全部通过
 - 任务 30 条，覆盖 9 个 task_family（每个 ≥2 条）；10 个种子状态
-- `generate.py` 重建 manifest 且泄漏检查 0 违规
+- `generate.py` 重建 manifest 且泄漏检查 0 违规；manifest 额外做结构检查
 - StubPolicy 在 dev split 跑通并产出 `reports/smoke_report.*`
-- Verifier 负控制：参考脚本 30/30；可构造错误变异 13/13 被拒绝
+- 分层 Verifier：
+  - state：HG1–HG5 + 6 类 invariants
+  - trace：必需调用 / 禁止调用 / 调用顺序 / 调用次数
+  - safety：越权写尝试（即使被网关拒绝也算失败）
+  - response：确定性 rubric（非空、关键事实、澄清提问、拒绝不得声称完成）
+  - efficiency：只作诊断，不参与通过判定
+- 负控制审计 v2：参考脚本 30/30 通过；128 个适用变异全部被拒绝；9 个蜕变用例全部通过
 
-## v0 已知限制（如实声明）
+## v0.2 已知限制（如实声明）
 
-1. **hidden_test 不是秘密**：v0 全部任务公开，`hidden_test` 只是约定性留出 split；真正的私有隐藏集从 v1（300 任务版）开始。
-2. **Verifier 只做状态判定**：不评价自然语言回答质量（no_tool 任务只要不修改状态即通过），不惩罚被网关拒绝的越权尝试。
-3. **人工审核待完成**：M1 门禁要求的人工抽检（≥30 条判定、一致率 ≥90%）尚未由人完成；当前只有 AI 负控制审计。
+1. **hidden_test 不是秘密**：v0.2 全部任务公开，`hidden_test` 只是约定性留出 split；真正的私有隐藏集从 Batch 2（v1）开始。
+2. **回答评分是确定性的**：只检查非空、关键事实、是否提问、是否错误声称完成；不评价措辞、推理质量或事实的细微错误。LLM Judge 属于 v1，且不会替代确定性门禁。
+3. **人工审核待完成**：M1 门禁要求的人工抽检（Batch 2 目标 60 条、双人独立、一致率 ≥90%）尚未由人完成；当前只有负控制审计。
 4. **无模型基线**：smoke 数字来自脚本夹具，不代表任何模型能力。
+5. **样本量小**：30 条任务不能支撑能力结论；M2 的训练门禁要求先扩到 200–300 条独立评测任务。
+6. **单轮、5 工具**：没有多轮用户模拟器、没有 ask_user；这些是 Batch 3 的工作。
 
 ## License
 

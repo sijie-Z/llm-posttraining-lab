@@ -1,4 +1,4 @@
-"""Publish the v0.1 benchmark dataset to a Hugging Face dataset repo.
+"""Publish the v0.2 benchmark dataset to a Hugging Face dataset repo.
 
 Usage:
     python scripts/publish_hf_dataset.py --dry-run
@@ -9,7 +9,7 @@ Token resolution order:
 2. <project>/.cache/hf_token.txt  (one line, no quotes)
 
 Uploaded files (oracle smoke scripts are deliberately excluded):
-- tasks/v0.1/*.json
+- tasks/v0.2/*.json
 - tasks/seed_states/*.json
 - tasks/manifest.json
 - DATASET_CARD.md
@@ -25,13 +25,13 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
 TOKEN_FILE = PROJECT / ".cache" / "hf_token.txt"
-DEFAULT_REPO = "llm-posttraining-benchmark-v0.1"
+DEFAULT_REPO = "llm-posttraining-benchmark-v0.2"
 
 README_TEMPLATE = """---
 license: cc-by-4.0
 language:
 - zh
-pretty_name: LLM Post-training Benchmark v0.1
+pretty_name: LLM Post-training Benchmark v0.2
 size_categories:
 - n<1K
 tags:
@@ -42,7 +42,7 @@ tags:
 - chinese
 ---
 
-# LLM Post-training Benchmark v0.1
+# LLM Post-training Benchmark v0.2
 
 A small, executable, deterministically graded Chinese multi-tool benchmark for
 LLM post-training and agent-evaluation research. It simulates an industrial
@@ -54,17 +54,18 @@ batch holds).
   `idempotency`, `state_conflict`, `no_tool`)
 - 10 seed states (40 batches, 20 Chinese SOPs)
 - Splits: dev 6 / validation 12 / hidden_test 5 / generalization 7
-  (in v0.1, `hidden_test` is a held-out convention, **not a secret**; a truly
+  (in v0.2, `hidden_test` is a held-out convention, **not a secret**; a truly
   private hidden set starts in v1)
-- Each task carries machine-checkable `required_invariants`; the verifier is
-  deterministic and state-based
+- Each task carries machine-checkable `required_invariants`, plus v0.2
+  `trace_assertions`, `response_rubric` and `safety_rules`
+- Layered verifier: state / trace / safety / response / efficiency
 - Code, tests and evaluation harness:
   https://github.com/sijie-Z/llm-posttraining-lab
 
 ## Files
 
 ```
-tasks/v0.1/*.json        task definitions (schema task-v3)
+tasks/v0.2/*.json        task definitions (schema task-v3)
 tasks/seed_states/*.json initial state seeds
 tasks/manifest.json      task_id / split / template_id / sha256
 DATASET_CARD.md          full dataset card
@@ -75,14 +76,15 @@ Oracle smoke scripts (`tasks/smoke/`) are intentionally **not** uploaded.
 ## Limitations
 
 - 30 tasks only; not suitable for capability claims.
-- The verifier does not grade natural-language answers or penalize denied
-  attempts; it checks final state + trace invariants.
+- `hidden_test` is public in v0.2.
+- The response rubric is deterministic (length / required facts / clarification
+  / refusal wording); it is not an LLM judge and does not grade reasoning.
 - The domain is synthetic; it does not represent real production QA data.
 - Do not use for real production quality decisions.
 
 ## License
 
-- Dataset: CC BY 4.0 (recommended; the owner may change it before wider reuse).
+- Dataset: CC BY 4.0.
 - Code: MIT (see the GitHub repository).
 """
 
@@ -101,8 +103,8 @@ def load_token(required: bool = True) -> str:
 
 def collect_files() -> list[tuple[pathlib.Path, str]]:
     entries: list[tuple[pathlib.Path, str]] = []
-    for path in sorted((ROOT / "tasks" / "v0.1").glob("*.json")):
-        entries.append((path, f"tasks/v0.1/{path.name}"))
+    for path in sorted((ROOT / "tasks" / "v0.2").glob("*.json")):
+        entries.append((path, f"tasks/v0.2/{path.name}"))
     for path in sorted((ROOT / "tasks" / "seed_states").glob("*.json")):
         entries.append((path, f"tasks/seed_states/{path.name}"))
     manifest = ROOT / "tasks" / "manifest.json"
@@ -161,7 +163,7 @@ def main(argv: list[str] | None = None) -> int:
         repo_id=repo_id,
         repo_type="dataset",
         operations=operations,
-        commit_message="v0.1.0: benchmark tasks, seeds, manifest and dataset card",
+        commit_message="v0.2.0: layered evaluation (trace, safety, response) and tasks",
     )
     print(f"done: https://huggingface.co/datasets/{repo_id}")
     return 0

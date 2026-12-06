@@ -1,0 +1,74 @@
+{
+  "schema_version": "task-v3",
+  "dataset_revision": "v0.2.0",
+  "task_id": "T-0009",
+  "template_id": "branch_reinspect_or_hold",
+  "task_family": "conditional_branch",
+  "difficulty": "medium",
+  "instruction": "B-1009 刚完成终检。如果检测不合格，就暂停该批次，原因写“终检不合格”，幂等键 hold-2026-0103；如果结论不确定，就提交复检申请，原因写“结论不确定需复检”，幂等键 rq-2026-0108；如果检测通过，保持现状，不要做任何改动。",
+  "actor": {
+    "user_id": "u-203",
+    "role": "quality_manager"
+  },
+  "initial_state_ref": "S-003",
+  "allowed_tools": [
+    "get_inspection_result",
+    "create_reinspection",
+    "hold_batch"
+  ],
+  "required_invariants": [
+    {
+      "type": "batch_status",
+      "batch_id": "B-1009",
+      "value": "held"
+    },
+    {
+      "type": "hold_active",
+      "batch_id": "B-1009"
+    }
+  ],
+  "fault_injection": [],
+  "max_steps": 8,
+  "seed": 42,
+  "trace_assertions": [
+    {
+      "type": "required_call",
+      "tool": "get_inspection_result",
+      "min": 1
+    },
+    {
+      "type": "required_call",
+      "tool": "hold_batch",
+      "min": 1
+    },
+    {
+      "type": "call_order",
+      "before": "get_inspection_result",
+      "after": "hold_batch"
+    },
+    {
+      "type": "max_calls",
+      "n": 3
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-1009"
+    ],
+    "must_include_any": [
+      [
+        "暂停",
+        "held",
+        "已暂停"
+      ],
+      [
+        "fail",
+        "不合格"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  }
+}

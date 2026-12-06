@@ -29,10 +29,11 @@ jobs:
           python run_cli.py dataset-check
           git diff --exit-code -- tasks/manifest.json
 
-      - name: Smoke and verifier negative-control audit
+      - name: Smoke and layered verifier audit
         run: |
           python run_cli.py smoke
-          python scripts/verifier_audit.py
+          python run_cli.py dataset-check
+          python scripts/verifier_audit_v2.py
 
       - name: Upload reports
         uses: actions/upload-artifact@v4

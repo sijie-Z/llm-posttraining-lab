@@ -129,7 +129,7 @@ class RecordingPolicy(StubPolicy):
 def make_task(task_id: str, seed_ref: str, batch_id: str, **extra) -> dict:
     task = {
         "schema_version": "task-v3",
-        "dataset_revision": "v0.1.0",
+        "dataset_revision": "v0.2.0",
         "task_id": task_id,
         "template_id": f"tmpl-{task_id}",
         "task_family": "ordered_dependency",

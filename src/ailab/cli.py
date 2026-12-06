@@ -6,7 +6,7 @@ smoke
     Run the StubPolicy smoke script over the manifest's ``dev`` split and write
     ``reports/smoke_report.json`` / ``.md``.
 run --split X --trials K --out DIR
-    Run one split of ``tasks/v0.1`` with the (smoke) StubPolicy script.
+    Run one split of ``tasks/v0.2`` with the (smoke) StubPolicy script.
 dataset-check
     Import ``tasks/generate.py`` and print its ``check_leakage()`` result.
 
@@ -28,7 +28,7 @@ from .schema import load_seed_state, validate_task
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TASKS_DIR = REPO_ROOT / "tasks"
-TASK_FILES_DIR = TASKS_DIR / "v0.1"
+TASK_FILES_DIR = TASKS_DIR / "v0.2"
 SEED_DIR = TASKS_DIR / "seed_states"
 MANIFEST_PATH = TASKS_DIR / "manifest.json"
 DEFAULT_SCRIPT_PATH = TASKS_DIR / "smoke" / "dev_smoke.json"
@@ -42,6 +42,8 @@ _SUMMARY_KEYS = (
     "successes",
     "success_rate",
     "success_ci95",
+    "task_level_mean",
+    "task_level_ci95",
     "pass_at_k",
     "pass_hat_k",
     "avg_tool_calls",
@@ -49,6 +51,8 @@ _SUMMARY_KEYS = (
     "recovery_rate",
     "p50_ms",
     "p95_ms",
+    "p50_trial_ms",
+    "p95_trial_ms",
     "avg_tokens_in",
     "avg_tokens_out",
 )

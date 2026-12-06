@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ailab"
-version = "0.1.0"
-description = "Minimal verifiable multi-tool environment, deterministic verifier and evaluation harness"
+version = "0.2.0"
+description = "Verifiable multi-tool environment, layered deterministic verifier and evaluation harness"
 requires-python = ">=3.10"
 dependencies = []
 

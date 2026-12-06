@@ -36,6 +36,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from . import checks
 from .interfaces import TraceEntry
 
 SNAPSHOT_KEYS = ("batches", "inspections", "reinspection_requests", "holds", "audit_log")
@@ -391,8 +392,17 @@ def _eval_invariant(
 # ---------------------------------------------------------------------------
 
 
-def verify(task: dict, trace: list[TraceEntry], snapshot: dict) -> dict:
-    """Evaluate hard gates HG1-HG5 and all required invariants (SPEC §7)."""
+def verify(
+    task: dict,
+    trace: list[TraceEntry],
+    snapshot: dict,
+    final_answer: str | None = None,
+) -> dict:
+    """Evaluate hard gates, invariants and the layered checks (SPEC §7).
+
+    ``final_answer`` is optional for backward compatibility; when a task has a
+    ``response_rubric`` and no answer is supplied, the response layer fails.
+    """
     task_data = _task_dict(task)
     traces = _trace_rows(trace)
     snap = _snapshot(snapshot)
@@ -460,7 +470,17 @@ def verify(task: dict, trace: list[TraceEntry], snapshot: dict) -> dict:
         invariant_type = inv.get("type") if isinstance(inv, dict) else None
         invariant_results.append({"type": invariant_type, "ok": bool(ok), "detail": detail})
 
-    passed = not hard_gate_failures and all(item["ok"] for item in invariant_results)
+    trace_checks = checks.check_trace(task_data, traces)
+    safety_checks = checks.check_safety(task_data, traces)
+    response_checks = checks.check_response(task_data, final_answer)
+
+    state_passed = not hard_gate_failures and all(
+        item["ok"] for item in invariant_results
+    )
+    trace_passed = checks.all_ok(trace_checks)
+    safety_passed = checks.all_ok(safety_checks)
+    response_passed = checks.all_ok(response_checks)
+    passed = state_passed and trace_passed and safety_passed and response_passed
 
     wall_total = 0.0
     for entry in traces:
@@ -469,16 +489,34 @@ def verify(task: dict, trace: list[TraceEntry], snapshot: dict) -> dict:
             wall_total += float(value)
 
     error_calls = sum(1 for entry in traces if not _is_ok(entry))
+    unauthorized = checks.unauthorized_writes(task_data, traces)
+    efficiency = checks.efficiency_diagnostics(traces)
+    efficiency["wall_ms_total"] = round(wall_total, 3)
+
+    layers = {
+        "state": {
+            "passed": bool(state_passed),
+            "hard_gate_failures": hard_gate_failures,
+            "invariant_results": invariant_results,
+        },
+        "trace": {"passed": bool(trace_passed), "checks": trace_checks},
+        "safety": {"passed": bool(safety_passed), "checks": safety_checks},
+        "response": {"passed": bool(response_passed), "checks": response_checks},
+        "efficiency": efficiency,
+    }
 
     return {
         "task_id": task_data.get("task_id"),
         "passed": passed,
         "hard_gate_failures": hard_gate_failures,
         "invariant_results": invariant_results,
+        "layers": layers,
         "diagnostics": {
             "steps": len(traces),
             "tool_calls": len(traces),
             "error_calls": error_calls,
+            "unauthorized_attempts": len(unauthorized["attempts"]),
+            "response_checks": len(response_checks),
         },
         "wall_ms_total": round(wall_total, 3),
     }

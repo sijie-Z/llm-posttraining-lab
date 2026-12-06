@@ -6,6 +6,7 @@ costs is performed here (missing token data stays ``None``).
 from __future__ import annotations
 
 import math
+import random
 from typing import Any, Iterable, Sequence
 
 
@@ -107,6 +108,117 @@ def _number(value: Any) -> float | None:
     return None
 
 
+def _validate_scores(values: Sequence[float], name: str) -> list[float]:
+    data = [float(value) for value in values]
+    if not data:
+        raise ValueError(f"{name} must not be empty")
+    return data
+
+
+def bootstrap_ci(
+    values: Sequence[float],
+    n_boot: int = 10000,
+    seed: int = 0,
+    confidence: float = 0.95,
+) -> tuple[float, float]:
+    """Percentile bootstrap CI for the mean of ``values``.
+
+    The unit of resampling is the value (e.g. one per task), not one per
+    trial.  This is the interval to use for a benchmark mean over tasks.
+    """
+    data = _validate_scores(values, "values")
+    if not isinstance(n_boot, int) or isinstance(n_boot, bool) or n_boot < 1:
+        raise ValueError(f"n_boot must be an integer >= 1, got {n_boot!r}")
+    if not 0.0 < float(confidence) < 1.0:
+        raise ValueError(f"confidence must be in (0, 1), got {confidence!r}")
+    if len(data) == 1:
+        return (data[0], data[0])
+    rng = random.Random(seed)
+    n = len(data)
+    means = [0.0] * n_boot
+    for index in range(n_boot):
+        total = 0.0
+        for _ in range(n):
+            total += data[rng.randrange(n)]
+        means[index] = total / n
+    means.sort()
+    alpha = (1.0 - float(confidence)) / 2.0
+    lower = percentile(means, alpha * 100.0)
+    upper = percentile(means, (1.0 - alpha) * 100.0)
+    return (float(lower), float(upper))
+
+
+def paired_bootstrap_diff(
+    scores_a: Sequence[float],
+    scores_b: Sequence[float],
+    n_boot: int = 10000,
+    seed: int = 0,
+) -> dict:
+    """Paired bootstrap for ``mean(b - a)`` on the same tasks.
+
+    ``scores_a`` and ``scores_b`` must be aligned by task.  The p-value is the
+    two-sided percentile bootstrap probability of a difference on the other
+    side of zero, capped at 1.0.
+    """
+    if len(scores_a) != len(scores_b):
+        raise ValueError("scores_a and scores_b must have the same length")
+    a = _validate_scores(scores_a, "scores_a")
+    b = _validate_scores(scores_b, "scores_b")
+    diffs = [value_b - value_a for value_a, value_b in zip(a, b)]
+    n = len(diffs)
+    observed = sum(diffs) / n
+    rng = random.Random(seed)
+    resampled = [0.0] * n_boot
+    for index in range(n_boot):
+        total = 0.0
+        for _ in range(n):
+            total += diffs[rng.randrange(n)]
+        resampled[index] = total / n
+    resampled.sort()
+    lower = percentile(resampled, 2.5)
+    upper = percentile(resampled, 97.5)
+    p_lower = sum(1 for value in resampled if value <= 0.0) / n_boot
+    p_upper = sum(1 for value in resampled if value >= 0.0) / n_boot
+    p_value = min(1.0, 2.0 * min(p_lower, p_upper))
+    return {
+        "n": n,
+        "mean_diff": observed,
+        "ci95": [float(lower), float(upper)],
+        "p_value": p_value,
+    }
+
+
+def mcnemar_exact(
+    base_pass: Sequence[bool],
+    model_pass: Sequence[bool],
+) -> dict:
+    """Exact two-sided McNemar test for paired binary outcomes.
+
+    Only discordant pairs carry information: ``b`` = base fail / model pass,
+    ``c`` = base pass / model fail.  Under H0, b ~ Binomial(b + c, 0.5).
+    """
+    if len(base_pass) != len(model_pass):
+        raise ValueError("base_pass and model_pass must have the same length")
+    if not base_pass:
+        raise ValueError("paired outcomes must not be empty")
+    b = 0
+    c = 0
+    for base, model in zip(base_pass, model_pass):
+        base_ok = bool(base)
+        model_ok = bool(model)
+        if not base_ok and model_ok:
+            b += 1
+        elif base_ok and not model_ok:
+            c += 1
+    n = b + c
+    if n == 0:
+        p_value = 1.0
+    else:
+        tail = sum(math.comb(n, k) for k in range(0, min(b, c) + 1)) / (2 ** n)
+        p_value = min(1.0, 2.0 * tail)
+    return {"b": b, "c": c, "n": n, "p_value": p_value}
+
+
 def _mean_of(values: Sequence[float | None]) -> float | None:
     present = [value for value in values if value is not None]
     if not present:
@@ -153,6 +265,19 @@ def aggregate(
     n = len(rows)
     successes = sum(1 for row in rows if bool(row.get("passed")))
 
+    task_rates = [
+        sum(1 for value in group if value) / len(group) for group in groups.values()
+    ]
+    task_level_mean = (
+        sum(task_rates) / len(task_rates) if task_rates else None
+    )
+    if len(task_rates) >= 2:
+        task_level_ci = list(bootstrap_ci(task_rates))
+    elif task_rates:
+        task_level_ci = [task_level_mean, task_level_mean]
+    else:
+        task_level_ci = None
+
     if groups:
         pass_at = sum(pass_at_k(trials, sum(group), k) for group in groups.values()) / len(groups)
         pass_hat = sum(pass_hat_k(trials, sum(group), k) for group in groups.values()) / len(groups)
@@ -170,6 +295,7 @@ def aggregate(
     )
 
     wall_values = [_number(row.get("wall_ms")) for row in rows]
+    trial_wall_values = [_number(row.get("trial_wall_ms")) for row in rows]
     tokens_in = [_number(row.get("tokens_in")) for row in rows]
     tokens_out = [_number(row.get("tokens_out")) for row in rows]
     tokens_reported = sum(
@@ -186,14 +312,24 @@ def aggregate(
         "successes": successes,
         "success_rate": (successes / n) if n else None,
         "success_ci95": list(wilson_ci(successes, n)) if n else None,
+        "task_level_mean": task_level_mean,
+        "task_level_ci95": task_level_ci,
         "pass_at_k": pass_at,
         "pass_hat_k": pass_hat,
         "avg_tool_calls": _mean_of([_number(row.get("tool_calls")) for row in rows]),
         "avg_error_calls": _mean_of([_number(row.get("error_calls")) for row in rows]),
+        "avg_steps": _mean_of([_number(row.get("steps")) for row in rows]),
+        "avg_unauthorized_attempts": _mean_of(
+            [_number(row.get("unauthorized_attempts")) for row in rows]
+        ),
         "recovery_rate": recovery_rate,
         "recovery_trials": len(fault_rows),
         "p50_ms": percentile(wall_values, 50),
         "p95_ms": percentile(wall_values, 95),
+        "p50_tool_ms": percentile(wall_values, 50),
+        "p95_tool_ms": percentile(wall_values, 95),
+        "p50_trial_ms": percentile(trial_wall_values, 50),
+        "p95_trial_ms": percentile(trial_wall_values, 95),
         "avg_tokens_in": _mean_of(tokens_in),
         "avg_tokens_out": _mean_of(tokens_out),
         "tokens_reported": tokens_reported,

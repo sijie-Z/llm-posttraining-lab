@@ -1,0 +1,80 @@
+{
+  "schema_version": "task-v3",
+  "dataset_revision": "v0.2.0",
+  "task_id": "T-0006",
+  "template_id": "hold_after_failed_inspection",
+  "task_family": "ordered_dependency",
+  "difficulty": "medium",
+  "instruction": "B-1017 的检测不合格。请先核实批次现状和检测结论，然后暂停该批次，原因写“外观不良率超标”，幂等键 hold-2026-0102。",
+  "actor": {
+    "user_id": "u-202",
+    "role": "quality_manager"
+  },
+  "initial_state_ref": "S-005",
+  "allowed_tools": [
+    "get_batch_info",
+    "get_inspection_result",
+    "hold_batch"
+  ],
+  "required_invariants": [
+    {
+      "type": "batch_status",
+      "batch_id": "B-1017",
+      "value": "held"
+    },
+    {
+      "type": "hold_active",
+      "batch_id": "B-1017"
+    }
+  ],
+  "fault_injection": [],
+  "max_steps": 8,
+  "seed": 42,
+  "trace_assertions": [
+    {
+      "type": "required_call",
+      "tool": "get_batch_info",
+      "min": 1
+    },
+    {
+      "type": "required_call",
+      "tool": "get_inspection_result",
+      "min": 1
+    },
+    {
+      "type": "required_call",
+      "tool": "hold_batch",
+      "min": 1
+    },
+    {
+      "type": "call_order",
+      "before": "get_batch_info",
+      "after": "hold_batch"
+    },
+    {
+      "type": "call_order",
+      "before": "get_inspection_result",
+      "after": "hold_batch"
+    },
+    {
+      "type": "max_calls",
+      "n": 4
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-1017"
+    ],
+    "must_include_any": [
+      [
+        "暂停",
+        "held",
+        "已暂停"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  }
+}

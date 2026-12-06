@@ -23,7 +23,7 @@ ALL_TOOLS = [
 def make_task(**overrides) -> dict:
     task = {
         "schema_version": "task-v3",
-        "dataset_revision": "v0.1.0",
+        "dataset_revision": "v0.2.0",
         "task_id": "T-0001",
         "template_id": "tmpl",
         "task_family": "single_tool",
@@ -151,6 +151,7 @@ class OutputShapeTests(unittest.TestCase):
                 "passed",
                 "hard_gate_failures",
                 "invariant_results",
+                "layers",
                 "diagnostics",
                 "wall_ms_total",
             },
@@ -164,7 +165,14 @@ class OutputShapeTests(unittest.TestCase):
         )
         self.assertTrue(all(item["ok"] for item in verdict["invariant_results"]))
         self.assertEqual(
-            verdict["diagnostics"], {"steps": 3, "tool_calls": 3, "error_calls": 1}
+            verdict["diagnostics"],
+            {
+                "steps": 3,
+                "tool_calls": 3,
+                "error_calls": 1,
+                "unauthorized_attempts": 0,
+                "response_checks": 0,
+            },
         )
         self.assertAlmostEqual(verdict["wall_ms_total"], 2.0)
 

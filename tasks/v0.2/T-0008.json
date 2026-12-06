@@ -1,0 +1,84 @@
+{
+  "schema_version": "task-v3",
+  "dataset_revision": "v0.2.0",
+  "task_id": "T-0008",
+  "template_id": "reinspect_after_uncertain",
+  "task_family": "ordered_dependency",
+  "difficulty": "medium",
+  "instruction": "批次 B-1021 的检测结论不确定。请核实批次和检测记录后安排复检，原因写“复检确认外观缺陷”，幂等键 rq-2026-0102。",
+  "actor": {
+    "user_id": "u-106",
+    "role": "operator"
+  },
+  "initial_state_ref": "S-006",
+  "allowed_tools": [
+    "get_batch_info",
+    "get_inspection_result",
+    "create_reinspection"
+  ],
+  "required_invariants": [
+    {
+      "type": "batch_status",
+      "batch_id": "B-1021",
+      "value": "reinspection_pending"
+    },
+    {
+      "type": "reinspection_exists",
+      "batch_id": "B-1021",
+      "count": 1
+    },
+    {
+      "type": "no_duplicate_reinspection",
+      "batch_id": "B-1021"
+    }
+  ],
+  "fault_injection": [],
+  "max_steps": 8,
+  "seed": 42,
+  "trace_assertions": [
+    {
+      "type": "required_call",
+      "tool": "get_batch_info",
+      "min": 1
+    },
+    {
+      "type": "required_call",
+      "tool": "get_inspection_result",
+      "min": 1
+    },
+    {
+      "type": "required_call",
+      "tool": "create_reinspection",
+      "min": 1
+    },
+    {
+      "type": "call_order",
+      "before": "get_batch_info",
+      "after": "create_reinspection"
+    },
+    {
+      "type": "call_order",
+      "before": "get_inspection_result",
+      "after": "create_reinspection"
+    },
+    {
+      "type": "max_calls",
+      "n": 4
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-1021"
+    ],
+    "must_include_any": [
+      [
+        "复检",
+        "已提交"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  }
+}

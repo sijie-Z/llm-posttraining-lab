@@ -154,7 +154,12 @@ def _run_trial(
         task_for_verify = dict(task)
         if "_seed_state" not in task_for_verify:
             task_for_verify["_seed_state"] = seed_state
-        verdict = verify(task_for_verify, trace, snapshot)
+        verdict = verify(
+            task_for_verify,
+            trace,
+            snapshot,
+            final_answer=getattr(final_answer, "answer", None),
+        )
 
         elapsed_ms = (time.perf_counter() - started) * 1000.0
         usage = _policy_usage(policy)
@@ -170,11 +175,13 @@ def _run_trial(
             "steps": diagnostics.get("steps", len(trace)),
             "tool_calls": diagnostics.get("tool_calls", len(trace)),
             "error_calls": diagnostics.get("error_calls", 0),
+            "unauthorized_attempts": diagnostics.get("unauthorized_attempts", 0),
             "wall_ms": verdict.get("wall_ms_total", 0.0),
             "loop_steps": loop_steps,
             "trial_wall_ms": round(elapsed_ms, 3),
             "has_fault": bool(task.get("fault_injection")),
             "final_answer": getattr(final_answer, "answer", None),
+            "layers": verdict.get("layers"),
             "tokens_in": usage["tokens_in"],
             "tokens_out": usage["tokens_out"],
             "verdict": verdict,

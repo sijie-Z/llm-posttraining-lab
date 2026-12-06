@@ -4,7 +4,7 @@ Run from the repository root:
 
     python tasks/generate.py
 
-The manifest is rebuilt from ``tasks/v0.1/*.json``.  Any schema, seed-reference,
+The manifest is rebuilt from ``tasks/v0.2/*.json``.  Any schema, seed-reference,
 smoke-fixture or leakage problem is reported and causes a non-zero exit.
 """
 from __future__ import annotations
@@ -22,11 +22,11 @@ if str(SRC_DIR) not in sys.path:
 
 from ailab import interfaces, schema  # noqa: E402
 
-TASKS_DIR = ROOT / "tasks" / "v0.1"
+TASKS_DIR = ROOT / "tasks" / "v0.2"
 SEEDS_DIR = ROOT / "tasks" / "seed_states"
 SMOKE_PATH = ROOT / "tasks" / "smoke" / "dev_smoke.json"
 MANIFEST_PATH = ROOT / "tasks" / "manifest.json"
-DATASET_REVISION = "v0.1.0"
+DATASET_REVISION = "v0.2.0"
 SPLITS = ("dev", "validation", "hidden_test", "generalization")
 MUTATING_TOOLS = ("create_reinspection", "hold_batch")
 
@@ -243,10 +243,19 @@ def validate_smoke(tasks: list[dict], smoke_path: Path = SMOKE_PATH) -> list[str
         if not isinstance(script, list):
             problems.append(f"{task_id}: smoke script must be a list")
             continue
+        answers = 0
         for index, call in enumerate(script):
             where = f"{task_id}: smoke call #{index + 1}"
             if not isinstance(call, dict):
                 problems.append(f"{where} must be an object")
+                continue
+            if "answer" in call:
+                answer = call.get("answer")
+                if not isinstance(answer, str) or not answer.strip():
+                    problems.append(f"{where}: answer must be a non-empty string")
+                if index != len(script) - 1:
+                    problems.append(f"{where}: answer must be the last entry")
+                answers += 1
                 continue
             tool = call.get("tool")
             args = call.get("args")
@@ -262,6 +271,29 @@ def validate_smoke(tasks: list[dict], smoke_path: Path = SMOKE_PATH) -> list[str
                 interfaces.validate_tool_args(tool, args)
             except interfaces.ToolError as exc:
                 problems.append(f"{where} has invalid args: {exc.code} {exc.message}")
+        if answers == 0:
+            problems.append(f"{task_id}: smoke script must end with a final answer")
+    return problems
+
+
+def check_manifest_structure(manifest: dict) -> list[str]:
+    """Structural checks for CI: task ids, splits and family coverage."""
+    problems: list[str] = []
+    entries = manifest.get("tasks", []) if isinstance(manifest, dict) else []
+    ids = [entry.get("task_id") for entry in entries]
+    if len(ids) != len(set(ids)):
+        problems.append("manifest has duplicate task_id entries")
+    if not entries:
+        problems.append("manifest has no tasks")
+        return problems
+    split_counts = Counter(entry.get("split") for entry in entries)
+    for split in SPLITS:
+        if split_counts.get(split, 0) < 1:
+            problems.append(f"manifest split '{split}' has no tasks")
+    family_counts = Counter(entry.get("task_family") for entry in entries)
+    for family in schema.TASK_FAMILIES:
+        if family_counts.get(family, 0) < 2:
+            problems.append(f"manifest family '{family}' has fewer than 2 tasks")
     return problems
 
 
@@ -278,6 +310,7 @@ def main() -> int:
     problems.extend(validate_smoke(tasks))
     manifest = build_manifest(tasks)
     problems.extend(check_leakage(tasks, manifest))
+    problems.extend(check_manifest_structure(manifest))
 
     if problems:
         print(

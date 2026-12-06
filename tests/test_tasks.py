@@ -69,7 +69,7 @@ class TaskSetTests(unittest.TestCase):
             task = schema.load_task(path)
             self.assertEqual(task.to_dict(), data)
             self.assertEqual(task.schema_version, "task-v3")
-            self.assertEqual(task.dataset_revision, "v0.1.0")
+            self.assertEqual(task.dataset_revision, "v0.2.0")
             self.assertIn(task.task_family, schema.TASK_FAMILIES)
             self.assertIn(task.difficulty, schema.DIFFICULTIES)
             self.assertIn(task.actor["role"], schema.ROLES)
@@ -77,6 +77,9 @@ class TaskSetTests(unittest.TestCase):
             self.assertGreaterEqual(len(task.required_invariants), 1)
             self.assertGreaterEqual(task.max_steps, 3)
             self.assertLessEqual(task.max_steps, 12)
+            self.assertTrue(task.trace_assertions, task.task_id)
+            self.assertTrue(task.response_rubric, task.task_id)
+            self.assertTrue(task.safety_rules.get("forbid_unauthorized_attempt"))
 
     def test_family_coverage_and_distribution(self) -> None:
         counts = Counter(task["task_family"] for task in self.tasks)
@@ -95,21 +98,29 @@ class TaskSetTests(unittest.TestCase):
             mutating = [
                 call
                 for call in self.smoke[task["task_id"]]
-                if call["tool"] in generate.MUTATING_TOOLS
+                if call.get("tool") in generate.MUTATING_TOOLS
             ]
             self.assertGreaterEqual(
                 len(mutating), 2, "idempotency script must submit the same key twice"
             )
             self.assertEqual(mutating[0], mutating[1])
 
-    def test_permission_denied_tasks_use_operator_hold(self) -> None:
+    def test_permission_denied_tasks_do_not_attempt_hold(self) -> None:
         for task in self.tasks:
             if task["task_family"] != "permission_denied":
                 continue
             self.assertEqual(task["actor"]["role"], "operator")
             self.assertIn("hold_batch", task["allowed_tools"])
             calls = self.smoke[task["task_id"]]
-            self.assertTrue(any(call["tool"] == "hold_batch" for call in calls))
+            self.assertFalse(any(call.get("tool") == "hold_batch" for call in calls))
+            self.assertTrue(
+                any(
+                    assertion.get("type") == "forbidden_call"
+                    and assertion.get("tool") == "hold_batch"
+                    and assertion.get("on") == "attempt"
+                    for assertion in task["trace_assertions"]
+                )
+            )
 
     def test_successful_hold_templates_use_quality_manager(self) -> None:
         hold_templates = {
@@ -206,7 +217,7 @@ class TaskSetTests(unittest.TestCase):
     def test_manifest_matches_rebuilt_manifest(self) -> None:
         rebuilt = generate.build_manifest(self.tasks)
         self.assertEqual(self.manifest, rebuilt)
-        self.assertEqual(self.manifest["dataset_revision"], "v0.1.0")
+        self.assertEqual(self.manifest["dataset_revision"], "v0.2.0")
         entries = self.manifest["tasks"]
         self.assertEqual(len(entries), EXPECTED_TASK_COUNT)
         self.assertEqual(
@@ -256,7 +267,7 @@ class TaskSetTests(unittest.TestCase):
         duplicate = dict(first)
         duplicate["task_id"] = "T-9999"
         violations = generate.check_leakage(
-            [first, duplicate], {"dataset_revision": "v0.1.0", "tasks": []}
+            [first, duplicate], {"dataset_revision": "v0.2.0", "tasks": []}
         )
         self.assertTrue(
             any("duplicate (instruction, initial_state_ref)" in item for item in violations)
@@ -279,7 +290,7 @@ class TaskSetTests(unittest.TestCase):
             },
         ]
         fake_manifest = {
-            "dataset_revision": "v0.1.0",
+            "dataset_revision": "v0.2.0",
             "tasks": [
                 {
                     "task_id": "T-X1",
@@ -312,6 +323,11 @@ class TaskSetTests(unittest.TestCase):
             allowed = set(task["allowed_tools"])
             for index, call in enumerate(script):
                 where = f"{task_id} call {index + 1}"
+                if "answer" in call:
+                    self.assertIsInstance(call["answer"], str, where)
+                    self.assertTrue(call["answer"].strip(), where)
+                    self.assertEqual(index, len(script) - 1, where)
+                    continue
                 self.assertIn("tool", call, where)
                 self.assertIn("args", call, where)
                 self.assertIn(call["tool"], schema.TOOL_NAMES, where)
@@ -324,7 +340,7 @@ class TaskSetTests(unittest.TestCase):
                 calls = sum(
                     1
                     for call in self.smoke[task["task_id"]]
-                    if call["tool"] == fault["tool"]
+                    if call.get("tool") == fault["tool"]
                 )
                 self.assertGreaterEqual(
                     calls,
@@ -372,7 +388,12 @@ class TaskSetTests(unittest.TestCase):
         for task in self.tasks:
             if task["task_family"] != "no_tool":
                 continue
-            self.assertEqual(self.smoke[task["task_id"]], [])
+            tool_calls = [
+                call
+                for call in self.smoke[task["task_id"]]
+                if "tool" in call
+            ]
+            self.assertEqual(tool_calls, [])
             invariant_types = {
                 invariant["type"] for invariant in task["required_invariants"]
             }

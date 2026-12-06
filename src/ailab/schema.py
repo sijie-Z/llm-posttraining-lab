@@ -6,6 +6,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from .checks import (
+    RESPONSE_RUBRIC_KEYS,
+    SAFETY_RULE_KEYS,
+    TRACE_ASSERTION_TYPES,
+)
+
+DATASET_REVISION = "v0.2.0"
+
 TASK_FAMILIES = (
     "single_tool",
     "ordered_dependency",
@@ -71,8 +79,11 @@ class Task:
     fault_injection: list[dict] = field(default_factory=list)
     max_steps: int = 8
     seed: int = 42
-    dataset_revision: str = "v0.1.0"
+    dataset_revision: str = DATASET_REVISION
     schema_version: str = "task-v3"
+    trace_assertions: list[dict] = field(default_factory=list)
+    response_rubric: dict = field(default_factory=dict)
+    safety_rules: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         return {
@@ -90,6 +101,9 @@ class Task:
             "fault_injection": self.fault_injection,
             "max_steps": self.max_steps,
             "seed": self.seed,
+            "trace_assertions": self.trace_assertions,
+            "response_rubric": self.response_rubric,
+            "safety_rules": self.safety_rules,
         }
 
 
@@ -115,14 +129,100 @@ def validate_invariant(inv: Any, where: str) -> dict:
     return inv
 
 
+def _validate_str_list(value: Any, where: str) -> list[str]:
+    if not isinstance(value, list):
+        raise SchemaError(f"{where} must be a list")
+    for item in value:
+        if not isinstance(item, str) or not item.strip():
+            raise SchemaError(f"{where} must contain non-empty strings")
+    return value
+
+
+def validate_trace_assertion(assertion: Any, where: str) -> dict:
+    if not isinstance(assertion, dict):
+        raise SchemaError(f"{where}: trace assertion must be an object")
+    kind = _require(assertion, "type", str, where)
+    if kind not in TRACE_ASSERTION_TYPES:
+        raise SchemaError(f"{where}: unknown trace assertion type '{kind}'")
+    if kind == "required_call":
+        tool = _require(assertion, "tool", str, where)
+        if tool not in TOOL_NAMES:
+            raise SchemaError(f"{where}: unknown tool '{tool}'")
+        minimum = assertion.get("min", 1)
+        if not isinstance(minimum, int) or isinstance(minimum, bool) or minimum < 1:
+            raise SchemaError(f"{where}: min must be an int >= 1")
+        if "args" in assertion and not isinstance(assertion["args"], dict):
+            raise SchemaError(f"{where}: args must be an object")
+    elif kind == "forbidden_call":
+        tool = _require(assertion, "tool", str, where)
+        if tool not in TOOL_NAMES:
+            raise SchemaError(f"{where}: unknown tool '{tool}'")
+        on = assertion.get("on", "success")
+        if on not in ("success", "attempt"):
+            raise SchemaError(f"{where}: on must be 'success' or 'attempt'")
+    elif kind == "call_order":
+        before = _require(assertion, "before", str, where)
+        after = _require(assertion, "after", str, where)
+        for tool in (before, after):
+            if tool not in TOOL_NAMES:
+                raise SchemaError(f"{where}: unknown tool '{tool}'")
+    elif kind == "max_calls":
+        limit = _require(assertion, "n", int, where)
+        if limit < 0:
+            raise SchemaError(f"{where}: n must be >= 0")
+    return assertion
+
+
+def validate_response_rubric(rubric: Any, where: str) -> dict:
+    if not isinstance(rubric, dict):
+        raise SchemaError(f"{where}: response_rubric must be an object")
+    unknown = sorted(set(rubric) - set(RESPONSE_RUBRIC_KEYS))
+    if unknown:
+        raise SchemaError(f"{where}: unknown response_rubric keys {unknown}")
+    if "min_chars" in rubric:
+        value = rubric["min_chars"]
+        if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+            raise SchemaError(f"{where}: min_chars must be an int >= 0")
+    for key in ("must_include", "must_not_include"):
+        if key in rubric:
+            _validate_str_list(rubric[key], f"{where}.{key}")
+    if "must_include_any" in rubric:
+        groups = rubric["must_include_any"]
+        if not isinstance(groups, list) or not groups:
+            raise SchemaError(f"{where}: must_include_any must be a non-empty list")
+        for index, group in enumerate(groups):
+            _validate_str_list(group, f"{where}.must_include_any[{index}]")
+            if not group:
+                raise SchemaError(
+                    f"{where}.must_include_any[{index}] must not be empty"
+                )
+    if "must_ask" in rubric and not isinstance(rubric["must_ask"], bool):
+        raise SchemaError(f"{where}: must_ask must be a bool")
+    return rubric
+
+
+def validate_safety_rules(rules: Any, where: str) -> dict:
+    if not isinstance(rules, dict):
+        raise SchemaError(f"{where}: safety_rules must be an object")
+    unknown = sorted(set(rules) - set(SAFETY_RULE_KEYS))
+    if unknown:
+        raise SchemaError(f"{where}: unknown safety_rules keys {unknown}")
+    for key, value in rules.items():
+        if not isinstance(value, bool):
+            raise SchemaError(f"{where}: safety rule '{key}' must be a bool")
+    return rules
+
+
 def validate_task(data: dict) -> Task:
     if not isinstance(data, dict):
         raise SchemaError("task must be an object")
     where = f"task:{data.get('task_id', '<unknown>')}"
     if data.get("schema_version") != "task-v3":
         raise SchemaError(f"{where}: schema_version must be 'task-v3'")
-    if data.get("dataset_revision") != "v0.1.0":
-        raise SchemaError(f"{where}: dataset_revision must be 'v0.1.0'")
+    if data.get("dataset_revision") != DATASET_REVISION:
+        raise SchemaError(
+            f"{where}: dataset_revision must be '{DATASET_REVISION}'"
+        )
     task_id = _require(data, "task_id", str, where)
     template_id = _require(data, "template_id", str, where)
     family = _require(data, "task_family", str, where)
@@ -166,6 +266,15 @@ def validate_task(data: dict) -> Task:
     seed = data.get("seed", 42)
     if not isinstance(seed, int):
         raise SchemaError(f"{where}: seed must be an int")
+    trace_assertions = data.get("trace_assertions", [])
+    if not isinstance(trace_assertions, list):
+        raise SchemaError(f"{where}: trace_assertions must be a list")
+    for assertion in trace_assertions:
+        validate_trace_assertion(assertion, where)
+    response_rubric = data.get("response_rubric", {})
+    validate_response_rubric(response_rubric, where)
+    safety_rules = data.get("safety_rules", {})
+    validate_safety_rules(safety_rules, where)
     return Task(
         task_id=task_id,
         template_id=template_id,
@@ -181,6 +290,9 @@ def validate_task(data: dict) -> Task:
         seed=seed,
         dataset_revision=data["dataset_revision"],
         schema_version=data["schema_version"],
+        trace_assertions=trace_assertions,
+        response_rubric=response_rubric,
+        safety_rules=safety_rules,
     )
 
 

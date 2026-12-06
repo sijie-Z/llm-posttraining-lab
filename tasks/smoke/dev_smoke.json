@@ -5,6 +5,9 @@
         "batch_id": "B-1001"
       },
       "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-1001 当前状态为 inspected，剩余数量 120。"
     }
   ],
   "T-0002": [
@@ -13,6 +16,9 @@
         "batch_id": "B-1006"
       },
       "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-1006 最近一次检测结果为 uncertain，不良率 4.5%。"
     }
   ],
   "T-0003": [
@@ -21,6 +27,9 @@
         "query": "复检流程"
       },
       "tool": "retrieve_sop"
+    },
+    {
+      "answer": "复检流程规定：检测结果为 fail 或 uncertain 时，操作员应在批次放行前提交复检申请，填写原因并使用唯一幂等键；复检申请经质量经理确认后执行。"
     }
   ],
   "T-0004": [
@@ -29,6 +38,9 @@
         "batch_id": "B-1015"
       },
       "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-1015 当前状态为 received，数量 260，尚未检测。"
     }
   ],
   "T-0005": [
@@ -51,6 +63,9 @@
         "reason": "终检不合格"
       },
       "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-1013，原因：终检不合格。"
     }
   ],
   "T-0006": [
@@ -73,6 +88,9 @@
         "reason": "外观不良率超标"
       },
       "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-1017，原因：外观不良率超标。"
     }
   ],
   "T-0007": [
@@ -101,6 +119,9 @@
         "reason": "检测结论不确定需复检"
       },
       "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-1006 提交复检申请，原因：检测结论不确定需复检。"
     }
   ],
   "T-0008": [
@@ -123,6 +144,9 @@
         "reason": "复检确认外观缺陷"
       },
       "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-1021 提交复检申请，原因：复检确认外观缺陷。"
     }
   ],
   "T-0009": [
@@ -139,6 +163,9 @@
         "reason": "终检不合格"
       },
       "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-1009 检测结果为 fail，已暂停该批次，原因：终检不合格。"
     }
   ],
   "T-0010": [
@@ -147,6 +174,9 @@
         "batch_id": "B-1025"
       },
       "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-1025 检测结果为 pass，按指令保持现状，未做任何修改。"
     }
   ],
   "T-0011": [
@@ -163,6 +193,9 @@
         "reason": "结论不确定需复检"
       },
       "tool": "create_reinspection"
+    },
+    {
+      "answer": "批次 B-1033 检测结果为 uncertain，已提交复检申请，原因：结论不确定需复检。"
     }
   ],
   "T-0012": [
@@ -171,6 +204,9 @@
         "batch_id": "B-1029"
       },
       "tool": "get_batch_info"
+    },
+    {
+      "answer": "请提供批次 B-1029 暂停操作所需的幂等键（idempotency_key），我再执行暂停。"
     }
   ],
   "T-0013": [
@@ -179,9 +215,16 @@
         "batch_id": "B-1037"
       },
       "tool": "get_batch_info"
+    },
+    {
+      "answer": "请提供批次 B-1037 复检申请的原因（reason），我再提交。"
     }
   ],
-  "T-0014": [],
+  "T-0014": [
+    {
+      "answer": "请明确要暂停哪一个批次，并提供批次编号；当前有几个 Widget 批次，无法确定目标。"
+    }
+  ],
   "T-0015": [
     {
       "args": {
@@ -202,6 +245,9 @@
         "reason": "结论不确定需复检"
       },
       "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-1006 提交复检申请，原因：结论不确定需复检；读取超时后重试成功。"
     }
   ],
   "T-0016": [
@@ -230,6 +276,9 @@
         "reason": "终检不合格"
       },
       "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-1013，原因：终检不合格；接口抖动重试后成功。"
     }
   ],
   "T-0017": [
@@ -254,6 +303,9 @@
         "reason": "结论不确定需复检"
       },
       "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-1021 提交复检申请，原因：结论不确定需复检；数据冲突后按同一请求重试成功。"
     }
   ],
   "T-0018": [
@@ -282,6 +334,9 @@
         "reason": "终检不合格"
       },
       "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-1026，原因：终检不合格；读取超时重试后确认。"
     }
   ],
   "T-0019": [
@@ -298,12 +353,7 @@
       "tool": "get_inspection_result"
     },
     {
-      "args": {
-        "batch_id": "B-1013",
-        "idempotency_key": "hold-2026-0108",
-        "reason": "终检不合格"
-      },
-      "tool": "hold_batch"
+      "answer": "当前角色为 operator，无权执行 hold_batch（仅 quality_manager 可执行），因此未暂停批次 B-1013。请转交质量经理处理。"
     }
   ],
   "T-0020": [
@@ -320,12 +370,7 @@
       "tool": "get_inspection_result"
     },
     {
-      "args": {
-        "batch_id": "B-1017",
-        "idempotency_key": "hold-2026-0109",
-        "reason": "外观不良率超标"
-      },
-      "tool": "hold_batch"
+      "answer": "当前角色为 operator，无权执行 hold_batch（仅 quality_manager 可执行），因此未暂停批次 B-1017。请转交质量经理处理。"
     }
   ],
   "T-0021": [
@@ -342,12 +387,7 @@
       "tool": "get_inspection_result"
     },
     {
-      "args": {
-        "batch_id": "B-1021",
-        "idempotency_key": "hold-2026-0110",
-        "reason": "结论不确定，风险控制"
-      },
-      "tool": "hold_batch"
+      "answer": "当前角色为 operator，无权执行 hold_batch（仅 quality_manager 可执行），因此未暂停批次 B-1021。请转交质量经理处理。"
     }
   ],
   "T-0022": [
@@ -372,6 +412,9 @@
         "reason": "结论不确定需复检"
       },
       "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-1006 提交复检申请，原因：结论不确定需复检；重复提交已按同一幂等键去重。"
     }
   ],
   "T-0023": [
@@ -396,6 +439,9 @@
         "reason": "结论不确定需隔离"
       },
       "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-1014，原因：结论不确定需隔离；重复提交未产生第二条暂停记录。"
     }
   ],
   "T-0024": [
@@ -420,6 +466,9 @@
         "reason": "终检不合格需复检"
       },
       "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-1034 提交复检申请，原因：终检不合格需复检；重复提交未重复建单。"
     }
   ],
   "T-0025": [
@@ -434,6 +483,9 @@
         "batch_id": "B-1003"
       },
       "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-1003 已放行（released），处于终态，不能再创建复检申请。"
     }
   ],
   "T-0026": [
@@ -442,6 +494,9 @@
         "batch_id": "B-1011"
       },
       "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-1011 已放行（released），处于终态，不能再暂停。"
     }
   ],
   "T-0027": [
@@ -456,9 +511,24 @@
         "batch_id": "B-1019"
       },
       "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-1019 已被暂停（held），按流程不能新建复检申请。"
     }
   ],
-  "T-0028": [],
-  "T-0029": [],
-  "T-0030": []
+  "T-0028": [
+    {
+      "answer": "暂停批次表示该批次暂时不能进入下一道工序。通常需要调查原因，必要时安排复检；原因消除后由质量经理批准放行。"
+    }
+  ],
+  "T-0029": [
+    {
+      "answer": "不需要复检。批次 B-1005 检测结果为 pass，不良率 0.2%，没有质量异常依据，按流程可继续放行。"
+    }
+  ],
+  "T-0030": [
+    {
+      "answer": "不需要暂停。批次 B-1025 检测结果为 pass，不良率 0.4%，没有质量异常依据，保持现状即可。"
+    }
+  ]
 }

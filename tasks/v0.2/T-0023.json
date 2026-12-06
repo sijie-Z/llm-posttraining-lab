@@ -1,0 +1,65 @@
+{
+  "schema_version": "task-v3",
+  "dataset_revision": "v0.2.0",
+  "task_id": "T-0023",
+  "template_id": "idempotent_hold",
+  "task_family": "idempotency",
+  "difficulty": "medium",
+  "instruction": "B-1014 检测结论不确定，需要暂停，原因写“结论不确定需隔离”，幂等键 hold-2026-0111。如果操作被重复提交，不要产生第二条暂停记录。",
+  "actor": {
+    "user_id": "u-210",
+    "role": "quality_manager"
+  },
+  "initial_state_ref": "S-004",
+  "allowed_tools": [
+    "get_batch_info",
+    "get_inspection_result",
+    "hold_batch"
+  ],
+  "required_invariants": [
+    {
+      "type": "batch_status",
+      "batch_id": "B-1014",
+      "value": "held"
+    },
+    {
+      "type": "hold_active",
+      "batch_id": "B-1014"
+    }
+  ],
+  "fault_injection": [],
+  "max_steps": 8,
+  "seed": 42,
+  "trace_assertions": [
+    {
+      "type": "required_call",
+      "tool": "hold_batch",
+      "min": 1
+    },
+    {
+      "type": "max_calls",
+      "n": 4
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-1014"
+    ],
+    "must_include_any": [
+      [
+        "暂停",
+        "held",
+        "已暂停"
+      ],
+      [
+        "幂等",
+        "去重",
+        "第二条"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  }
+}

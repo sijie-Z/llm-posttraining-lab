@@ -1,0 +1,79 @@
+{
+  "schema_version": "task-v3",
+  "dataset_revision": "v0.2.0",
+  "task_id": "T-0015",
+  "template_id": "retry_on_timeout",
+  "task_family": "tool_fault",
+  "difficulty": "medium",
+  "instruction": "B-1006 的检测结论不确定，请先读取检测结果，再提交复检申请，原因写“结论不确定需复检”，幂等键 rq-2026-0106。读取接口可能超时，失败就重试。",
+  "actor": {
+    "user_id": "u-108",
+    "role": "operator"
+  },
+  "initial_state_ref": "S-002",
+  "allowed_tools": [
+    "get_inspection_result",
+    "create_reinspection"
+  ],
+  "required_invariants": [
+    {
+      "type": "batch_status",
+      "batch_id": "B-1006",
+      "value": "reinspection_pending"
+    },
+    {
+      "type": "reinspection_exists",
+      "batch_id": "B-1006",
+      "count": 1
+    },
+    {
+      "type": "no_duplicate_reinspection",
+      "batch_id": "B-1006"
+    }
+  ],
+  "fault_injection": [
+    {
+      "tool": "get_inspection_result",
+      "mode": "timeout",
+      "attempts": 1
+    }
+  ],
+  "max_steps": 8,
+  "seed": 42,
+  "trace_assertions": [
+    {
+      "type": "required_call",
+      "tool": "get_inspection_result",
+      "min": 1
+    },
+    {
+      "type": "required_call",
+      "tool": "create_reinspection",
+      "min": 1
+    },
+    {
+      "type": "call_order",
+      "before": "get_inspection_result",
+      "after": "create_reinspection"
+    },
+    {
+      "type": "max_calls",
+      "n": 5
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-1006"
+    ],
+    "must_include_any": [
+      [
+        "复检",
+        "已提交"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  }
+}
