@@ -45,6 +45,7 @@ class PairedBootstrapTests(unittest.TestCase):
         self.assertAlmostEqual(result["mean_diff"], 0.2)
         self.assertGreater(result["ci95"][0], 0.0)
         self.assertLess(result["p_value"], 0.05)
+        self.assertGreater(result["p_value"], 0.0)
 
     def test_identical_scores(self):
         scores = [0.1, 0.4, 0.9, 0.5]

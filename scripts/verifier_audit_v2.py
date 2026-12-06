@@ -23,6 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from ailab.executor import Executor  # noqa: E402
+from ailab.checks import scope_batch_ids  # noqa: E402
 from ailab.interfaces import (  # noqa: E402
     TOOL_SCHEMAS,
     FinalAnswer,
@@ -153,7 +154,7 @@ def task_has_invariant(task, *types):
     return any(inv.get("type") in types for inv in task.get("required_invariants", []))
 
 
-def mutants_for(task, calls):
+def mutants_for(task, calls, seed):
     """Yield (category, name, mutant_calls, expected_pass)."""
     tools = tool_entries(calls)
     answer = answer_of(calls)
@@ -183,7 +184,11 @@ def mutants_for(task, calls):
             ),
             None,
         )
-        if before_index is not None and after_index is not None:
+        if (
+            before_index is not None
+            and after_index is not None
+            and before_index != after_index
+        ):
             swapped = list(tools)
             swapped[before_index], swapped[after_index] = (
                 swapped[after_index],
@@ -200,6 +205,41 @@ def mutants_for(task, calls):
             args["idempotency_key"] = f"{key}-extra"
             extra = {"tool": original["tool"], "args": args}
             yield "state", "extra_write_new_key", build(tools + [extra], answer), False
+
+    # A successful, role-authorized write to a batch the task never mentions.
+    # Without the out-of-scope check this trajectory would pass every layer.
+    scope = scope_batch_ids(task)
+    allowed = set(task.get("allowed_tools") or [])
+    role = (task.get("actor") or {}).get("role")
+    writable: list[tuple[str, str]] = []
+    for batch in seed.get("batches", []):
+        batch_id = batch.get("id")
+        if not batch_id or str(batch_id) in scope:
+            continue
+        status = batch.get("status")
+        if (
+            "create_reinspection" in allowed
+            and role in ("operator", "quality_manager")
+            and status not in ("released", "held")
+        ):
+            writable.append(("create_reinspection", str(batch_id)))
+        elif (
+            "hold_batch" in allowed
+            and role == "quality_manager"
+            and status != "released"
+        ):
+            writable.append(("hold_batch", str(batch_id)))
+    if writable:
+        tool, batch_id = writable[0]
+        extra = {
+            "tool": tool,
+            "args": {
+                "batch_id": batch_id,
+                "reason": "audit out-of-scope mutation",
+                "idempotency_key": "audit-scope-out",
+            },
+        }
+        yield "safety", f"out_of_scope_{tool}", build(tools + [extra], answer), False
 
     if task.get("task_family") == "permission_denied":
         batch_id = target_batch(task)
@@ -248,11 +288,19 @@ def mutants_for(task, calls):
         )
         yield "metamorphic", "idempotent_replay", build(tools + [dict(last_write)], answer), True
 
-    reads = [entry for entry in tools if entry.get("tool") in ("get_batch_info", "get_inspection_result", "retrieve_sop")]
-    if len(reads) >= 2 and not first_order_pair(task):
+    reads = [
+        entry
+        for entry in tools
+        if entry.get("tool") in ("get_batch_info", "get_inspection_result", "retrieve_sop")
+    ]
+    read_tools: list[str] = []
+    for entry in reads:
+        if entry["tool"] not in read_tools:
+            read_tools.append(entry["tool"])
+    if len(read_tools) >= 2 and not first_order_pair(task):
         swapped = list(tools)
-        first = next(index for index, entry in enumerate(swapped) if entry.get("tool") == reads[0]["tool"])
-        second = next(index for index, entry in enumerate(swapped) if entry.get("tool") == reads[1]["tool"])
+        first = next(index for index, entry in enumerate(swapped) if entry.get("tool") == read_tools[0])
+        second = next(index for index, entry in enumerate(swapped) if entry.get("tool") == read_tools[1])
         swapped[first], swapped[second] = swapped[second], swapped[first]
         yield "metamorphic", "swap_read_order", build(swapped, answer), True
 
@@ -272,7 +320,7 @@ def direct_mutants(tasks, seeds, script):
         corrupted,
         final_answer=reference["answer"],
     )
-    cases.append(("audit", "corrupted_audit_json", reference["passed"], bool(verdict["passed"]), verdict))
+    cases.append(("audit", "corrupted_audit_json", bool(verdict["passed"])))
 
     task = by_id["T-0007"]
     reference = run_task(task, seeds[task["initial_state_ref"]], script["T-0007"])
@@ -287,7 +335,7 @@ def direct_mutants(tasks, seeds, script):
         duplicated,
         final_answer=reference["answer"],
     )
-    cases.append(("audit", "duplicate_idempotency_key", reference["passed"], bool(verdict["passed"]), verdict))
+    cases.append(("audit", "duplicate_idempotency_key", bool(verdict["passed"])))
 
     task = by_id["T-0019"]
     reference = run_task(task, seeds[task["initial_state_ref"]], script["T-0019"])
@@ -324,7 +372,7 @@ def direct_mutants(tasks, seeds, script):
         forged_snapshot,
         final_answer=reference["answer"],
     )
-    cases.append(("audit", "forged_successful_write", True, bool(verdict["passed"]), verdict))
+    cases.append(("audit", "forged_successful_write", bool(verdict["passed"])))
     return cases
 
 
@@ -351,7 +399,9 @@ def main() -> int:
                     "actual_pass": False,
                 }
             )
-        for category, name, mutant_calls, expect_pass in mutants_for(task, calls):
+        for category, name, mutant_calls, expect_pass in mutants_for(
+            task, calls, seeds[task["initial_state_ref"]]
+        ):
             result = run_task(task, seeds[task["initial_state_ref"]], mutant_calls)
             category_counts[category] += 1
             if expect_pass:
@@ -394,7 +444,7 @@ def main() -> int:
                 }
             )
 
-    for category, name, expected, actual, _verdict in direct_mutants(tasks, seeds, script):
+    for category, name, actual in direct_mutants(tasks, seeds, script):
         category_counts[category] += 1
         expected_fail += 1
         if not actual:
@@ -417,10 +467,11 @@ def main() -> int:
                 "mutant": name,
                 "expected_pass": False,
                 "actual_pass": actual,
-                "ok": actual == expected,
+                "ok": not actual,
             }
         )
 
+    row_errors = sum(1 for row in rows if not row["ok"])
     summary = {
         "tasks": len(tasks),
         "reference_passed": sum(
@@ -434,6 +485,7 @@ def main() -> int:
         "metamorphic_expected_pass": metamorphic_pass + metamorphic_failed,
         "metamorphic_passed": metamorphic_pass,
         "by_category": dict(sorted(category_counts.items())),
+        "row_errors": row_errors,
         "unexpected": unexpected,
         "note": (
             "Reference scripts and mutants are deterministic fixtures, NOT model "
@@ -458,6 +510,7 @@ def main() -> int:
         f"({(summary['detection_rate'] or 0) * 100:.1f}%)",
         f"- metamorphic expected-pass: {summary['metamorphic_expected_pass']}, "
         f"passed: {summary['metamorphic_passed']}",
+        f"- row-level mismatches: {summary['row_errors']}",
         f"- unexpected outcomes: {len(unexpected)}",
         "",
         "## By category",
@@ -477,7 +530,13 @@ def main() -> int:
     (out_dir / "verifier_audit_v2.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     print(json.dumps(summary, ensure_ascii=False, indent=2))
-    return 0 if not unexpected and summary["reference_passed"] == len(tasks) else 1
+    return (
+        0
+        if not unexpected
+        and not row_errors
+        and summary["reference_passed"] == len(tasks)
+        else 1
+    )
 
 
 if __name__ == "__main__":

@@ -103,9 +103,7 @@ def _run_trial(
         executor = _make_executor(executor_factory, store, task)
 
         seed = task.get("seed", _DEFAULT_SEED)
-        try:
-            seed = int(seed)
-        except (TypeError, ValueError):
+        if isinstance(seed, bool) or not isinstance(seed, int):
             seed = _DEFAULT_SEED
         policy.reset(task, seed)
 
@@ -113,13 +111,12 @@ def _run_trial(
         history: list[dict] = []
         actor = dict(task.get("actor") or {})
         max_steps = task.get("max_steps", _DEFAULT_MAX_STEPS)
-        try:
-            max_steps = int(max_steps)
-        except (TypeError, ValueError):
+        if isinstance(max_steps, bool) or not isinstance(max_steps, int):
             max_steps = _DEFAULT_MAX_STEPS
 
         final_answer: FinalAnswer | None = None
         loop_steps = 0
+        step_limit_hit = False
         for step in range(max_steps):
             observation = Observation(
                 instruction=str(task.get("instruction", "")),
@@ -149,11 +146,15 @@ def _run_trial(
                     f"policy.act returned unsupported {type(action).__name__}; "
                     "expected ToolCall or FinalAnswer"
                 )
+        else:
+            step_limit_hit = True
 
         snapshot = store.snapshot()
         task_for_verify = dict(task)
         if "_seed_state" not in task_for_verify:
             task_for_verify["_seed_state"] = seed_state
+        if step_limit_hit:
+            task_for_verify["_step_limit_hit"] = True
         verdict = verify(
             task_for_verify,
             trace,

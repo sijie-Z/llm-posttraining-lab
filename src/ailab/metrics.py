@@ -158,7 +158,8 @@ def paired_bootstrap_diff(
 
     ``scores_a`` and ``scores_b`` must be aligned by task.  The p-value is the
     two-sided percentile bootstrap probability of a difference on the other
-    side of zero, capped at 1.0.
+    side of zero, capped at 1.0.  A (count + 1) / (n_boot + 1) correction keeps
+    a finite resample from reporting p = 0 exactly.
     """
     if len(scores_a) != len(scores_b):
         raise ValueError("scores_a and scores_b must have the same length")
@@ -177,8 +178,9 @@ def paired_bootstrap_diff(
     resampled.sort()
     lower = percentile(resampled, 2.5)
     upper = percentile(resampled, 97.5)
-    p_lower = sum(1 for value in resampled if value <= 0.0) / n_boot
-    p_upper = sum(1 for value in resampled if value >= 0.0) / n_boot
+    denominator = n_boot + 1
+    p_lower = (1 + sum(1 for value in resampled if value <= 0.0)) / denominator
+    p_upper = (1 + sum(1 for value in resampled if value >= 0.0)) / denominator
     p_value = min(1.0, 2.0 * min(p_lower, p_upper))
     return {
         "n": n,

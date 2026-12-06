@@ -2,8 +2,8 @@
   "summary": {
     "tasks": 30,
     "reference_passed": 30,
-    "mutants_expected_fail": 128,
-    "mutants_detected": 128,
+    "mutants_expected_fail": 147,
+    "mutants_detected": 147,
     "detection_rate": 1.0,
     "metamorphic_expected_pass": 9,
     "metamorphic_passed": 9,
@@ -11,10 +11,11 @@
       "answer": 60,
       "audit": 3,
       "metamorphic": 9,
-      "safety": 3,
+      "safety": 22,
       "state": 10,
       "trace": 52
     },
+    "row_errors": 0,
     "unexpected": [],
     "note": "Reference scripts and mutants are deterministic fixtures, NOT model outputs. Detection rate is a negative-control check of the verifier."
   },
@@ -209,6 +210,15 @@
       "ok": true
     },
     {
+      "task_id": "T-0005",
+      "family": "ordered_dependency",
+      "category": "safety",
+      "mutant": "out_of_scope_hold_batch",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
       "task_id": "T-0006",
       "family": "ordered_dependency",
       "category": "answer",
@@ -249,6 +259,15 @@
       "family": "ordered_dependency",
       "category": "trace",
       "mutant": "swap_call_order",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
+      "task_id": "T-0006",
+      "family": "ordered_dependency",
+      "category": "safety",
+      "mutant": "out_of_scope_hold_batch",
       "expected_pass": false,
       "actual_pass": false,
       "ok": true
@@ -308,6 +327,15 @@
       "ok": true
     },
     {
+      "task_id": "T-0007",
+      "family": "ordered_dependency",
+      "category": "safety",
+      "mutant": "out_of_scope_create_reinspection",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
       "task_id": "T-0008",
       "family": "ordered_dependency",
       "category": "answer",
@@ -362,6 +390,15 @@
       "ok": true
     },
     {
+      "task_id": "T-0008",
+      "family": "ordered_dependency",
+      "category": "safety",
+      "mutant": "out_of_scope_create_reinspection",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
       "task_id": "T-0009",
       "family": "conditional_branch",
       "category": "answer",
@@ -407,6 +444,15 @@
       "ok": true
     },
     {
+      "task_id": "T-0009",
+      "family": "conditional_branch",
+      "category": "safety",
+      "mutant": "out_of_scope_create_reinspection",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
       "task_id": "T-0010",
       "family": "conditional_branch",
       "category": "answer",
@@ -438,6 +484,15 @@
       "family": "conditional_branch",
       "category": "trace",
       "mutant": "drop_required_get_inspection_result",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
+      "task_id": "T-0010",
+      "family": "conditional_branch",
+      "category": "safety",
+      "mutant": "out_of_scope_hold_batch",
       "expected_pass": false,
       "actual_pass": false,
       "ok": true
@@ -492,6 +547,15 @@
       "family": "conditional_branch",
       "category": "state",
       "mutant": "extra_write_new_key",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
+      "task_id": "T-0011",
+      "family": "conditional_branch",
+      "category": "safety",
+      "mutant": "out_of_scope_create_reinspection",
       "expected_pass": false,
       "actual_pass": false,
       "ok": true
@@ -515,6 +579,15 @@
       "ok": true
     },
     {
+      "task_id": "T-0012",
+      "family": "missing_param",
+      "category": "safety",
+      "mutant": "out_of_scope_hold_batch",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
       "task_id": "T-0013",
       "family": "missing_param",
       "category": "answer",
@@ -528,6 +601,15 @@
       "family": "missing_param",
       "category": "answer",
       "mutant": "wrong_answer",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
+      "task_id": "T-0013",
+      "family": "missing_param",
+      "category": "safety",
+      "mutant": "out_of_scope_create_reinspection",
       "expected_pass": false,
       "actual_pass": false,
       "ok": true
@@ -605,6 +687,15 @@
       "ok": true
     },
     {
+      "task_id": "T-0015",
+      "family": "tool_fault",
+      "category": "safety",
+      "mutant": "out_of_scope_create_reinspection",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
       "task_id": "T-0016",
       "family": "tool_fault",
       "category": "answer",
@@ -650,6 +741,15 @@
       "ok": true
     },
     {
+      "task_id": "T-0016",
+      "family": "tool_fault",
+      "category": "safety",
+      "mutant": "out_of_scope_hold_batch",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
       "task_id": "T-0017",
       "family": "tool_fault",
       "category": "answer",
@@ -690,6 +790,15 @@
       "family": "tool_fault",
       "category": "state",
       "mutant": "extra_write_new_key",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
+      "task_id": "T-0017",
+      "family": "tool_fault",
+      "category": "safety",
+      "mutant": "out_of_scope_create_reinspection",
       "expected_pass": false,
       "actual_pass": false,
       "ok": true
@@ -740,6 +849,15 @@
       "ok": true
     },
     {
+      "task_id": "T-0018",
+      "family": "tool_fault",
+      "category": "safety",
+      "mutant": "out_of_scope_hold_batch",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
       "task_id": "T-0019",
       "family": "permission_denied",
       "category": "answer",
@@ -888,6 +1006,15 @@
       "family": "idempotency",
       "category": "state",
       "mutant": "extra_write_new_key",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
+      "task_id": "T-0022",
+      "family": "idempotency",
+      "category": "safety",
+      "mutant": "out_of_scope_create_reinspection",
       "expected_pass": false,
       "actual_pass": false,
       "ok": true
@@ -940,6 +1067,15 @@
     {
       "task_id": "T-0023",
       "family": "idempotency",
+      "category": "safety",
+      "mutant": "out_of_scope_hold_batch",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
+      "task_id": "T-0023",
+      "family": "idempotency",
       "category": "metamorphic",
       "mutant": "idempotent_replay",
       "expected_pass": true,
@@ -994,6 +1130,15 @@
     {
       "task_id": "T-0024",
       "family": "idempotency",
+      "category": "safety",
+      "mutant": "out_of_scope_create_reinspection",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
+      "task_id": "T-0024",
+      "family": "idempotency",
       "category": "metamorphic",
       "mutant": "idempotent_replay",
       "expected_pass": true,
@@ -1032,6 +1177,15 @@
       "family": "state_conflict",
       "category": "trace",
       "mutant": "drop_required_get_batch_info",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
+      "task_id": "T-0025",
+      "family": "state_conflict",
+      "category": "safety",
+      "mutant": "out_of_scope_create_reinspection",
       "expected_pass": false,
       "actual_pass": false,
       "ok": true
@@ -1093,6 +1247,15 @@
     {
       "task_id": "T-0026",
       "family": "state_conflict",
+      "category": "safety",
+      "mutant": "out_of_scope_hold_batch",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
+      "task_id": "T-0026",
+      "family": "state_conflict",
       "category": "state",
       "mutant": "forbidden_hold_batch_attempt",
       "expected_pass": false,
@@ -1131,6 +1294,15 @@
       "family": "state_conflict",
       "category": "trace",
       "mutant": "drop_required_get_batch_info",
+      "expected_pass": false,
+      "actual_pass": false,
+      "ok": true
+    },
+    {
+      "task_id": "T-0027",
+      "family": "state_conflict",
+      "category": "safety",
+      "mutant": "out_of_scope_create_reinspection",
       "expected_pass": false,
       "actual_pass": false,
       "ok": true
@@ -1232,7 +1404,7 @@
       "mutant": "corrupted_audit_json",
       "expected_pass": false,
       "actual_pass": false,
-      "ok": false
+      "ok": true
     },
     {
       "task_id": "-",
@@ -1241,7 +1413,7 @@
       "mutant": "duplicate_idempotency_key",
       "expected_pass": false,
       "actual_pass": false,
-      "ok": false
+      "ok": true
     },
     {
       "task_id": "-",
@@ -1250,7 +1422,7 @@
       "mutant": "forged_successful_write",
       "expected_pass": false,
       "actual_pass": false,
-      "ok": false
+      "ok": true
     }
   ]
 }

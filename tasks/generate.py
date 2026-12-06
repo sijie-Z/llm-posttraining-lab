@@ -26,7 +26,7 @@ TASKS_DIR = ROOT / "tasks" / "v0.2"
 SEEDS_DIR = ROOT / "tasks" / "seed_states"
 SMOKE_PATH = ROOT / "tasks" / "smoke" / "dev_smoke.json"
 MANIFEST_PATH = ROOT / "tasks" / "manifest.json"
-DATASET_REVISION = "v0.2.0"
+DATASET_REVISION = schema.DATASET_REVISION
 SPLITS = ("dev", "validation", "hidden_test", "generalization")
 MUTATING_TOOLS = ("create_reinspection", "hold_batch")
 

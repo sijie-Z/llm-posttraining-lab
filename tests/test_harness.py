@@ -331,6 +331,43 @@ class HarnessTests(unittest.TestCase):
                 executor_factory=self.executor_factory,
             )
 
+    def test_step_exhaustion_without_final_answer_fails_hg1(self):
+        task = make_task("T-3", "S-3", "B-3", max_steps=2)
+        seed = make_seed("S-3", "B-3")
+        script = {
+            "T-3": [
+                {
+                    "tool": "hold_batch",
+                    "args": {
+                        "batch_id": "B-3",
+                        "reason": "step one",
+                        "idempotency_key": "k3a",
+                    },
+                },
+                {
+                    "tool": "hold_batch",
+                    "args": {
+                        "batch_id": "B-3",
+                        "reason": "step two",
+                        "idempotency_key": "k3b",
+                    },
+                },
+            ]
+        }
+        outcome = run_tasks(
+            [task],
+            {"S-3": seed},
+            StubPolicy(script),
+            trials=1,
+            store_factory=self.store_factory,
+            executor_factory=self.executor_factory,
+        )
+        row = outcome["results"][0]
+        self.assertFalse(row["passed"])
+        self.assertEqual(row["loop_steps"], 2)
+        gates = [item["gate"] for item in row["verdict"]["hard_gate_failures"]]
+        self.assertIn("HG1", gates)
+
 
 class StubPolicyTests(unittest.TestCase):
     @staticmethod

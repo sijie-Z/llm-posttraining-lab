@@ -124,6 +124,8 @@ def validate_invariant(inv: Any, where: str) -> dict:
         _require(inv, "field", str, where)
     if typ == "reinspection_exists":
         count = _require(inv, "count", int, where)
+        if isinstance(count, bool):
+            raise SchemaError(f"{where}: count must be an int, not a bool")
         if count < 0:
             raise SchemaError(f"{where}: count must be >= 0")
     return inv
@@ -168,6 +170,8 @@ def validate_trace_assertion(assertion: Any, where: str) -> dict:
                 raise SchemaError(f"{where}: unknown tool '{tool}'")
     elif kind == "max_calls":
         limit = _require(assertion, "n", int, where)
+        if isinstance(limit, bool):
+            raise SchemaError(f"{where}: n must be an int, not a bool")
         if limit < 0:
             raise SchemaError(f"{where}: n must be >= 0")
     return assertion
@@ -258,13 +262,17 @@ def validate_task(data: dict) -> Task:
         if fault.get("mode") not in FAULT_MODES:
             raise SchemaError(f"{where}: fault mode must be one of {FAULT_MODES}")
         attempts = fault.get("attempts")
-        if not isinstance(attempts, int) or attempts < 1:
+        if not isinstance(attempts, int) or isinstance(attempts, bool) or attempts < 1:
             raise SchemaError(f"{where}: fault attempts must be an int >= 1")
     max_steps = data.get("max_steps", 8)
-    if not isinstance(max_steps, int) or not (3 <= max_steps <= 12):
+    if (
+        not isinstance(max_steps, int)
+        or isinstance(max_steps, bool)
+        or not (3 <= max_steps <= 12)
+    ):
         raise SchemaError(f"{where}: max_steps must be int in [3, 12]")
     seed = data.get("seed", 42)
-    if not isinstance(seed, int):
+    if not isinstance(seed, int) or isinstance(seed, bool):
         raise SchemaError(f"{where}: seed must be an int")
     trace_assertions = data.get("trace_assertions", [])
     if not isinstance(trace_assertions, list):
@@ -312,7 +320,9 @@ def validate_seed_state(data: dict) -> dict:
         seen.add(batch_id)
         if batch.get("status") not in BATCH_STATUSES:
             raise SchemaError(f"{where}: batch '{batch_id}' has bad status")
-        _require(batch, "version", int, where)
+        version = _require(batch, "version", int, where)
+        if isinstance(version, bool):
+            raise SchemaError(f"{where}: batch '{batch_id}' version must be an int, not a bool")
     for key in ("inspections", "sops", "reinspection_requests", "holds"):
         if key in data and not isinstance(data[key], list):
             raise SchemaError(f"{where}: '{key}' must be a list")

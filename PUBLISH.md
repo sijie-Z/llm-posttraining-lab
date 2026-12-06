@@ -1,6 +1,6 @@
 # 发布指南（GitHub / Hugging Face）
 
-当前状态（2026-12-06，v0.2）：**已发布**
+当前状态（2026-12-06，代码 v0.2.1 / 数据集 v0.2.0）：**已发布**
 
 - GitHub：https://github.com/sijie-Z/llm-posttraining-lab （public；CI 已通过）
 - Hugging Face 数据集 v0.2：https://huggingface.co/datasets/sijieZ/llm-posttraining-benchmark-v0.2
@@ -22,7 +22,7 @@ python scripts/verifier_audit_v2.py
 python scripts/package_release.py
 ```
 
-打包会生成 `releases/llm-posttraining-lab-v0.2.0.zip` 与同名 `.sha256`。
+打包会生成 `releases/llm-posttraining-lab-v0.2.1.zip` 与同名 `.sha256`。
 
 ## 1. GitHub（代码与实验）
 
@@ -63,7 +63,7 @@ hf repo create qwen-posttraining-lab-sft-v0.1 --repo-type model
 ## 3. 发布检查（对应门禁）
 
 - [ ] 测试全绿；manifest 重建一致；泄漏检查 0。
-- [ ] 分层 Verifier 审计通过（参考 30/30；变异 128/128；蜕变 9/9）。
+- [ ] 分层 Verifier 审计通过（参考 30/30；变异 147/147；蜕变 9/9）。
 - [ ] 报告中的数字都有 n 与适用的 CI / 配对检验；脚本策略基线明确标注“非模型能力”。
 - [ ] 没有未测量效应宣称；没有 hidden_test 秘密性宣称（v0.2 不成立）。
 - [ ] Dataset/Model Card 的许可与限制写清楚。

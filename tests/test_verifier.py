@@ -28,7 +28,7 @@ def make_task(**overrides) -> dict:
         "template_id": "tmpl",
         "task_family": "single_tool",
         "difficulty": "easy",
-        "instruction": "do the thing",
+        "instruction": "查看并处理 B-1",
         "actor": {"user_id": "u-001", "role": "quality_manager"},
         "initial_state_ref": "S-001",
         "allowed_tools": list(ALL_TOOLS),
