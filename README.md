@@ -54,6 +54,7 @@ python scripts/verifier_audit_v2.py
   - response：确定性 rubric（非空、关键事实、澄清提问、拒绝不得声称完成）
   - efficiency：只作诊断，不参与通过判定
 - 负控制审计 v2：参考脚本 30/30 通过；147 个适用变异全部被拒绝；9 个蜕变用例全部通过
+- Colab 云端冒烟（2026-12-06）：167 tests OK；30/30 refs；147/147 mutants；9/9 metamorphic；`row_errors=0`，见 `reports/COLAB_SMOKE_RESULT.md`
 - 人工审核：AI 辅助人工确认 43/43（用户 2026-12-06 确认 AI 预审；非独立双人审核；30/30 的 Wilson 下限 88.6%）
 
 ## 人工审核（M1 门禁）

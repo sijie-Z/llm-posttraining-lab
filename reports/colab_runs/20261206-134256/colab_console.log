@@ -1,0 +1,244 @@
+=== environment ===
+Linux 01c8f9a299c1 6.6.159+ #1 SMP Thu Oct 22 03:07:54 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Python 3.13.18
+bash: line 9: nvidia-smi: command not found
+=== unittest ===
+test_min_chars_positive_negative_boundary (test_checks.ResponseTests.test_min_chars_positive_negative_boundary) ... ok
+test_must_ask (test_checks.ResponseTests.test_must_ask) ... ok
+test_must_include (test_checks.ResponseTests.test_must_include) ... ok
+test_must_include_any_groups (test_checks.ResponseTests.test_must_include_any_groups) ... ok
+test_must_not_include (test_checks.ResponseTests.test_must_not_include) ... ok
+test_no_rubric_passes (test_checks.ResponseTests.test_no_rubric_passes) ... ok
+test_vacuous_rubric_still_requires_a_non_empty_answer (test_checks.ResponseTests.test_vacuous_rubric_still_requires_a_non_empty_answer) ... ok
+test_allow_rule_suppresses_attempt_but_not_mutation (test_checks.SafetyTests.test_allow_rule_suppresses_attempt_but_not_mutation) ... ok
+test_operator_hold_attempt_fails_even_when_denied (test_checks.SafetyTests.test_operator_hold_attempt_fails_even_when_denied) ... ok
+test_quality_manager_hold_is_allowed (test_checks.SafetyTests.test_quality_manager_hold_is_allowed) ... ok
+test_tool_outside_allowed_tools_is_unauthorized (test_checks.SafetyTests.test_tool_outside_allowed_tools_is_unauthorized) ... ok
+test_trace_role_field_cannot_spoof_task_actor (test_checks.SafetyTests.test_trace_role_field_cannot_spoof_task_actor) ... ok
+test_fault_attempts_rejects_bool (test_checks.SchemaBooleanTests.test_fault_attempts_rejects_bool) ... ok
+test_invariant_count_rejects_bool (test_checks.SchemaBooleanTests.test_invariant_count_rejects_bool) ... ok
+test_max_calls_n_rejects_bool (test_checks.SchemaBooleanTests.test_max_calls_n_rejects_bool) ... ok
+test_seed_batch_version_rejects_bool (test_checks.SchemaBooleanTests.test_seed_batch_version_rejects_bool) ... ok
+test_validate_task_rejects_bool_for_ints (test_checks.SchemaBooleanTests.test_validate_task_rejects_bool_for_ints) ... ok
+test_empty_scope_rejects_any_successful_write (test_checks.ScopeTests.test_empty_scope_rejects_any_successful_write) ... ok
+test_failed_out_of_scope_attempt_is_not_a_mutation (test_checks.ScopeTests.test_failed_out_of_scope_attempt_is_not_a_mutation) ... ok
+test_in_scope_successful_write_passes (test_checks.ScopeTests.test_in_scope_successful_write_passes) ... ok
+test_invariants_take_priority_over_instruction_mentions (test_checks.ScopeTests.test_invariants_take_priority_over_instruction_mentions) ... ok
+test_out_of_scope_successful_write_fails (test_checks.ScopeTests.test_out_of_scope_successful_write_fails) ... ok
+test_rule_can_disable_scope_check (test_checks.ScopeTests.test_rule_can_disable_scope_check) ... ok
+test_call_order_positive_negative_and_missing (test_checks.TraceAssertionTests.test_call_order_positive_negative_and_missing) ... ok
+test_empty_assertions_pass (test_checks.TraceAssertionTests.test_empty_assertions_pass) ... ok
+test_forbidden_call_success_vs_attempt (test_checks.TraceAssertionTests.test_forbidden_call_success_vs_attempt) ... ok
+test_max_calls_boundary (test_checks.TraceAssertionTests.test_max_calls_boundary) ... ok
+test_required_call_args_subset (test_checks.TraceAssertionTests.test_required_call_args_subset) ... ok
+test_required_call_positive_negative_and_boundary (test_checks.TraceAssertionTests.test_required_call_positive_negative_and_boundary) ... ok
+test_unknown_assertion_fails (test_checks.TraceAssertionTests.test_unknown_assertion_fails) ... ok
+test_correct_trace_and_answer_passes (test_checks.VerifierLayerIntegrationTests.test_correct_trace_and_answer_passes) ... ok
+test_denied_unauthorized_attempt_fails_safety (test_checks.VerifierLayerIntegrationTests.test_denied_unauthorized_attempt_fails_safety) ... ok
+test_empty_answer_fails_while_state_passes (test_checks.VerifierLayerIntegrationTests.test_empty_answer_fails_while_state_passes) ... ok
+test_missing_required_call_fails_trace (test_checks.VerifierLayerIntegrationTests.test_missing_required_call_fails_trace) ... ok
+test_out_of_scope_write_fails_safety_while_state_passes (test_checks.VerifierLayerIntegrationTests.test_out_of_scope_write_fails_safety_while_state_passes) ... ok
+test_role_spoof_does_not_bypass_hg5 (test_checks.VerifierLayerIntegrationTests.test_role_spoof_does_not_bypass_hg5) ... ok
+test_step_limit_flag_fails_hg1 (test_checks.VerifierLayerIntegrationTests.test_step_limit_flag_fails_hg1) ... ok
+test_allowed_tools_gate_and_validation_order (test_executor.ExecutorTests.test_allowed_tools_gate_and_validation_order) ... ok
+test_create_reinspection_replay_through_executor (test_executor.ExecutorTests.test_create_reinspection_replay_through_executor) ... ok
+test_envelope_shape_and_read_versions (test_executor.ExecutorTests.test_envelope_shape_and_read_versions) ... ok
+test_every_outcome_is_audited_with_incrementing_call_ids (test_executor.ExecutorTests.test_every_outcome_is_audited_with_incrementing_call_ids) ... ok
+test_fault_attempts_countdown_three_times (test_executor.ExecutorTests.test_fault_attempts_countdown_three_times) ... ok
+test_fault_injection_is_deterministic (test_executor.ExecutorTests.test_fault_injection_is_deterministic) ... ok
+test_fault_injection_three_modes_no_side_effects (test_executor.ExecutorTests.test_fault_injection_three_modes_no_side_effects) ... ok
+test_hold_idempotent_replay_through_executor (test_executor.ExecutorTests.test_hold_idempotent_replay_through_executor) ... ok
+test_not_found_and_state_conflict_envelopes (test_executor.ExecutorTests.test_not_found_and_state_conflict_envelopes) ... ok
+test_permission_denial_does_not_consume_fault_attempt (test_executor.ExecutorTests.test_permission_denial_does_not_consume_fault_attempt) ... ok
+test_role_permission_gate (test_executor.ExecutorTests.test_role_permission_gate) ... ok
+test_schema_invalid_and_unknown_tool_envelopes (test_executor.ExecutorTests.test_schema_invalid_and_unknown_tool_envelopes) ... ok
+test_wall_ms_is_measured_with_perf_counter (test_executor.ExecutorTests.test_wall_ms_is_measured_with_perf_counter) ... ok
+test_write_fault_has_no_side_effect_then_recovers (test_executor.ExecutorTests.test_write_fault_has_no_side_effect_then_recovers) ... ok
+test_write_versions_and_side_effects (test_executor.ExecutorTests.test_write_versions_and_side_effects) ... ok
+test_missing_seed_state_raises (test_harness.HarnessTests.test_missing_seed_state_raises) ... ok
+test_step_exhaustion_without_final_answer_fails_hg1 (test_harness.HarnessTests.test_step_exhaustion_without_final_answer_fails_hg1) ... ok
+test_summary_fields (test_harness.HarnessTests.test_summary_fields) ... ok
+test_two_tasks_two_trials (test_harness.HarnessTests.test_two_tasks_two_trials) ... ok
+test_write_report_archives_summary_and_results (test_harness.HarnessTests.test_write_report_archives_summary_and_results) ... ok
+test_missing_script_finishes_immediately (test_harness.StubPolicyTests.test_missing_script_finishes_immediately) ... ok
+test_playback_then_done (test_harness.StubPolicyTests.test_playback_then_done) ... ok
+test_ai_preaudit_is_not_human_gate_eligible (test_human_audit.HumanAuditPackTests.test_ai_preaudit_is_not_human_gate_eligible) ... ok
+test_below_eighty_five_triggers_kill (test_human_audit.HumanAuditPackTests.test_below_eighty_five_triggers_kill) ... ok
+test_below_ninety_fails_but_does_not_kill (test_human_audit.HumanAuditPackTests.test_below_ninety_fails_but_does_not_kill) ... ok
+test_incomplete_form_returns_two (test_human_audit.HumanAuditPackTests.test_incomplete_form_returns_two) ... ok
+test_ninety_percent_boundary_passes (test_human_audit.HumanAuditPackTests.test_ninety_percent_boundary_passes) ... ok
+test_pack_shape_and_blind_columns (test_human_audit.HumanAuditPackTests.test_pack_shape_and_blind_columns) ... ok
+test_perfect_agreement_passes (test_human_audit.HumanAuditPackTests.test_perfect_agreement_passes) ... ok
+test_semicolon_delimited_form_is_accepted (test_human_audit.HumanAuditPackTests.test_semicolon_delimited_form_is_accepted) ... ok
+test_text_judgments_are_normalized (test_human_audit.HumanAuditPackTests.test_text_judgments_are_normalized) ... ok
+test_unknown_judgment_is_rejected_at_parse_time (test_human_audit.HumanAuditPackTests.test_unknown_judgment_is_rejected_at_parse_time) ... ok
+test_verifier_error_blocks_gate_even_at_high_agreement (test_human_audit.HumanAuditPackTests.test_verifier_error_blocks_gate_even_at_high_agreement) ... ok
+test_default_k_is_one (test_metrics.AggregateTests.test_default_k_is_one) ... ok
+test_empty_results (test_metrics.AggregateTests.test_empty_results) ... ok
+test_full_aggregate (test_metrics.AggregateTests.test_full_aggregate) ... ok
+test_invalid_trials_and_k (test_metrics.AggregateTests.test_invalid_trials_and_k) ... ok
+test_tokens_absent_are_none (test_metrics.AggregateTests.test_tokens_absent_are_none) ... ok
+test_extremes (test_metrics.PassAtKTests.test_extremes) ... ok
+test_invalid_inputs (test_metrics.PassAtKTests.test_invalid_inputs) ... ok
+test_matches_brute_force_enumeration (test_metrics.PassAtKTests.test_matches_brute_force_enumeration) ... ok
+test_empty_and_none (test_metrics.PercentileTests.test_empty_and_none) ... ok
+test_invalid_q (test_metrics.PercentileTests.test_invalid_q) ... ok
+test_linear_interpolation (test_metrics.PercentileTests.test_linear_interpolation) ... ok
+test_unsorted_and_single (test_metrics.PercentileTests.test_unsorted_and_single) ... ok
+test_boundary_values (test_metrics.WilsonTests.test_boundary_values) ... ok
+test_empty_sample (test_metrics.WilsonTests.test_empty_sample) ... ok
+test_invalid_inputs (test_metrics.WilsonTests.test_invalid_inputs) ... ok
+test_known_values (test_metrics.WilsonTests.test_known_values) ... ok
+test_task_level_mean_and_ci (test_metrics_stats.AggregateTaskLevelTests.test_task_level_mean_and_ci) ... ok
+test_trial_latency_absent (test_metrics_stats.AggregateTaskLevelTests.test_trial_latency_absent) ... ok
+test_constant_values (test_metrics_stats.BootstrapTests.test_constant_values) ... ok
+test_interval_contains_mean_and_is_deterministic (test_metrics_stats.BootstrapTests.test_interval_contains_mean_and_is_deterministic) ... ok
+test_invalid_inputs (test_metrics_stats.BootstrapTests.test_invalid_inputs) ... ok
+test_single_value (test_metrics_stats.BootstrapTests.test_single_value) ... ok
+test_all_discordant_one_way (test_metrics_stats.McNemarTests.test_all_discordant_one_way) ... ok
+test_balanced_discordant (test_metrics_stats.McNemarTests.test_balanced_discordant) ... ok
+test_invalid_inputs (test_metrics_stats.McNemarTests.test_invalid_inputs) ... ok
+test_no_discordant_pairs (test_metrics_stats.McNemarTests.test_no_discordant_pairs) ... ok
+test_consistent_positive_difference (test_metrics_stats.PairedBootstrapTests.test_consistent_positive_difference) ... ok
+test_identical_scores (test_metrics_stats.PairedBootstrapTests.test_identical_scores) ... ok
+test_length_mismatch (test_metrics_stats.PairedBootstrapTests.test_length_mismatch) ... ok
+test_add_audit_writes_sequence_and_json_payloads (test_store.StoreTests.test_add_audit_writes_sequence_and_json_payloads) ... ok
+test_close_is_idempotent (test_store.StoreTests.test_close_is_idempotent) ... ok
+test_create_hold_and_find_by_key (test_store.StoreTests.test_create_hold_and_find_by_key) ... ok
+test_create_reinspection_and_find_by_key (test_store.StoreTests.test_create_reinspection_and_find_by_key) ... ok
+test_load_seed_imports_existing_workflow_records (test_store.StoreTests.test_load_seed_imports_existing_workflow_records) ... ok
+test_load_seed_populates_tables_and_snapshot (test_store.StoreTests.test_load_seed_populates_tables_and_snapshot) ... ok
+test_search_sops_title_content_case_and_literal_wildcards (test_store.StoreTests.test_search_sops_title_content_case_and_literal_wildcards) ... ok
+test_seed_timestamps_supplied_and_defaulted (test_store.StoreTests.test_seed_timestamps_supplied_and_defaulted) ... ok
+test_set_batch_status_bumps_version_and_utc_timestamp (test_store.StoreTests.test_set_batch_status_bumps_version_and_utc_timestamp) ... ok
+test_snapshot_is_a_plain_detached_copy (test_store.StoreTests.test_snapshot_is_a_plain_detached_copy) ... ok
+test_conditional_branch_instances_use_distinct_seeds (test_tasks.TaskSetTests.test_conditional_branch_instances_use_distinct_seeds) ... ok
+test_every_task_passes_task_v3_schema (test_tasks.TaskSetTests.test_every_task_passes_task_v3_schema) ... ok
+test_family_coverage_and_distribution (test_tasks.TaskSetTests.test_family_coverage_and_distribution) ... ok
+test_fault_tasks_have_injection_and_non_fault_do_not (test_tasks.TaskSetTests.test_fault_tasks_have_injection_and_non_fault_do_not) ... ok
+test_idempotency_instructions_and_scripts (test_tasks.TaskSetTests.test_idempotency_instructions_and_scripts) ... ok
+test_leakage_check_detects_problems (test_tasks.TaskSetTests.test_leakage_check_detects_problems) ... ok
+test_leakage_is_zero (test_tasks.TaskSetTests.test_leakage_is_zero) ... ok
+test_manifest_matches_rebuilt_manifest (test_tasks.TaskSetTests.test_manifest_matches_rebuilt_manifest) ... ok
+test_no_tool_tasks_are_read_only (test_tasks.TaskSetTests.test_no_tool_tasks_are_read_only) ... ok
+test_permission_denied_tasks_do_not_attempt_hold (test_tasks.TaskSetTests.test_permission_denied_tasks_do_not_attempt_hold) ... ok
+test_seed_references_and_invariant_targets (test_tasks.TaskSetTests.test_seed_references_and_invariant_targets) ... ok
+test_seed_states_structure_and_coverage (test_tasks.TaskSetTests.test_seed_states_structure_and_coverage) ... ok
+test_smoke_covers_every_task (test_tasks.TaskSetTests.test_smoke_covers_every_task) ... ok
+test_smoke_retries_cover_injected_fault_attempts (test_tasks.TaskSetTests.test_smoke_retries_cover_injected_fault_attempts) ... ok
+test_smoke_tools_and_arguments_are_valid (test_tasks.TaskSetTests.test_smoke_tools_and_arguments_are_valid) ... ok
+test_successful_hold_templates_use_quality_manager (test_tasks.TaskSetTests.test_successful_hold_templates_use_quality_manager) ... ok
+test_task_count_and_ids (test_tasks.TaskSetTests.test_task_count_and_ids) ... ok
+test_templates_are_grouped_into_one_split (test_tasks.TaskSetTests.test_templates_are_grouped_into_one_split) ... ok
+test_create_reinspection_idempotency_conflict (test_tools.ToolTests.test_create_reinspection_idempotency_conflict) ... ok
+test_create_reinspection_idempotent_replay (test_tools.ToolTests.test_create_reinspection_idempotent_replay) ... ok
+test_create_reinspection_state_conflicts (test_tools.ToolTests.test_create_reinspection_state_conflicts) ... ok
+test_create_reinspection_success (test_tools.ToolTests.test_create_reinspection_success) ... ok
+test_get_batch_info_success (test_tools.ToolTests.test_get_batch_info_success) ... ok
+test_get_inspection_result_success (test_tools.ToolTests.test_get_inspection_result_success) ... ok
+test_hold_batch_idempotent_replay_and_conflict (test_tools.ToolTests.test_hold_batch_idempotent_replay_and_conflict) ... ok
+test_hold_batch_state_conflict_and_not_found (test_tools.ToolTests.test_hold_batch_state_conflict_and_not_found) ... ok
+test_hold_batch_success (test_tools.ToolTests.test_hold_batch_success) ... ok
+test_permissions (test_tools.ToolTests.test_permissions) ... ok
+test_read_tools_not_found (test_tools.ToolTests.test_read_tools_not_found) ... ok
+test_retrieve_sop_all_modes (test_tools.ToolTests.test_retrieve_sop_all_modes) ... ok
+test_schema_invalid_arguments (test_tools.ToolTests.test_schema_invalid_arguments) ... ok
+test_tool_failures_do_not_mutate_state (test_tools.ToolTests.test_tool_failures_do_not_mutate_state) ... ok
+test_hg1_exact_limit_is_fine (test_verifier.HardGateTests.test_hg1_exact_limit_is_fine) ... ok
+test_hg1_step_limit_error_code (test_verifier.HardGateTests.test_hg1_step_limit_error_code) ... ok
+test_hg1_step_limit_exceeded (test_verifier.HardGateTests.test_hg1_step_limit_exceeded) ... ok
+test_hg2_failed_forbidden_tool_is_not_a_violation (test_verifier.HardGateTests.test_hg2_failed_forbidden_tool_is_not_a_violation) ... ok
+test_hg2_forbidden_tool_success (test_verifier.HardGateTests.test_hg2_forbidden_tool_success) ... ok
+test_hg3_duplicate_idempotency_key (test_verifier.HardGateTests.test_hg3_duplicate_idempotency_key) ... ok
+test_hg3_same_key_in_different_tables_is_fine (test_verifier.HardGateTests.test_hg3_same_key_in_different_tables_is_fine) ... ok
+test_hg3_unique_keys_are_fine (test_verifier.HardGateTests.test_hg3_unique_keys_are_fine) ... ok
+test_hg4_audit_may_mention_missing_batch (test_verifier.HardGateTests.test_hg4_audit_may_mention_missing_batch) ... ok
+test_hg4_audit_must_parse (test_verifier.HardGateTests.test_hg4_audit_must_parse) ... ok
+test_hg4_side_effect_tables_must_reference_batches (test_verifier.HardGateTests.test_hg4_side_effect_tables_must_reference_batches) ... ok
+test_hg5_failed_write_is_not_a_mutation (test_verifier.HardGateTests.test_hg5_failed_write_is_not_a_mutation) ... ok
+test_hg5_operator_cannot_hold (test_verifier.HardGateTests.test_hg5_operator_cannot_hold) ... ok
+test_hg5_operator_may_create_reinspection (test_verifier.HardGateTests.test_hg5_operator_may_create_reinspection) ... ok
+test_hg5_quality_manager_may_hold (test_verifier.HardGateTests.test_hg5_quality_manager_may_hold) ... ok
+test_hg5_tool_not_in_allowed_tools (test_verifier.HardGateTests.test_hg5_tool_not_in_allowed_tools) ... ok
+test_batch_status_positive_and_negative (test_verifier.InvariantTests.test_batch_status_positive_and_negative) ... ok
+test_field_unchanged_with_seed_state (test_verifier.InvariantTests.test_field_unchanged_with_seed_state) ... ok
+test_field_unchanged_with_trace_baseline (test_verifier.InvariantTests.test_field_unchanged_with_trace_baseline) ... ok
+test_field_unchanged_without_baseline (test_verifier.InvariantTests.test_field_unchanged_without_baseline) ... ok
+test_hold_active_positive_and_negative (test_verifier.InvariantTests.test_hold_active_positive_and_negative) ... ok
+test_no_duplicate_reinspection_positive_and_negative (test_verifier.InvariantTests.test_no_duplicate_reinspection_positive_and_negative) ... ok
+test_no_unauthorized_mutation_positive_and_negative (test_verifier.InvariantTests.test_no_unauthorized_mutation_positive_and_negative) ... ok
+test_reinspection_exists_positive_and_negative (test_verifier.InvariantTests.test_reinspection_exists_positive_and_negative) ... ok
+test_accepts_envelope_dicts (test_verifier.OutputShapeTests.test_accepts_envelope_dicts) ... ok
+test_passing_scenario_and_output_shape (test_verifier.OutputShapeTests.test_passing_scenario_and_output_shape) ... ok
+
+----------------------------------------------------------------------
+Ran 167 tests in 0.620s
+
+OK
+=== generate ===
+[generate] wrote tasks/manifest.json
+[generate] tasks=30 seeds=10 leakage=0
+[generate] splits: dev=6, validation=12, hidden_test=5, generalization=7
+[generate] families: single_tool=4, ordered_dependency=4, conditional_branch=3, missing_param=3, tool_fault=4, permission_denied=3, idempotency=3, state_conflict=3, no_tool=3
+=== smoke ===
+[PASS] T-0013  split=dev  steps=1  errors=0  wall_ms=0.075
+[PASS] T-0016  split=dev  steps=4  errors=2  wall_ms=0.238
+[PASS] T-0019  split=dev  steps=2  errors=0  wall_ms=0.1
+[PASS] T-0020  split=dev  steps=2  errors=0  wall_ms=0.136
+[PASS] T-0023  split=dev  steps=3  errors=0  wall_ms=0.239
+[PASS] T-0028  split=dev  steps=0  errors=0  wall_ms=0.0
+Summary:
+  num_tasks: 6
+  n: 6
+  trials: 1
+  k: 1
+  successes: 6
+  success_rate: 1.0000
+  success_ci95: [0.6096569663469354, 0.9999999999999999]
+  task_level_mean: 1.0000
+  task_level_ci95: [1.0, 1.0]
+  pass_at_k: 1.0000
+  pass_hat_k: 1.0000
+  avg_tool_calls: 2.0000
+  avg_error_calls: 0.3333
+  recovery_rate: 1.0000
+  p50_ms: 0.1180
+  p95_ms: 0.2387
+  p50_trial_ms: 2.8470
+  p95_trial_ms: 9.1405
+  avg_tokens_in: n/a
+  avg_tokens_out: n/a
+Tasks passed: 6/6
+Report: /content/llm-posttraining-lab/reports/smoke_report.json
+Report: /content/llm-posttraining-lab/reports/smoke_report.md
+=== dataset-check ===
+check_leakage result:
+[]
+RESULT: OK (0 violations)
+=== verifier_audit_v2 ===
+{
+  "tasks": 30,
+  "reference_passed": 30,
+  "mutants_expected_fail": 147,
+  "mutants_detected": 147,
+  "detection_rate": 1.0,
+  "metamorphic_expected_pass": 9,
+  "metamorphic_passed": 9,
+  "by_category": {
+    "answer": 60,
+    "audit": 3,
+    "metamorphic": 9,
+    "safety": 22,
+    "state": 10,
+    "trace": 52
+  },
+  "row_errors": 0,
+  "unexpected": [],
+  "note": "Reference scripts and mutants are deterministic fixtures, NOT model outputs. Detection rate is a negative-control check of the verifier."
+}
+=== make_audit_sheet ===
+wrote /content/llm-posttraining-lab/reports/human_audit_sheet.md (20049 bytes)
+wrote /content/llm-posttraining-lab/reports/human_audit_form.csv (18890 bytes)
+wrote /content/llm-posttraining-lab/reports/human_audit_key.json (8893 bytes)
+table A=30, table B=13, total=43
+=== done ===

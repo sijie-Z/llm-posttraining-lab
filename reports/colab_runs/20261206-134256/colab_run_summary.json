@@ -1,0 +1,40 @@
+{
+  "created_utc": "2026-12-06T13:41:07.596048+00:00",
+  "status": "success",
+  "source_zip": [
+    "llm-posttraining-lab-v0.2.1-src.zip"
+  ],
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "console_log_bytes": 20864,
+  "console_tail": [
+    "  \"tasks\": 30,",
+    "  \"reference_passed\": 30,",
+    "  \"mutants_expected_fail\": 147,",
+    "  \"mutants_detected\": 147,",
+    "  \"detection_rate\": 1.0,",
+    "  \"metamorphic_expected_pass\": 9,",
+    "  \"metamorphic_passed\": 9,",
+    "  \"by_category\": {",
+    "    \"answer\": 60,",
+    "    \"audit\": 3,",
+    "    \"metamorphic\": 9,",
+    "    \"safety\": 22,",
+    "    \"state\": 10,",
+    "    \"trace\": 52",
+    "  },",
+    "  \"row_errors\": 0,",
+    "  \"unexpected\": [],",
+    "  \"note\": \"Reference scripts and mutants are deterministic fixtures, NOT model outputs. Detection rate is a negative-control check of the verifier.\"",
+    "}",
+    "=== make_audit_sheet ===",
+    "wrote /content/llm-posttraining-lab/reports/human_audit_sheet.md (20049 bytes)",
+    "wrote /content/llm-posttraining-lab/reports/human_audit_form.csv (18890 bytes)",
+    "wrote /content/llm-posttraining-lab/reports/human_audit_key.json (8893 bytes)",
+    "table A=30, table B=13, total=43",
+    "=== done ==="
+  ],
+  "torch": "2.14.1+cpu",
+  "cuda_available": false,
+  "gpu": null
+}

@@ -2,7 +2,7 @@
 
 日期：2026-12-06
 仓库：`llm-posttraining-lab`（SPEC v0.2.1；数据集 `dataset_revision=v0.2.0`）
-状态：**工程门禁与分层评测已达成；人工审核待完成；无模型训练（符合 Batch 1 范围）**
+状态：**工程门禁、分层评测与 Colab 云端冒烟已达成；人工审核为 AI 辅助确认（非独立双人审核）；无模型训练（符合 Batch 1 范围）**
 
 ## 1. 结论摘要
 
@@ -16,7 +16,8 @@
 | dev 冒烟 | **6 / 6 PASS**（脚本夹具，非模型能力） | `reports/smoke_report.*` |
 | Verifier 负控制 v2 | 参考脚本 **30/30 通过**；适用变异 **147/147 被拒绝**；蜕变用例 **9/9 通过** | `reports/verifier_audit_v2.*` |
 | 云端 CI | GitHub Actions `ci`（push 自动跑） | 见仓库 badge |
-| CU 消耗 | **0**（未使用 Colab，未调用任何 API） | — |
+| Colab 云端冒烟 | **167 tests OK；30/30 refs；147/147 mutants；9/9 metamorphic；row_errors=0** | `reports/COLAB_SMOKE_RESULT.md`、`reports/colab_runs/20261206-134256/` |
+| CU 消耗 | **≈0**（Colab CPU runtime；未训练模型、未调用 API） | `reports/COLAB_SMOKE_RESULT.md` |
 | 人工 Verifier 审核（AI 辅助确认） | **43/43 一致（100%）**；用户于 2026-12-06 确认 AI 预审；**不是独立双人审核** | `reports/human_audit_result.*`、`reports/human_audit_confirmed.csv` |
 | AI 预审（非人工，已由用户确认） | 43/43 一致（100%）；表 A Wilson 95% 下限 **88.6%**，不能证明 ≥90% | `reports/ai_preaudit/` |
 
