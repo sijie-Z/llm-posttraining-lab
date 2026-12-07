@@ -62,7 +62,7 @@ python scripts/private_eval.py
 - `generate.py` 用 `tasks/v0.3/splits.json` 显式切分；同一 template 不跨 split；泄漏检查 0 违规。
 - 分层 Verifier：state / trace / safety / response / efficiency；efficiency 不参与通过判定。
 - 负控制审计：参考脚本全部通过；所有适用变异被拒绝；所有蜕变用例通过；无 row_errors。
-- 人工审核（Batch 2）：**60 case = 35 reference + 25 hard negative**；双人独立填写；Cohen's kappa ≥0.60；35/35 的 Wilson 95% 下限 **90.1%**。当前处于待审状态，详见 `reports/`。
+- 人工审核（Batch 2）：**60 case = 35 reference + 25 hard negative**；双人独立填写，表 A/表 B 均 ≥90%，Cohen's kappa ≥0.60；35/35 的 Wilson 95% 下限 **90.1%**。**当前状态：open**——尚未找到两名独立人类审核者；项目所有者不担任审核人，AI 预审不计入门禁。
 - M1 历史人工记录（v0.2，43 case）保留：AI 辅助人工确认 43/43，非独立双人审核，表 A 30/30 的 Wilson 下限 88.6%。
 
 ## 私有 hidden_test
@@ -78,7 +78,7 @@ python scripts/private_eval.py
 1. **样本量仍小**：60 条任务不能支撑能力结论；M2 准入要求 ≥200 条独立评测任务。
 2. **私有 hidden_test 是模板实例变体**：它防内容泄露，不防模板污染；不是全新任务族。
 3. **回答评分是确定性的**：只检查非空、关键事实、是否提问、是否错误声称完成；rubric 是子串匹配，不解析否定语义，也不评价措辞、推理质量或事实的细微错误。LLM Judge 属于 v1，且不会替代确定性门禁。
-4. **人工审核仍在进行**：Batch 2 的 60 case 双人审核尚未完成；AI 预审不计入人工门禁。
+4. **人工审核未完成**：Batch 2 的 60 case 双人审核尚未开始（未找到两名独立人类审核者；项目所有者不具备判读能力，不担任审核人）；AI 预审只作第三信号，不计入人工门禁。
 5. **无模型基线**：smoke 数字来自脚本夹具，不代表任何模型能力。
 6. **单轮、5 工具**：没有多轮用户模拟器、没有 ask_user；这些是 Batch 3 的工作。
 
