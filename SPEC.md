@@ -264,9 +264,15 @@ class Policy(Protocol):
 
 ## 12. 明确不做（v0.3）
 
-- 不接入真实 LLM、不训练、不调 API（Policy 接口留好，v0.3 只跑 StubPolicy）。
+- v0.3 不接入真实 LLM、不训练、不调 API（Policy 接口留好，v0.3 只跑 StubPolicy）。v0.4 Phase 4 可选地运行云端采样脚本，仍不训练。
 - 不做 LLM Judge；不做多轮用户模拟器；不做 ask_user / respond_to_user 工具（Batch 3）。
 - 不做 UI、不做审批流、不做多租户、不做鉴权系统（角色只用于权限规则）。
 - 不把 wall_ms 当性能基准（本机开发环境的数字仅供参考）。
 - 不声称 60 条任务能支撑能力结论；M2 准入要求 ≥200 条独立评测任务。
 - 不声称私有 hidden_test 是全新任务族：它是公开模板的实例变体，只保证内容不公开。
+
+## 12.1 v0.4 / Batch 3 Phase 4 补充
+
+- 公开任务 260 条（52 个 template group × 5，200 eval + 60 train）+ 私有 hidden_test 20 条；公开仓库只提交私有哈希承诺。
+- `src/ailab/model_policy.py` + `scripts/sample_trajectories.py` 用于云端真实模型采样；默认 `Qwen/Qwen2.5-1.5B-Instruct`，采样结果不改变确定性 Verifier，也不构成模型能力结论。
+- 采样与 CU 测量在 Colab 运行，不在本地；不训练模型。

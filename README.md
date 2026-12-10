@@ -6,6 +6,8 @@ Dataset on Hugging Face（v0.2 历史版）: https://huggingface.co/datasets/sij
 
 Colab smoke (one click): https://colab.research.google.com/github/sijie-Z/llm-posttraining-lab/blob/main/notebooks/colab_m1_smoke.ipynb
 
+Colab Phase 4 sampling (one click): https://colab.research.google.com/github/sijie-Z/llm-posttraining-lab/blob/main/notebooks/colab_batch3_sampling.ipynb
+
 本仓库实现 v2.0 方案 M1 的可运行闭环：**多工具业务模拟器 + 分层确定性 Verifier + 评测 Harness**。
 v0.3 是 Batch 2 的数据与审核扩展：从 30 条扩到 **60 条**（52 条公开 + 8 条私有 hidden_test），加入 **独立 train split**、**35 条 reference + 25 条 hard-negative 的双人盲审工具**。不训练模型、不接 UI。代码/审核工具当前为 **v0.3.2**（修复审核表单中的 hard-negative 提示词泄露，并把表 B 纳入双审门禁）；数据集 revision 仍为 `v0.3.0`。
 
@@ -50,7 +52,9 @@ python scripts/private_eval.py
 - `scripts/audit_mutants.py`：hard-negative 构造器
 - `scripts/make_audit_sheet.py`：生成 35 reference + 25 hard-negative 盲评包（双表）
 - `scripts/score_human_audit.py`：单审 + 双审评分、Cohen's kappa、分歧仲裁
-- `scripts/private_eval.py`：从 `Data/private_hidden_test/` 回放私有集
+- `scripts/private_eval.py`：从 `Data/private_hidden_test/` 或 `Data/batch3_private/` 回放私有集
+- `scripts/sample_trajectories.py`：Phase 4 云端真实模型采样（Hermes 工具调用、按 family 统计）
+- `notebooks/colab_batch3_sampling.ipynb`：Phase 4 Colab 采样 notebook
 - `notebooks/colab_m1_smoke.ipynb`：Colab 冒烟 notebook
 - `tests/`：unittest
 - `reports/`：评测输出
@@ -73,15 +77,16 @@ python scripts/private_eval.py
 
 公开仓库只保留 `tasks/private_manifest.sha256` 和 `scripts/private_eval.py`。不要把私有目录复制进 `tasks/`、GitHub 或 Hugging Face。详见 [PRIVATE_HIDDEN_TEST.md](PRIVATE_HIDDEN_TEST.md)。
 
-## Batch 3 / v0.4 数据（Phase 2+3，2026-12-10）
+## Batch 3 / v0.4 数据（Phase 2+3 完成，Phase 4 代码就绪，2026-12-10）
 
 - `tasks/v0.4/`：**260 条公开任务** = 52 个 template group × 5。
   - 200 条评测任务：dev 40 / validation 75 / generalization 85。
   - 60 条训练任务：train 60（12 个独立 group）。
 - 私有 hidden_test：**20 条**（4 个 group × 5），只存 `Data/batch3_private/`；公开仓库只提交 `tasks/v0.4/private_manifest.sha256`（41 个文件的哈希承诺）；参考回放 **20/20**。
+- Phase 4：真实模型采样脚本与 Colab notebook 已就绪（`scripts/sample_trajectories.py`、`notebooks/colab_batch3_sampling.ipynb`）；云端运行尚未执行，CU 以 Colab UI 为准。
 - 52 个 group 中，9 个是 v0.3 base 场景的直接重建，43 个是在同一 5 工具业务域内的新组合/变体（不是 43 个全新领域）；v0.3 场景级重叠仍存在，模板污染未完全消除；报告按 group 口径说明。
 - 新增 `template_group` 元数据；切分与泄漏检查按 group，而不是单个 `template_id`；train/eval group 不混用。
-- 机器验证：`generate` 0 问题；smoke dev 40/40；四个 split 的 harness 全部 100%；verifier audit 参考 260/260、变异 2062/2062 被拒、蜕变 45/45；私有回放 20/20；总计 **201** 个测试通过。
+- 机器验证：`generate` 0 问题；smoke dev 40/40；四个 split 的 harness 全部 100%；verifier audit 参考 260/260、变异 2062/2062 被拒、蜕变 45/45；私有回放 20/20；总计 **212** 个测试通过。
 - **这不是 M2 准入**：M1 人工门禁仍 open；真实模型采样与 CU 实测仍是 Phase 4。详见 [tasks/v0.4/README.md](tasks/v0.4/README.md)、[私有集说明](tasks/v0.4/PRIVATE_HIDDEN_TEST.md) 与上级目录 `00_执行计划/Batch3_计划.md`。
 
 ## v0.3 已知限制（如实声明）
