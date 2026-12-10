@@ -110,6 +110,35 @@ class Batch3PilotTests(unittest.TestCase):
             self.assertTrue(script)
             self.assertIn("answer", script[-1])
 
+    def test_private_commitment_and_no_private_leak(self) -> None:
+        commitment = V04 / "private_manifest.sha256"
+        self.assertTrue(commitment.is_file())
+        lines = [
+            line
+            for line in commitment.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        self.assertEqual(len(lines), 41)
+        relative_paths: list[str] = []
+        for line in lines:
+            digest, separator, relative = line.partition("  ")
+            self.assertEqual(separator, "  ")
+            self.assertRegex(digest, r"^[0-9a-f]{64}$")
+            self.assertTrue(
+                relative.startswith(("seeds/S-97", "tasks/T-97"))
+                or relative == "smoke.json",
+                relative,
+            )
+            relative_paths.append(relative)
+        self.assertEqual(len(set(relative_paths)), 41)
+
+        public_files = list(V04.glob("T-*.json")) + list((V04 / "seeds").glob("S-*.json"))
+        public_files.append(V04 / "smoke.json")
+        for path in public_files:
+            text = path.read_text(encoding="utf-8")
+            for token in ("T-97", "S-97", "B-97", "pvt_"):
+                self.assertNotIn(token, text, f"{path}: private token {token}")
+
     def test_instruction_state_pairs_are_unique(self) -> None:
         pairs = [(task["instruction"], task["initial_state_ref"]) for task in self.tasks]
         self.assertEqual(len(pairs), len(set(pairs)))

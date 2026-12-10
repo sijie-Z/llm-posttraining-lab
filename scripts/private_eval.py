@@ -8,6 +8,8 @@ and writes a report into the private directory.
 Usage:
     python scripts/private_eval.py
     python scripts/private_eval.py --root "D:/.../Data/private_hidden_test" --trials 1
+    python scripts/private_eval.py --root "../Data/batch3_private" \
+        --manifest tasks/v0.4/private_manifest.sha256
 """
 from __future__ import annotations
 

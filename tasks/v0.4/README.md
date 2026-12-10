@@ -9,7 +9,7 @@
 - `template_group` 是切分与泄漏检查的单位；同一 group 的 5 个实例在同一 split，group 不跨 train/eval。
 - 数据集 revision：`v0.4.0`；任务 schema 仍是 `task-v3`。
 - 52 个 group 中：9 个是把 v0.3 的 base 场景在 v0.4 上直接重建，43 个是在同一 5 工具业务域内的新组合/变体（不是 43 个全新领域）。**v0.3 场景级重叠仍然存在，模板污染没有被完全消除**；报告按 group 口径说明，不把 260 条说成 260 个独立场景。
-- 私有 hidden_test（Phase 3）、真实模型采样与 CU 实测（Phase 4）尚未做；见 `00_执行计划/Batch3_计划.md`。
+- 私有 hidden_test：**20 条**（4 个 group × 5），只存 `Data/batch3_private/`；公开仓库只提交 `tasks/v0.4/private_manifest.sha256`（41 个文件的哈希承诺）；2026-12-10 回放 **20/20**。真实模型采样与 CU 实测（Phase 4）尚未做；见 `00_执行计划/Batch3_计划.md`。
 
 ## 验证命令
 
@@ -35,7 +35,8 @@ AILAB_TASKS_VERSION=v0.4 python scripts/verifier_audit_v2.py
 - `generate`：tasks=260 seeds=260 leakage=0；train 60 / dev 40 / validation 75 / generalization 85。
 - smoke：dev 40/40；四个 split 的 harness 分别 60/40/75/85，全部 100%。
 - verifier audit v2：参考 **260/260**；变异 **2062/2062 被拒**；蜕变 **45/45**；row_errors=0。
-- 单元测试：**200/200**（v0.3 的 193 + v0.4 的 7）。
+- 私有回放：哈希承诺 **41/41** 文件匹配；参考 **20/20 PASS**（报告在 `Data/batch3_private/reports/`，不进公开仓库）。
+- 单元测试：**201/201**（v0.3 的 193 + v0.4 的 8）。
 
 ## 生成
 
