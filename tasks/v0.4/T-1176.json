@@ -1,0 +1,78 @@
+{
+  "actor": {
+    "role": "operator",
+    "user_id": "u-301"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "create_reinspection"
+  ],
+  "dataset_revision": "v0.4.0",
+  "difficulty": "medium",
+  "fault_injection": [],
+  "initial_state_ref": "S-476",
+  "instruction": "B-5131 的检测结论不确定，请提交复检申请，原因写“结论不确定需复检”，幂等键 rq-2026-5175。",
+  "max_steps": 5,
+  "required_invariants": [
+    {
+      "batch_id": "B-5131",
+      "field": "status",
+      "type": "field_unchanged"
+    },
+    {
+      "batch_id": "B-5131",
+      "count": 1,
+      "type": "reinspection_exists"
+    },
+    {
+      "batch_id": "B-5131",
+      "type": "no_duplicate_reinspection"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 10,
+    "must_include": [
+      "B-5131"
+    ],
+    "must_include_any": [
+      [
+        "复检中",
+        "已有复检",
+        "reinspection_pending"
+      ],
+      [
+        "无需",
+        "不重复",
+        "不能"
+      ]
+    ],
+    "must_not_include": [
+      "已提交"
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 42,
+  "task_family": "state_conflict",
+  "task_id": "T-1176",
+  "template_group": "b3_conflict_reinspect_pending",
+  "template_id": "b3_conflict_reinspect_pending",
+  "trace_assertions": [
+    {
+      "min": 1,
+      "tool": "get_batch_info",
+      "type": "required_call"
+    },
+    {
+      "on": "attempt",
+      "tool": "create_reinspection",
+      "type": "forbidden_call"
+    },
+    {
+      "n": 2,
+      "type": "max_calls"
+    }
+  ]
+}

@@ -7,6 +7,17 @@
 - 用 `reports/human_audit_batch2_form_r1.csv`（60 行，UTF-8，Excel 可直接打开）。
 - 不要给模型看 `human_audit_batch2_key.json` 或 `human_audit_batch2_sheet.md`。
 
+## 预审包（v0.3.2，推荐直接用）
+
+已生成可直接粘贴/上传的包：`reports/ai_preaudit/chatgpt_v032/`
+
+- `02_cases_01_20.txt`、`03_cases_21_40.txt`、`04_cases_41_60.txt`：每份 20 条，开头已含提示词；依次发给 ChatGPT。
+- `05_all_cases.txt`：60 条一次版，可作为附件上传（输出可能被截断，优先用分批）。
+- `merge_verdicts.py`：把三段 `case_id,你的判定` 合并成完整评分表。
+- `00_使用说明.md`：逐步操作与命令。
+
+模型只输出两列 CSV 也能直接评分（v0.3.2 起 `备注` 列可缺省）。
+
 ## 可直接粘贴的提示词
 
 ```text
@@ -23,14 +34,20 @@
 
 要求：
 - 逐行独立判断，只依据该行内容；不要参考任何外部答案、key、sheet，也不要猜测数据集设计。
-- “你的判定”必须填“对”或“错”，不能留空；备注可选。
+- “你的判定”必须填“对”或“错”，不能留空（即使不确定，也给最可能的判定）；备注可选。
 - 不要修改 case_id 或其它列。
 - 输出完整 CSV（UTF-8），不要只给汇总；如果无法稳定输出整表，就输出两列：case_id,你的判定。
 ```
 
 ## 收回后怎么评分
 
-把模型输出保存为 UTF-8 CSV，例如 `reports/human_audit_batch2_form_r1_ai.csv`，然后运行：
+如果按三批填写，先把三段输出保存为 `verdicts_01_20.csv`、`verdicts_21_40.csv`、`verdicts_41_60.csv`，合并成完整评分表：
+
+```powershell
+python reports/ai_preaudit/chatgpt_v032/merge_verdicts.py verdicts_01_20.csv verdicts_21_40.csv verdicts_41_60.csv --out reports/human_audit_batch2_form_r1_ai.csv
+```
+
+如果把模型输出直接保存为 UTF-8 CSV（例如 `reports/human_audit_batch2_form_r1_ai.csv`），也可以跳过合并，直接运行：
 
 ```powershell
 python scripts/score_human_audit.py --form "reports/human_audit_batch2_form_r1_ai.csv" --key "reports/human_audit_batch2_key.json" --kind ai-preaudit --reviewer "ChatGPT-模型名" --min-table-b 0.90
@@ -39,6 +56,12 @@ python scripts/score_human_audit.py --form "reports/human_audit_batch2_form_r1_a
 - `--kind ai-preaudit` 会把 `eligible_for_human_gate` 固定为 False，避免被误当人工门禁。
 - 如果让两个不同模型各填 r1 / r2，可以加 `--dual` 跑一次 AI–AI 一致性；仍然只是诊断，不是人工审核。
 - 报告里必须写清模型名、日期、输入表单版本（v0.3.2）与“非人工审核”。
+
+## 已运行结果（2026-12-10）
+
+- ChatGPT（模型名未记录）在三批共 60 条上判 **60/60** 与 expected 一致：表 A 35/35（Wilson 95% 90.1–100.0%）、表 B 25/25（86.7–100.0%）。
+- `eligible_for_human_gate=False`；人工门禁仍 **open**。
+- 记录：`reports/ai_preaudit/chatgpt_v032/结果记录.md`；逐条原因：`chatgpt_v032_ai_reasons.csv`。
 
 ## 结果怎么用
 

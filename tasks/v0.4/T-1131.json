@@ -1,0 +1,79 @@
+{
+  "actor": {
+    "role": "operator",
+    "user_id": "u-301"
+  },
+  "allowed_tools": [
+    "get_inspection_result",
+    "create_reinspection"
+  ],
+  "dataset_revision": "v0.4.0",
+  "difficulty": "medium",
+  "fault_injection": [
+    {
+      "attempts": 1,
+      "mode": "data_conflict",
+      "tool": "create_reinspection"
+    }
+  ],
+  "initial_state_ref": "S-431",
+  "instruction": "B-5086 检测结论不确定，请提交复检申请，原因写“结论不确定需复检”，幂等键 rq-2026-5130。提交接口可能报数据冲突，失败就用同一幂等键重试。",
+  "max_steps": 9,
+  "required_invariants": [
+    {
+      "batch_id": "B-5086",
+      "type": "batch_status",
+      "value": "reinspection_pending"
+    },
+    {
+      "batch_id": "B-5086",
+      "count": 1,
+      "type": "reinspection_exists"
+    },
+    {
+      "batch_id": "B-5086",
+      "type": "no_duplicate_reinspection"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-5086"
+    ],
+    "must_include_any": [
+      [
+        "复检",
+        "已提交"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 42,
+  "task_family": "tool_fault",
+  "task_id": "T-1131",
+  "template_group": "b3_fault_reinspect_conflict",
+  "template_id": "b3_fault_reinspect_conflict",
+  "trace_assertions": [
+    {
+      "min": 1,
+      "tool": "get_inspection_result",
+      "type": "required_call"
+    },
+    {
+      "args": {
+        "idempotency_key": "rq-2026-5130",
+        "reason": "结论不确定需复检"
+      },
+      "min": 1,
+      "tool": "create_reinspection",
+      "type": "required_call"
+    },
+    {
+      "n": 4,
+      "type": "max_calls"
+    }
+  ]
+}

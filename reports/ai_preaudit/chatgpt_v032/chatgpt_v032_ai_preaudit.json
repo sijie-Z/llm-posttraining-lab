@@ -1,0 +1,82 @@
+{
+  "generated_utc": "2026-12-09T16:19:42.438425+00:00",
+  "reviewer": "ChatGPT (user-run; model not specified)",
+  "kind": "ai-preaudit",
+  "review_note": "",
+  "eligible_for_human_gate": false,
+  "form": "reports\\human_audit_batch2_form_r1_ai.csv",
+  "key": "reports\\human_audit_batch2_key.json",
+  "n_cases": 60,
+  "n_completed": 60,
+  "n_missing": 0,
+  "missing_case_ids": [],
+  "complete": true,
+  "stats": {
+    "table_a_expected": {
+      "n": 35,
+      "agree": 35,
+      "rate": 1.0,
+      "ci95": [
+        0.9010957324106112,
+        1.0
+      ]
+    },
+    "table_a_verifier": {
+      "n": 35,
+      "agree": 35,
+      "rate": 1.0,
+      "ci95": [
+        0.9010957324106112,
+        1.0
+      ]
+    },
+    "table_b_expected": {
+      "n": 25,
+      "agree": 25,
+      "rate": 1.0,
+      "ci95": [
+        0.8668035060468213,
+        1.0
+      ]
+    },
+    "table_b_verifier": {
+      "n": 25,
+      "agree": 25,
+      "rate": 1.0,
+      "ci95": [
+        0.8668035060468213,
+        1.0
+      ]
+    },
+    "overall_expected": {
+      "n": 60,
+      "agree": 60,
+      "rate": 1.0,
+      "ci95": [
+        0.9398260695220669,
+        0.9999999999999999
+      ]
+    },
+    "overall_verifier": {
+      "n": 60,
+      "agree": 60,
+      "rate": 1.0,
+      "ci95": [
+        0.9398260695220669,
+        0.9999999999999999
+      ]
+    }
+  },
+  "gate": {
+    "min_agreement": 0.9,
+    "min_table_b": 0.9,
+    "kill_threshold": 0.85,
+    "passed": true,
+    "table_b_passed": true,
+    "kill_criterion": false
+  },
+  "verifier_errors": [],
+  "human_vs_expected_mismatches": [],
+  "human_vs_verifier_mismatches": [],
+  "note": "human_vs_verifier is the 'Verifier 人工一致率'; human_vs_expected checks the reviewer. Table B is diagnostic; a Verifier error on any fixture blocks the gate."
+}

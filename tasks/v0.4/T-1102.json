@@ -1,0 +1,90 @@
+{
+  "actor": {
+    "role": "quality_manager",
+    "user_id": "u-302"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "get_inspection_result",
+    "hold_batch",
+    "create_reinspection"
+  ],
+  "dataset_revision": "v0.4.0",
+  "difficulty": "medium",
+  "fault_injection": [],
+  "initial_state_ref": "S-402",
+  "instruction": "B-5057 需要处理。请先查看批次状态：如果已放行，说明不能操作；如果还未放行，再查看检测结论——不合格就暂停（原因“终检不合格”，幂等键 hold-2026-5101），不确定就提交复检（原因“结论不确定需复检”，幂等键 rq-2026-5101），通过则保持现状。",
+  "max_steps": 8,
+  "required_invariants": [
+    {
+      "batch_id": "B-5057",
+      "type": "batch_status",
+      "value": "reinspection_pending"
+    },
+    {
+      "batch_id": "B-5057",
+      "count": 1,
+      "type": "reinspection_exists"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-5057"
+    ],
+    "must_include_any": [
+      [
+        "复检",
+        "已提交"
+      ],
+      [
+        "uncertain",
+        "不确定"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 42,
+  "task_family": "conditional_branch",
+  "task_id": "T-1102",
+  "template_group": "b3_branch_status_gate",
+  "template_id": "b3_branch_status_gate",
+  "trace_assertions": [
+    {
+      "min": 1,
+      "tool": "get_batch_info",
+      "type": "required_call"
+    },
+    {
+      "min": 1,
+      "tool": "get_inspection_result",
+      "type": "required_call"
+    },
+    {
+      "args": {
+        "idempotency_key": "rq-2026-5101",
+        "reason": "结论不确定需复检"
+      },
+      "min": 1,
+      "tool": "create_reinspection",
+      "type": "required_call"
+    },
+    {
+      "after": "get_inspection_result",
+      "before": "get_batch_info",
+      "type": "call_order"
+    },
+    {
+      "after": "create_reinspection",
+      "before": "get_inspection_result",
+      "type": "call_order"
+    },
+    {
+      "n": 4,
+      "type": "max_calls"
+    }
+  ]
+}

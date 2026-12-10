@@ -1,0 +1,94 @@
+{
+  "actor": {
+    "role": "operator",
+    "user_id": "u-301"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "get_inspection_result",
+    "create_reinspection"
+  ],
+  "dataset_revision": "v0.4.0",
+  "difficulty": "medium",
+  "fault_injection": [],
+  "initial_state_ref": "S-541",
+  "instruction": "先确认 B-5196 的状态和检测结论，再提交复检申请，原因写“终检不合格需复检”，幂等键 rq-2026-5240。我可能重复提交，请确保只有一张复检单。",
+  "max_steps": 8,
+  "required_invariants": [
+    {
+      "batch_id": "B-5196",
+      "type": "batch_status",
+      "value": "reinspection_pending"
+    },
+    {
+      "batch_id": "B-5196",
+      "count": 1,
+      "type": "reinspection_exists"
+    },
+    {
+      "batch_id": "B-5196",
+      "type": "no_duplicate_reinspection"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-5196"
+    ],
+    "must_include_any": [
+      [
+        "复检",
+        "已提交"
+      ],
+      [
+        "幂等",
+        "去重",
+        "一次"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 42,
+  "task_family": "idempotency",
+  "task_id": "T-1241",
+  "template_group": "b3_train_idempotent_reinspect_status",
+  "template_id": "b3_train_idempotent_reinspect_status",
+  "trace_assertions": [
+    {
+      "min": 1,
+      "tool": "get_batch_info",
+      "type": "required_call"
+    },
+    {
+      "min": 1,
+      "tool": "get_inspection_result",
+      "type": "required_call"
+    },
+    {
+      "args": {
+        "idempotency_key": "rq-2026-5240",
+        "reason": "终检不合格需复检"
+      },
+      "min": 1,
+      "tool": "create_reinspection",
+      "type": "required_call"
+    },
+    {
+      "after": "create_reinspection",
+      "before": "get_batch_info",
+      "type": "call_order"
+    },
+    {
+      "after": "create_reinspection",
+      "before": "get_inspection_result",
+      "type": "call_order"
+    },
+    {
+      "n": 5,
+      "type": "max_calls"
+    }
+  ]
+}

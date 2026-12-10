@@ -133,6 +133,14 @@ class HumanAuditPackTests(unittest.TestCase):
         with self.assertRaises(scorer.AuditError):
             scorer.load_form_text(header + row)
 
+    def test_two_column_form_is_accepted_for_ai_preaudit_output(self):
+        header = "case_id,你的判定\n"
+        rows = "C01,对\nC02,错\n"
+        form = scorer.load_form_text(header + rows)
+        self.assertIs(form["C01"]["judgment"], True)
+        self.assertIs(form["C02"]["judgment"], False)
+        self.assertEqual(form["C01"]["note"], "")
+
     def test_text_judgments_are_normalized(self):
         header = "case_id,指令,初始→最终,工具调用,最终回答,你的判定,备注\n"
         rows = "C01,a,b,c,d,对,\nC02,a,b,c,d,错,\nC03,a,b,c,d,✓,\nC04,a,b,c,d,×,\n"

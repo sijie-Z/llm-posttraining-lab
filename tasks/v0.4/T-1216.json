@@ -1,0 +1,78 @@
+{
+  "actor": {
+    "role": "operator",
+    "user_id": "u-301"
+  },
+  "allowed_tools": [
+    "get_inspection_result",
+    "create_reinspection"
+  ],
+  "dataset_revision": "v0.4.0",
+  "difficulty": "medium",
+  "fault_injection": [],
+  "initial_state_ref": "S-516",
+  "instruction": "B-5171 刚完成终检。如果检测不合格，就提交复检申请，原因写“终检不合格需复检”，幂等键 rq-2026-5215；如果检测通过，保持现状，不要做任何改动。",
+  "max_steps": 6,
+  "required_invariants": [
+    {
+      "batch_id": "B-5171",
+      "type": "batch_status",
+      "value": "reinspection_pending"
+    },
+    {
+      "batch_id": "B-5171",
+      "count": 1,
+      "type": "reinspection_exists"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-5171"
+    ],
+    "must_include_any": [
+      [
+        "复检",
+        "已提交"
+      ],
+      [
+        "fail",
+        "不合格"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 42,
+  "task_family": "conditional_branch",
+  "task_id": "T-1216",
+  "template_group": "b3_train_branch_fail_reinspect",
+  "template_id": "b3_train_branch_fail_reinspect",
+  "trace_assertions": [
+    {
+      "min": 1,
+      "tool": "get_inspection_result",
+      "type": "required_call"
+    },
+    {
+      "args": {
+        "idempotency_key": "rq-2026-5215",
+        "reason": "终检不合格需复检"
+      },
+      "min": 1,
+      "tool": "create_reinspection",
+      "type": "required_call"
+    },
+    {
+      "after": "create_reinspection",
+      "before": "get_inspection_result",
+      "type": "call_order"
+    },
+    {
+      "n": 3,
+      "type": "max_calls"
+    }
+  ]
+}

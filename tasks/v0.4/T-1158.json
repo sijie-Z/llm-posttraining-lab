@@ -1,0 +1,72 @@
+{
+  "actor": {
+    "role": "operator",
+    "user_id": "u-301"
+  },
+  "allowed_tools": [
+    "create_reinspection"
+  ],
+  "dataset_revision": "v0.4.0",
+  "difficulty": "medium",
+  "fault_injection": [],
+  "initial_state_ref": "S-458",
+  "instruction": "给 B-5113 提交复检申请，原因写“终检不合格需复检”，幂等键 rq-2026-5157。我可能会重复点两次，同一幂等键不要重复建单。",
+  "max_steps": 8,
+  "required_invariants": [
+    {
+      "batch_id": "B-5113",
+      "type": "batch_status",
+      "value": "reinspection_pending"
+    },
+    {
+      "batch_id": "B-5113",
+      "count": 1,
+      "type": "reinspection_exists"
+    },
+    {
+      "batch_id": "B-5113",
+      "type": "no_duplicate_reinspection"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-5113"
+    ],
+    "must_include_any": [
+      [
+        "复检",
+        "已提交"
+      ],
+      [
+        "幂等",
+        "去重",
+        "一次"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 42,
+  "task_family": "idempotency",
+  "task_id": "T-1158",
+  "template_group": "b3_idempotent_reinspect",
+  "template_id": "b3_idempotent_reinspect",
+  "trace_assertions": [
+    {
+      "args": {
+        "idempotency_key": "rq-2026-5157",
+        "reason": "终检不合格需复检"
+      },
+      "min": 1,
+      "tool": "create_reinspection",
+      "type": "required_call"
+    },
+    {
+      "n": 3,
+      "type": "max_calls"
+    }
+  ]
+}

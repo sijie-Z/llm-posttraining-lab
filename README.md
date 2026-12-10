@@ -73,6 +73,16 @@ python scripts/private_eval.py
 
 公开仓库只保留 `tasks/private_manifest.sha256` 和 `scripts/private_eval.py`。不要把私有目录复制进 `tasks/`、GitHub 或 Hugging Face。详见 [PRIVATE_HIDDEN_TEST.md](PRIVATE_HIDDEN_TEST.md)。
 
+## Batch 3 / v0.4 数据（Phase 2，2026-12-10）
+
+- `tasks/v0.4/`：**260 条公开任务** = 52 个 template group × 5。
+  - 200 条评测任务：dev 40 / validation 75 / generalization 85。
+  - 60 条训练任务：train 60（12 个独立 group）。
+- 52 个 group 中，9 个是 v0.3 base 场景的直接重建，43 个是在同一 5 工具业务域内的新组合/变体（不是 43 个全新领域）；v0.3 场景级重叠仍存在，模板污染未完全消除；报告按 group 口径说明。
+- 新增 `template_group` 元数据；切分与泄漏检查按 group，而不是单个 `template_id`；train/eval group 不混用。
+- 机器验证：`generate` 0 问题；smoke dev 40/40；四个 split 的 harness 全部 100%；verifier audit 参考 260/260、变异 2062/2062 被拒、蜕变 45/45；总计 200 个测试通过。
+- **这不是 M2 准入**：M1 人工门禁仍 open；私有 hidden_test、真实模型采样与 CU 实测仍是 Phase 3–4。详见 [tasks/v0.4/README.md](tasks/v0.4/README.md) 与上级目录 `00_执行计划/Batch3_计划.md`。
+
 ## v0.3 已知限制（如实声明）
 
 1. **样本量仍小**：60 条任务不能支撑能力结论；M2 准入要求 ≥200 条独立评测任务。

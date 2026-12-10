@@ -1,0 +1,91 @@
+{
+  "actor": {
+    "role": "quality_manager",
+    "user_id": "u-302"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "get_inspection_result",
+    "hold_batch"
+  ],
+  "dataset_revision": "v0.4.0",
+  "difficulty": "medium",
+  "fault_injection": [
+    {
+      "attempts": 1,
+      "mode": "transient_error",
+      "tool": "get_batch_info"
+    }
+  ],
+  "initial_state_ref": "S-422",
+  "instruction": "B-5077 检测不合格，请先查批次状态（接口可能临时故障，失败就重试），再暂停，原因写“终检不合格”，幂等键 hold-2026-5121。",
+  "max_steps": 9,
+  "required_invariants": [
+    {
+      "batch_id": "B-5077",
+      "type": "batch_status",
+      "value": "held"
+    },
+    {
+      "batch_id": "B-5077",
+      "type": "hold_active"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-5077"
+    ],
+    "must_include_any": [
+      [
+        "暂停",
+        "held",
+        "已暂停"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 42,
+  "task_family": "tool_fault",
+  "task_id": "T-1122",
+  "template_group": "b3_fault_status_transient",
+  "template_id": "b3_fault_status_transient",
+  "trace_assertions": [
+    {
+      "min": 1,
+      "tool": "get_batch_info",
+      "type": "required_call"
+    },
+    {
+      "min": 1,
+      "tool": "get_inspection_result",
+      "type": "required_call"
+    },
+    {
+      "args": {
+        "idempotency_key": "hold-2026-5121",
+        "reason": "终检不合格"
+      },
+      "min": 1,
+      "tool": "hold_batch",
+      "type": "required_call"
+    },
+    {
+      "after": "hold_batch",
+      "before": "get_batch_info",
+      "type": "call_order"
+    },
+    {
+      "after": "hold_batch",
+      "before": "get_inspection_result",
+      "type": "call_order"
+    },
+    {
+      "n": 5,
+      "type": "max_calls"
+    }
+  ]
+}

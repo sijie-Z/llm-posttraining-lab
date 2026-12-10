@@ -16,8 +16,9 @@
 | dev 冒烟 | **8 / 8 PASS**（StubPolicy，非模型能力） | `reports/smoke_report.*` |
 | 分层 Verifier 审计 | 参考 **52/52**；适用变异 **361/361 被拒**；蜕变 **14/14**；`row_errors=0` | `reports/verifier_audit_v2.*` |
 | 私有 hidden 回放 | **8 / 8 PASS**；哈希承诺 17 个文件 | `scripts/private_eval.py`、`tasks/private_manifest.sha256` |
-| 单元测试 | **192 / 192 通过** | `python -m unittest discover -s tests` |
+| 单元测试 | **193 / 193 通过** | `python -m unittest discover -s tests` |
 | 双人盲审 | **60 case = 35 reference + 25 hard negative**；盲表 case_id 为不透明 `C-…`，不泄露表/task/negative kind；双审评分 + 仲裁已用合成表单端到端验证；**人工审核未完成** | `scripts/make_audit_sheet.py`、`scripts/score_human_audit.py`、`tests/test_dual_review.py` |
+| AI 预审（第三信号） | **60/60** 与 expected 一致（表 A 35/35、表 B 25/25）；`eligible_for_human_gate=False`；模型名未记录 | `reports/ai_preaudit/chatgpt_v032/结果记录.md` |
 | CU 消耗 | **≈0**（未训练、未调用 API） | — |
 
 ## 2. v0.3 改了什么
@@ -46,6 +47,7 @@
 - 35/35 的 Wilson 95% 下限 90.1%，满足“95% 水平下 ≥90%”的样本量要求。
 - 项目所有者（作者本人）不具备该领域判读能力，明确不担任审核人；截至 2026-12-07 尚未找到两名独立人类审核者。
 - AI 预审（ChatGPT 或其他模型）只作第三信号，不计入双人门禁；即使 AI 判 60/60，也不能写成“人工审核通过”。
+- 2026-12-10 已完成一次 ChatGPT AI 预审：60/60（表 A 35/35、表 B 25/25）；仅第三信号，人工门禁仍 **open**。
 - 因此 M1 人工门禁状态：**open**。本报告不宣称人工门禁已通过；技术项通过不等于 M1 整体通过。
 
 ## 5. 已知限制
@@ -72,7 +74,7 @@ python scripts/make_audit_sheet.py
 ## 7. 下一步
 
 1. 继续寻找两名独立人类审核者；在找到之前，M1 人工门禁保持 open，不宣称通过。
-2. 可让 ChatGPT 对 v0.3.2 盲表做一次独立 AI 预审，记录为 `ai-preaudit` 第三信号；结果不计入双人门禁。
+2. ChatGPT AI 预审已完成（2026-12-10，模型名未记录）：60/60；记录为 `ai-preaudit` 第三信号，结果不计入双人门禁。
 3. 补云端证据：GitHub Actions 干净环境 3 次、Colab v0.3.2 冒烟。
 4. 人工门禁通过后才发布 HF v0.3（只上传 52 条公开任务 + 20 个公开种子）；否则只保留 GitHub 代码/工具与“human gate pending”状态。
-5. Batch 3：200–300 条独立评测任务、私有隐藏集、模型基线。
+5. Batch 3：200–300 条独立评测任务、私有隐藏集、模型基线。**预备（2026-12-10）：v0.4 已有 260 条公开任务（200 eval + 60 train，52 个 group），机器审计通过；尚未正式准入。**

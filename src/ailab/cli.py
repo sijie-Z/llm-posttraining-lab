@@ -18,6 +18,7 @@ import argparse
 import importlib.util
 import inspect
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -28,11 +29,20 @@ from .schema import load_seed_state, validate_task
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TASKS_DIR = REPO_ROOT / "tasks"
-TASK_FILES_DIR = TASKS_DIR / "v0.3"
+TASKS_VERSION = os.environ.get("AILAB_TASKS_VERSION", "v0.3")
+TASK_FILES_DIR = TASKS_DIR / TASKS_VERSION
 SEED_DIR = TASK_FILES_DIR / "seeds"
-MANIFEST_PATH = TASKS_DIR / "manifest.json"
+MANIFEST_PATH = (
+    TASKS_DIR / "manifest.json"
+    if TASKS_VERSION == "v0.3"
+    else TASK_FILES_DIR / "manifest.json"
+)
 DEFAULT_SCRIPT_PATH = TASK_FILES_DIR / "smoke.json"
-REPORTS_DIR = REPO_ROOT / "reports"
+REPORTS_DIR = (
+    REPO_ROOT / "reports"
+    if TASKS_VERSION == "v0.3"
+    else REPO_ROOT / "reports" / TASKS_VERSION
+)
 
 _SUMMARY_KEYS = (
     "num_tasks",
@@ -255,7 +265,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         raise FileNotFoundError(f"task directory not found: {TASK_FILES_DIR}")
 
     tasks: list[dict] = []
-    for path in sorted(TASK_FILES_DIR.glob("*.json")):
+    for path in sorted(TASK_FILES_DIR.glob("T-*.json")):
         task = _load_task_with_meta(path, entries.get(path.stem, {}))
         entry = entries.get(task["task_id"], {})
         task["split"] = entry.get("split")

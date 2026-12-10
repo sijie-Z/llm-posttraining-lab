@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -22,12 +23,23 @@ if str(SRC_DIR) not in sys.path:
 
 from ailab import interfaces, schema  # noqa: E402
 
-TASKS_DIR = ROOT / "tasks" / "v0.3"
+TASKS_VERSION = os.environ.get("AILAB_TASKS_VERSION", "v0.3")
+_REVISION_BY_VERSION = {"v0.3": "v0.3.0", "v0.4": "v0.4.0"}
+if TASKS_VERSION not in _REVISION_BY_VERSION:
+    raise SystemExit(
+        f"AILAB_TASKS_VERSION must be one of {sorted(_REVISION_BY_VERSION)}; "
+        f"got {TASKS_VERSION!r}"
+    )
+DATASET_REVISION = _REVISION_BY_VERSION[TASKS_VERSION]
+TASKS_DIR = ROOT / "tasks" / TASKS_VERSION
 SEEDS_DIR = TASKS_DIR / "seeds"
 SMOKE_PATH = TASKS_DIR / "smoke.json"
 SPLIT_MAP_PATH = TASKS_DIR / "splits.json"
-MANIFEST_PATH = ROOT / "tasks" / "manifest.json"
-DATASET_REVISION = schema.DATASET_REVISION
+MANIFEST_PATH = (
+    ROOT / "tasks" / "manifest.json"
+    if TASKS_VERSION == "v0.3"
+    else TASKS_DIR / "manifest.json"
+)
 SPLITS = ("train", "dev", "validation", "generalization")
 MUTATING_TOOLS = ("create_reinspection", "hold_batch")
 
@@ -123,15 +135,17 @@ def build_manifest(tasks: list[dict] | None = None) -> dict:
         path = TASKS_DIR / f"{task_id}.json"
         if not path.is_file():
             raise schema.SchemaError(f"task file not found for {task_id}: {path}")
-        entries.append(
-            {
-                "task_id": task_id,
-                "split": compute_split(data["template_id"]),
-                "template_id": data["template_id"],
-                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                "task_family": data["task_family"],
-            }
-        )
+        group = data.get("template_group") or data["template_id"]
+        entry = {
+            "task_id": task_id,
+            "split": compute_split(group),
+            "template_id": data["template_id"],
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "task_family": data["task_family"],
+        }
+        if data.get("template_group"):
+            entry["template_group"] = group
+        entries.append(entry)
     return {"dataset_revision": DATASET_REVISION, "tasks": entries}
 
 
@@ -172,7 +186,11 @@ def check_leakage(
             {
                 "task_id": data["task_id"],
                 "template_id": data["template_id"],
-                "split": compute_split(data["template_id"]),
+                "template_group": data.get("template_group")
+                or data["template_id"],
+                "split": compute_split(
+                    data.get("template_group") or data["template_id"]
+                ),
             }
             for data in tasks
         ]
@@ -185,25 +203,25 @@ def check_leakage(
     for task_id in sorted(manifest_ids - known_ids):
         violations.append(f"manifest entry without task file: {task_id}")
 
-    splits_by_template: dict[str, set[str]] = defaultdict(set)
+    splits_by_group: dict[str, set[str]] = defaultdict(set)
     for entry in entries:
         task_id = entry.get("task_id")
-        template_id = entry.get("template_id")
+        group = entry.get("template_group") or entry.get("template_id")
         split = entry.get("split")
         if split not in SPLITS:
             violations.append(f"task {task_id}: invalid split '{split}'")
             continue
-        if template_id:
-            splits_by_template[template_id].add(split)
-            expected = compute_split(template_id)
+        if group:
+            splits_by_group[group].add(split)
+            expected = compute_split(group)
             if split != expected:
                 violations.append(
-                    f"task {task_id}: split '{split}' != compute_split('{template_id}') = '{expected}'"
+                    f"task {task_id}: split '{split}' != compute_split('{group}') = '{expected}'"
                 )
-    for template_id, splits in sorted(splits_by_template.items()):
+    for group, splits in sorted(splits_by_group.items()):
         if len(splits) > 1:
             violations.append(
-                f"template_id '{template_id}' spans splits: {sorted(splits)}"
+                f"template_group '{group}' spans splits: {sorted(splits)}"
             )
     return violations
 
@@ -300,24 +318,26 @@ def validate_smoke(tasks: list[dict], smoke_path: Path = SMOKE_PATH) -> list[str
 
 
 def validate_split_map(tasks: list[dict]) -> list[str]:
-    """Require every v0.3 template to have an explicit, valid split."""
+    """Require every template group to have an explicit, valid split."""
     problems: list[str] = []
     try:
         overrides = load_split_overrides()
     except (OSError, json.JSONDecodeError, schema.SchemaError) as exc:
         return [f"cannot load split map {SPLIT_MAP_PATH}: {exc}"]
-    templates = {str(task["template_id"]) for task in tasks}
-    missing = sorted(templates - set(overrides))
+    groups = {
+        str(task.get("template_group") or task["template_id"]) for task in tasks
+    }
+    missing = sorted(groups - set(overrides))
     if missing:
-        problems.append(f"split map missing template(s): {', '.join(missing)}")
-    for template_id, split in sorted(overrides.items()):
+        problems.append(f"split map missing template group(s): {', '.join(missing)}")
+    for group, split in sorted(overrides.items()):
         if split not in SPLITS:
             problems.append(
-                f"split map template '{template_id}' has invalid split '{split}'"
+                f"split map template group '{group}' has invalid split '{split}'"
             )
-    extra = sorted(set(overrides) - templates)
+    extra = sorted(set(overrides) - groups)
     if extra:
-        problems.append(f"split map has unused template(s): {', '.join(extra)}")
+        problems.append(f"split map has unused template group(s): {', '.join(extra)}")
     return problems
 
 

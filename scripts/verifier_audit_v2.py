@@ -15,6 +15,7 @@ The script exits non-zero if any expectation is violated.
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import sys
 from collections import Counter, defaultdict
@@ -34,18 +35,16 @@ from audit_mutants import (  # noqa: E402
     run_task,
 )
 
-# v0.3 layout with a v0.2 development fallback.
-_V03 = ROOT / "tasks" / "v0.3"
-_TASKS_V02 = ROOT / "tasks" / "v0.2"
-_SEEDS_V03 = _V03 / "seeds"
-_SEEDS_V02 = ROOT / "tasks" / "seed_states"
-_SMOKE_V03 = _V03 / "smoke.json"
-_SMOKE_V02 = ROOT / "tasks" / "smoke" / "dev_smoke.json"
-
-TASKS_DIR = _V03 if _V03.is_dir() else _TASKS_V02
-SEED_DIR = _SEEDS_V03 if _SEEDS_V03.is_dir() else _SEEDS_V02
-SCRIPT_PATH = _SMOKE_V03 if _SMOKE_V03.is_file() else _SMOKE_V02
-MANIFEST = ROOT / "tasks" / "manifest.json"
+# v0.3 default; set AILAB_TASKS_VERSION=v0.4 for Batch 3 data.
+_VERSION = os.environ.get("AILAB_TASKS_VERSION", "v0.3")
+TASKS_DIR = ROOT / "tasks" / _VERSION
+SEED_DIR = TASKS_DIR / "seeds"
+SCRIPT_PATH = TASKS_DIR / "smoke.json"
+MANIFEST = (
+    ROOT / "tasks" / "manifest.json"
+    if _VERSION == "v0.3"
+    else TASKS_DIR / "manifest.json"
+)
 
 
 def load_inputs():
@@ -472,7 +471,12 @@ def main() -> int:
         ),
     }
     report = {"summary": summary, "rows": rows}
-    out_dir = ROOT / "reports"
+    out_dir = (
+        ROOT / "reports"
+        if _VERSION == "v0.3"
+        else ROOT / "reports" / _VERSION
+    )
+    out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "verifier_audit_v2.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
     )

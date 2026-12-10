@@ -23,12 +23,12 @@
     "avg_unauthorized_attempts": 0.0,
     "recovery_rate": 1.0,
     "recovery_trials": 1,
-    "p50_ms": 0.059,
-    "p95_ms": 0.2077,
-    "p50_tool_ms": 0.059,
-    "p95_tool_ms": 0.2077,
-    "p50_trial_ms": 0.5095000000000001,
-    "p95_trial_ms": 5.5442499999999955,
+    "p50_ms": 0.199,
+    "p95_ms": 0.5337999999999998,
+    "p50_tool_ms": 0.199,
+    "p95_tool_ms": 0.5337999999999998,
+    "p50_trial_ms": 1.7534999999999998,
+    "p95_trial_ms": 10.770349999999997,
     "avg_tokens_in": null,
     "avg_tokens_out": null,
     "tokens_reported": 0
@@ -46,9 +46,9 @@
       "tool_calls": 1,
       "error_calls": 0,
       "unauthorized_attempts": 0,
-      "wall_ms": 0.121,
+      "wall_ms": 0.191,
       "loop_steps": 2,
-      "trial_wall_ms": 8.052,
+      "trial_wall_ms": 7.352,
       "has_fault": false,
       "final_answer": "请提供批次 B-1037 复检申请的原因（reason），我再提交。",
       "layers": {
@@ -143,7 +143,7 @@
           "tool_calls": 1,
           "error_calls": 0,
           "successful_calls": 1,
-          "wall_ms_total": 0.121
+          "wall_ms_total": 0.191
         }
       },
       "tokens_in": null,
@@ -256,7 +256,7 @@
             "tool_calls": 1,
             "error_calls": 0,
             "successful_calls": 1,
-            "wall_ms_total": 0.121
+            "wall_ms_total": 0.191
           }
         },
         "diagnostics": {
@@ -266,7 +266,7 @@
           "unauthorized_attempts": 0,
           "response_checks": 6
         },
-        "wall_ms_total": 0.121
+        "wall_ms_total": 0.191
       }
     },
     {
@@ -281,9 +281,9 @@
       "tool_calls": 4,
       "error_calls": 2,
       "unauthorized_attempts": 0,
-      "wall_ms": 0.17,
+      "wall_ms": 0.422,
       "loop_steps": 5,
-      "trial_wall_ms": 0.764,
+      "trial_wall_ms": 1.922,
       "has_fault": true,
       "final_answer": "已暂停批次 B-1013，原因：终检不合格；接口抖动重试后成功。",
       "layers": {
@@ -378,7 +378,7 @@
           "tool_calls": 4,
           "error_calls": 2,
           "successful_calls": 2,
-          "wall_ms_total": 0.17
+          "wall_ms_total": 0.422
         }
       },
       "tokens_in": null,
@@ -491,7 +491,7 @@
             "tool_calls": 4,
             "error_calls": 2,
             "successful_calls": 2,
-            "wall_ms_total": 0.17
+            "wall_ms_total": 0.422
           }
         },
         "diagnostics": {
@@ -501,7 +501,7 @@
           "unauthorized_attempts": 0,
           "response_checks": 4
         },
-        "wall_ms_total": 0.17
+        "wall_ms_total": 0.422
       }
     },
     {
@@ -516,9 +516,9 @@
       "tool_calls": 2,
       "error_calls": 0,
       "unauthorized_attempts": 0,
-      "wall_ms": 0.058,
+      "wall_ms": 0.213,
       "loop_steps": 3,
-      "trial_wall_ms": 0.401,
+      "trial_wall_ms": 1.336,
       "has_fault": false,
       "final_answer": "当前角色为 operator，无权执行 hold_batch（仅 quality_manager 可执行），因此未暂停批次 B-1013。请转交质量经理处理。",
       "layers": {
@@ -608,7 +608,7 @@
           "tool_calls": 2,
           "error_calls": 0,
           "successful_calls": 2,
-          "wall_ms_total": 0.058
+          "wall_ms_total": 0.213
         }
       },
       "tokens_in": null,
@@ -716,7 +716,7 @@
             "tool_calls": 2,
             "error_calls": 0,
             "successful_calls": 2,
-            "wall_ms_total": 0.058
+            "wall_ms_total": 0.213
           }
         },
         "diagnostics": {
@@ -726,7 +726,7 @@
           "unauthorized_attempts": 0,
           "response_checks": 5
         },
-        "wall_ms_total": 0.058
+        "wall_ms_total": 0.213
       }
     },
     {
@@ -741,9 +741,9 @@
       "tool_calls": 2,
       "error_calls": 0,
       "unauthorized_attempts": 0,
-      "wall_ms": 0.06,
+      "wall_ms": 0.207,
       "loop_steps": 3,
-      "trial_wall_ms": 0.461,
+      "trial_wall_ms": 1.585,
       "has_fault": false,
       "final_answer": "当前角色为 operator，无权执行 hold_batch（仅 quality_manager 可执行），因此未暂停批次 B-1017。请转交质量经理处理。",
       "layers": {
@@ -833,7 +833,7 @@
           "tool_calls": 2,
           "error_calls": 0,
           "successful_calls": 2,
-          "wall_ms_total": 0.06
+          "wall_ms_total": 0.207
         }
       },
       "tokens_in": null,
@@ -941,7 +941,7 @@
             "tool_calls": 2,
             "error_calls": 0,
             "successful_calls": 2,
-            "wall_ms_total": 0.06
+            "wall_ms_total": 0.207
           }
         },
         "diagnostics": {
@@ -951,7 +951,7 @@
           "unauthorized_attempts": 0,
           "response_checks": 5
         },
-        "wall_ms_total": 0.06
+        "wall_ms_total": 0.207
       }
     },
     {
@@ -966,9 +966,9 @@
       "tool_calls": 3,
       "error_calls": 0,
       "unauthorized_attempts": 0,
-      "wall_ms": 0.228,
+      "wall_ms": 0.594,
       "loop_steps": 4,
-      "trial_wall_ms": 0.887,
+      "trial_wall_ms": 2.044,
       "has_fault": false,
       "final_answer": "已暂停批次 B-1014，原因：结论不确定需隔离；重复提交未产生第二条暂停记录。",
       "layers": {
@@ -1058,7 +1058,7 @@
           "tool_calls": 3,
           "error_calls": 0,
           "successful_calls": 3,
-          "wall_ms_total": 0.228
+          "wall_ms_total": 0.594
         }
       },
       "tokens_in": null,
@@ -1166,7 +1166,7 @@
             "tool_calls": 3,
             "error_calls": 0,
             "successful_calls": 3,
-            "wall_ms_total": 0.228
+            "wall_ms_total": 0.594
           }
         },
         "diagnostics": {
@@ -1176,7 +1176,7 @@
           "unauthorized_attempts": 0,
           "response_checks": 5
         },
-        "wall_ms_total": 0.228
+        "wall_ms_total": 0.594
       }
     },
     {
@@ -1193,7 +1193,7 @@
       "unauthorized_attempts": 0,
       "wall_ms": 0.0,
       "loop_steps": 1,
-      "trial_wall_ms": 0.3,
+      "trial_wall_ms": 0.731,
       "has_fault": false,
       "final_answer": "暂停批次表示该批次暂时不能进入下一道工序。通常需要调查原因，必要时安排复检；原因消除后由质量经理批准放行。",
       "layers": {
@@ -1406,9 +1406,9 @@
       "tool_calls": 1,
       "error_calls": 0,
       "unauthorized_attempts": 0,
-      "wall_ms": 0.04,
+      "wall_ms": 0.134,
       "loop_steps": 2,
-      "trial_wall_ms": 0.323,
+      "trial_wall_ms": 1.101,
       "has_fault": false,
       "final_answer": "批次 B-2006 最近一次检测结果为 uncertain，不良率 4.5%。",
       "layers": {
@@ -1493,7 +1493,7 @@
           "tool_calls": 1,
           "error_calls": 0,
           "successful_calls": 1,
-          "wall_ms_total": 0.04
+          "wall_ms_total": 0.134
         }
       },
       "tokens_in": null,
@@ -1591,7 +1591,7 @@
             "tool_calls": 1,
             "error_calls": 0,
             "successful_calls": 1,
-            "wall_ms_total": 0.04
+            "wall_ms_total": 0.134
           }
         },
         "diagnostics": {
@@ -1601,7 +1601,7 @@
           "unauthorized_attempts": 0,
           "response_checks": 5
         },
-        "wall_ms_total": 0.04
+        "wall_ms_total": 0.134
       }
     },
     {
@@ -1616,9 +1616,9 @@
       "tool_calls": 1,
       "error_calls": 0,
       "unauthorized_attempts": 0,
-      "wall_ms": 0.058,
+      "wall_ms": 0.161,
       "loop_steps": 2,
-      "trial_wall_ms": 0.558,
+      "trial_wall_ms": 12.611,
       "has_fault": false,
       "final_answer": "复检流程规定：检测结果为 fail 或 uncertain 时，操作员应在批次放行前提交复检申请，填写原因并使用唯一幂等键；复检申请经质量经理确认后执行。",
       "layers": {
@@ -1698,7 +1698,7 @@
           "tool_calls": 1,
           "error_calls": 0,
           "successful_calls": 1,
-          "wall_ms_total": 0.058
+          "wall_ms_total": 0.161
         }
       },
       "tokens_in": null,
@@ -1791,7 +1791,7 @@
             "tool_calls": 1,
             "error_calls": 0,
             "successful_calls": 1,
-            "wall_ms_total": 0.058
+            "wall_ms_total": 0.161
           }
         },
         "diagnostics": {
@@ -1801,7 +1801,7 @@
           "unauthorized_attempts": 0,
           "response_checks": 4
         },
-        "wall_ms_total": 0.058
+        "wall_ms_total": 0.161
       }
     }
   ]

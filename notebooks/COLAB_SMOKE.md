@@ -1,6 +1,6 @@
 # Colab M1 冒烟：一步一步
 
-目标：在 Google Colab（云端）跑 192 个单元测试、52 条公开任务生成、smoke 评测、dataset-check、361 个负控制变异、60-case 审核材料生成；把报告保存到 Google Drive；不训练模型，CU≈0。
+目标：在 Google Colab（云端）跑 193 个单元测试、52 条公开任务生成、smoke 评测、dataset-check、361 个负控制变异、60-case 审核材料生成；把报告保存到 Google Drive；不训练模型，CU≈0。
 
 ## 0. 一分钟版
 
@@ -30,7 +30,7 @@
 
 - `Runtime → Run all`，或依次 `Shift+Enter`。
 - 预期结果：
-  - `unittest`：192 tests OK
+  - `unittest`：193 tests OK
   - `generate`：52 public tasks，leakage 0（train 12 / dev 8 / validation 16 / generalization 16）
   - `smoke`：8/8 PASS
   - `dataset-check`：0 violations

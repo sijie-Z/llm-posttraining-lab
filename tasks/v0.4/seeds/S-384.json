@@ -1,0 +1,93 @@
+{
+  "batches": [
+    {
+      "id": "B-5039",
+      "lot": "LOT-B3",
+      "product": "Widget-B3",
+      "quantity": 179,
+      "status": "inspected",
+      "version": 3
+    },
+    {
+      "id": "B-5615",
+      "lot": "LOT-B3",
+      "product": "Widget-B3",
+      "quantity": 105,
+      "status": "inspected",
+      "version": 3
+    },
+    {
+      "id": "B-5616",
+      "lot": "LOT-B3",
+      "product": "Widget-B3",
+      "quantity": 155,
+      "status": "released",
+      "version": 3
+    },
+    {
+      "id": "B-5617",
+      "lot": "LOT-B3",
+      "product": "Widget-B3",
+      "quantity": 85,
+      "status": "held",
+      "version": 3
+    }
+  ],
+  "holds": [
+    {
+      "active": 1,
+      "batch_id": "B-5617",
+      "created_at": "2026-12-04T10:00:00Z",
+      "held_by": "u-201",
+      "id": "H-7435",
+      "idempotency_key": "hold-seed-335",
+      "reason": "外观不良率超标"
+    }
+  ],
+  "inspections": [
+    {
+      "batch_id": "B-5039",
+      "defect_rate": 0.087,
+      "id": "I-7283",
+      "inspected_at": "2026-12-05T08:00:00Z",
+      "result": "fail"
+    },
+    {
+      "batch_id": "B-5615",
+      "defect_rate": 0.006,
+      "id": "I-7533",
+      "inspected_at": "2026-12-05T08:00:00Z",
+      "result": "pass"
+    },
+    {
+      "batch_id": "B-5616",
+      "defect_rate": 0.006,
+      "id": "I-7534",
+      "inspected_at": "2026-12-05T08:00:00Z",
+      "result": "pass"
+    },
+    {
+      "batch_id": "B-5617",
+      "defect_rate": 0.087,
+      "id": "I-7535",
+      "inspected_at": "2026-12-05T08:00:00Z",
+      "result": "fail"
+    }
+  ],
+  "reinspection_requests": [],
+  "sops": [
+    {
+      "content": "检测结果为 fail 或 uncertain 时，操作员应在批次放行前提交复检申请，填写原因并使用唯一幂等键；复检申请经质量经理确认后执行。已放行或已暂停的批次不得新建复检申请。",
+      "id": "SOP-01",
+      "title": "复检流程",
+      "version": "1.0"
+    },
+    {
+      "content": "出现严重质量异常时，质量经理可暂停批次，须记录原因与幂等键。同一幂等键重复提交不得产生重复暂停记录；暂停批次须在原因消除后经质量经理批准方可放行。",
+      "id": "SOP-02",
+      "title": "批次暂停规范",
+      "version": "1.0"
+    }
+  ],
+  "state_id": "S-384"
+}

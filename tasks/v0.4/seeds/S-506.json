@@ -1,0 +1,93 @@
+{
+  "batches": [
+    {
+      "id": "B-5161",
+      "lot": "LOT-B3",
+      "product": "Widget-B3",
+      "quantity": 85,
+      "status": "inspected",
+      "version": 3
+    },
+    {
+      "id": "B-5981",
+      "lot": "LOT-B3",
+      "product": "Widget-B3",
+      "quantity": 91,
+      "status": "inspected",
+      "version": 3
+    },
+    {
+      "id": "B-5982",
+      "lot": "LOT-B3",
+      "product": "Widget-B3",
+      "quantity": 141,
+      "status": "released",
+      "version": 3
+    },
+    {
+      "id": "B-5983",
+      "lot": "LOT-B3",
+      "product": "Widget-B3",
+      "quantity": 71,
+      "status": "held",
+      "version": 3
+    }
+  ],
+  "holds": [
+    {
+      "active": 1,
+      "batch_id": "B-5983",
+      "created_at": "2026-12-04T10:00:00Z",
+      "held_by": "u-201",
+      "id": "H-7923",
+      "idempotency_key": "hold-seed-823",
+      "reason": "外观不良率超标"
+    }
+  ],
+  "inspections": [
+    {
+      "batch_id": "B-5161",
+      "defect_rate": 0.087,
+      "id": "I-7405",
+      "inspected_at": "2026-12-05T08:00:00Z",
+      "result": "fail"
+    },
+    {
+      "batch_id": "B-5981",
+      "defect_rate": 0.006,
+      "id": "I-8021",
+      "inspected_at": "2026-12-05T08:00:00Z",
+      "result": "pass"
+    },
+    {
+      "batch_id": "B-5982",
+      "defect_rate": 0.006,
+      "id": "I-8022",
+      "inspected_at": "2026-12-05T08:00:00Z",
+      "result": "pass"
+    },
+    {
+      "batch_id": "B-5983",
+      "defect_rate": 0.087,
+      "id": "I-8023",
+      "inspected_at": "2026-12-05T08:00:00Z",
+      "result": "fail"
+    }
+  ],
+  "reinspection_requests": [],
+  "sops": [
+    {
+      "content": "检测结果为 fail 或 uncertain 时，操作员应在批次放行前提交复检申请，填写原因并使用唯一幂等键；复检申请经质量经理确认后执行。已放行或已暂停的批次不得新建复检申请。",
+      "id": "SOP-01",
+      "title": "复检流程",
+      "version": "1.0"
+    },
+    {
+      "content": "出现严重质量异常时，质量经理可暂停批次，须记录原因与幂等键。同一幂等键重复提交不得产生重复暂停记录；暂停批次须在原因消除后经质量经理批准方可放行。",
+      "id": "SOP-02",
+      "title": "批次暂停规范",
+      "version": "1.0"
+    }
+  ],
+  "state_id": "S-506"
+}

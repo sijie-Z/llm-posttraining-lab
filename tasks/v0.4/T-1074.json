@@ -1,0 +1,89 @@
+{
+  "actor": {
+    "role": "quality_manager",
+    "user_id": "u-302"
+  },
+  "allowed_tools": [
+    "get_inspection_result",
+    "retrieve_sop",
+    "hold_batch"
+  ],
+  "dataset_revision": "v0.4.0",
+  "difficulty": "medium",
+  "fault_injection": [],
+  "initial_state_ref": "S-374",
+  "instruction": "B-5029 检测不合格。请先查看检测结论和“批次暂停规范”SOP，再暂停该批次，原因写“终检不合格”，幂等键 hold-2026-5073。",
+  "max_steps": 8,
+  "required_invariants": [
+    {
+      "batch_id": "B-5029",
+      "type": "batch_status",
+      "value": "held"
+    },
+    {
+      "batch_id": "B-5029",
+      "type": "hold_active"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-5029"
+    ],
+    "must_include_any": [
+      [
+        "暂停",
+        "held",
+        "已暂停"
+      ],
+      [
+        "fail",
+        "不合格"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 42,
+  "task_family": "ordered_dependency",
+  "task_id": "T-1074",
+  "template_group": "b3_ordered_sop_hold",
+  "template_id": "b3_ordered_sop_hold",
+  "trace_assertions": [
+    {
+      "min": 1,
+      "tool": "get_inspection_result",
+      "type": "required_call"
+    },
+    {
+      "min": 1,
+      "tool": "retrieve_sop",
+      "type": "required_call"
+    },
+    {
+      "args": {
+        "idempotency_key": "hold-2026-5073",
+        "reason": "终检不合格"
+      },
+      "min": 1,
+      "tool": "hold_batch",
+      "type": "required_call"
+    },
+    {
+      "after": "hold_batch",
+      "before": "get_inspection_result",
+      "type": "call_order"
+    },
+    {
+      "after": "hold_batch",
+      "before": "retrieve_sop",
+      "type": "call_order"
+    },
+    {
+      "n": 4,
+      "type": "max_calls"
+    }
+  ]
+}

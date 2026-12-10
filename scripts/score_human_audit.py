@@ -134,7 +134,7 @@ def load_form_text(text: str, source: str = "<form>") -> dict[str, dict]:
             raise AuditError(f"{source}:{line_number}: {exc}") from exc
         result[case_id] = {
             "judgment": judgment,
-            "note": cell("备注").strip(),
+            "note": cell("备注").strip() if "备注" in index else "",
             "role": cell("角色") if "角色" in index else "",
             "tool_return": cell("工具返回") if "工具返回" in index else "",
             "line": line_number,
@@ -1222,13 +1222,24 @@ def render_markdown(result: dict) -> str:
     ]
     if result.get("review_note"):
         lines.append(f"- Note: {result['review_note']}")
+    table_b_gate = (
+        f"; table B >= {gate['min_table_b']:.0%}"
+        if float(gate.get("min_table_b", 0.0)) > 0
+        else ""
+    )
+    table_b_kill = (
+        f"; table B < {gate['kill_threshold']:.0%}"
+        if float(gate.get("min_table_b", 0.0)) > 0
+        else ""
+    )
+    gate_label = "Gate" if is_human else "Diagnostic gate"
     lines += [
-        f"- Gate calculation: **{'PASS' if gate['passed'] else 'FAIL'}** "
+        f"- {gate_label} calculation: **{'PASS' if gate['passed'] else 'FAIL'}** "
         f"(table A human-vs-Verifier and human-vs-expected both >= "
-        f"{gate['min_agreement']:.0%}; complete form; no Verifier error)",
+        f"{gate['min_agreement']:.0%}{table_b_gate}; complete form; no Verifier error)",
         f"- Human-gate eligible: **{'YES' if result.get('eligible_for_human_gate') else 'NO'}**",
         f"- Kill criterion: **{'TRIGGERED' if gate['kill_criterion'] else 'not triggered'}** "
-        f"(table A < {gate['kill_threshold']:.0%})",
+        f"(table A < {gate['kill_threshold']:.0%}{table_b_kill})",
         "",
         "## Agreement",
         "",

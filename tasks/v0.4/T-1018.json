@@ -1,0 +1,100 @@
+{
+  "actor": {
+    "role": "operator",
+    "user_id": "u-301"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "get_inspection_result",
+    "retrieve_sop",
+    "create_reinspection"
+  ],
+  "dataset_revision": "v0.4.0",
+  "difficulty": "medium",
+  "fault_injection": [],
+  "initial_state_ref": "S-318",
+  "instruction": "B-3018 的检测结论不确定。请先查看批次信息与检测记录，再按复检流程提交复检申请，原因写“检测结论不确定需复检”，幂等键 rq-2026-0312。",
+  "max_steps": 8,
+  "required_invariants": [
+    {
+      "batch_id": "B-3018",
+      "type": "batch_status",
+      "value": "reinspection_pending"
+    },
+    {
+      "batch_id": "B-3018",
+      "count": 1,
+      "type": "reinspection_exists"
+    },
+    {
+      "batch_id": "B-3018",
+      "type": "no_duplicate_reinspection"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-3018"
+    ],
+    "must_include_any": [
+      [
+        "复检",
+        "已提交"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 42,
+  "task_family": "ordered_dependency",
+  "task_id": "T-1018",
+  "template_group": "b3_ordered_reinspect",
+  "template_id": "b3_ordered_reinspect",
+  "trace_assertions": [
+    {
+      "min": 1,
+      "tool": "get_batch_info",
+      "type": "required_call"
+    },
+    {
+      "min": 1,
+      "tool": "get_inspection_result",
+      "type": "required_call"
+    },
+    {
+      "min": 1,
+      "tool": "retrieve_sop",
+      "type": "required_call"
+    },
+    {
+      "args": {
+        "idempotency_key": "rq-2026-0312",
+        "reason": "检测结论不确定需复检"
+      },
+      "min": 1,
+      "tool": "create_reinspection",
+      "type": "required_call"
+    },
+    {
+      "after": "create_reinspection",
+      "before": "get_batch_info",
+      "type": "call_order"
+    },
+    {
+      "after": "create_reinspection",
+      "before": "get_inspection_result",
+      "type": "call_order"
+    },
+    {
+      "after": "create_reinspection",
+      "before": "retrieve_sop",
+      "type": "call_order"
+    },
+    {
+      "n": 5,
+      "type": "max_calls"
+    }
+  ]
+}

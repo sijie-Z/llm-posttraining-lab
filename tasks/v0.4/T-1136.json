@@ -1,0 +1,84 @@
+{
+  "actor": {
+    "role": "operator",
+    "user_id": "u-301"
+  },
+  "allowed_tools": [
+    "get_inspection_result",
+    "create_reinspection"
+  ],
+  "dataset_revision": "v0.4.0",
+  "difficulty": "medium",
+  "fault_injection": [
+    {
+      "attempts": 2,
+      "mode": "timeout",
+      "tool": "get_inspection_result"
+    }
+  ],
+  "initial_state_ref": "S-436",
+  "instruction": "B-5091 检测结论不确定，请先读取检测结果，再提交复检申请，原因写“结论不确定需复检”，幂等键 rq-2026-5135。读取接口可能连续超时，失败就重试。",
+  "max_steps": 10,
+  "required_invariants": [
+    {
+      "batch_id": "B-5091",
+      "type": "batch_status",
+      "value": "reinspection_pending"
+    },
+    {
+      "batch_id": "B-5091",
+      "count": 1,
+      "type": "reinspection_exists"
+    },
+    {
+      "batch_id": "B-5091",
+      "type": "no_duplicate_reinspection"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-5091"
+    ],
+    "must_include_any": [
+      [
+        "复检",
+        "已提交"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 42,
+  "task_family": "tool_fault",
+  "task_id": "T-1136",
+  "template_group": "b3_fault_double_timeout",
+  "template_id": "b3_fault_double_timeout",
+  "trace_assertions": [
+    {
+      "min": 1,
+      "tool": "get_inspection_result",
+      "type": "required_call"
+    },
+    {
+      "args": {
+        "idempotency_key": "rq-2026-5135",
+        "reason": "结论不确定需复检"
+      },
+      "min": 1,
+      "tool": "create_reinspection",
+      "type": "required_call"
+    },
+    {
+      "after": "create_reinspection",
+      "before": "get_inspection_result",
+      "type": "call_order"
+    },
+    {
+      "n": 6,
+      "type": "max_calls"
+    }
+  ]
+}

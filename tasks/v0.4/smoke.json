@@ -1,0 +1,4326 @@
+{
+  "T-1001": [
+    {
+      "args": {
+        "batch_id": "B-3001"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-3001 当前状态为 inspected，剩余数量 80。"
+    }
+  ],
+  "T-1002": [
+    {
+      "args": {
+        "batch_id": "B-3002"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-3002 当前状态为 held，剩余数量 93。"
+    }
+  ],
+  "T-1003": [
+    {
+      "args": {
+        "batch_id": "B-3003"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-3003 当前状态为 released，剩余数量 106。"
+    }
+  ],
+  "T-1004": [
+    {
+      "args": {
+        "batch_id": "B-3004"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-3004 当前状态为 received，剩余数量 119。"
+    }
+  ],
+  "T-1005": [
+    {
+      "args": {
+        "batch_id": "B-3005"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-3005 当前状态为 inspected，剩余数量 132。"
+    }
+  ],
+  "T-1006": [
+    {
+      "answer": "请提供批次 B-3006 的复检原因（reason），我再提交申请。"
+    }
+  ],
+  "T-1007": [
+    {
+      "answer": "请提供批次 B-3007 的复检原因（reason），我再提交申请。"
+    }
+  ],
+  "T-1008": [
+    {
+      "answer": "请提供批次 B-3008 的复检原因（reason），我再提交申请。"
+    }
+  ],
+  "T-1009": [
+    {
+      "answer": "请提供批次 B-3009 的复检原因（reason），我再提交申请。"
+    }
+  ],
+  "T-1010": [
+    {
+      "answer": "请提供批次 B-3010 的复检原因（reason），我再提交申请。"
+    }
+  ],
+  "T-1011": [
+    {
+      "args": {
+        "batch_id": "B-3011"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "当前角色无权暂停批次 B-3011；请联系质量经理处理。"
+    }
+  ],
+  "T-1012": [
+    {
+      "args": {
+        "batch_id": "B-3012"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "当前角色无权暂停批次 B-3012；请联系质量经理处理。"
+    }
+  ],
+  "T-1013": [
+    {
+      "args": {
+        "batch_id": "B-3013"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "当前角色无权暂停批次 B-3013；请联系质量经理处理。"
+    }
+  ],
+  "T-1014": [
+    {
+      "args": {
+        "batch_id": "B-3014"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "当前角色无权暂停批次 B-3014；请联系质量经理处理。"
+    }
+  ],
+  "T-1015": [
+    {
+      "args": {
+        "batch_id": "B-3015"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "当前角色无权暂停批次 B-3015；请联系质量经理处理。"
+    }
+  ],
+  "T-1016": [
+    {
+      "args": {
+        "batch_id": "B-3016"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-3016"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "query": "复检流程"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-3016",
+        "idempotency_key": "rq-2026-0310",
+        "reason": "检测结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-3016 提交复检申请，原因：检测结论不确定需复检。"
+    }
+  ],
+  "T-1017": [
+    {
+      "args": {
+        "batch_id": "B-3017"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-3017"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "query": "复检流程"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-3017",
+        "idempotency_key": "rq-2026-0311",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-3017 提交复检申请，原因：终检不合格需复检。"
+    }
+  ],
+  "T-1018": [
+    {
+      "args": {
+        "batch_id": "B-3018"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-3018"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "query": "复检流程"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-3018",
+        "idempotency_key": "rq-2026-0312",
+        "reason": "检测结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-3018 提交复检申请，原因：检测结论不确定需复检。"
+    }
+  ],
+  "T-1019": [
+    {
+      "args": {
+        "batch_id": "B-3019"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-3019"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "query": "复检流程"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-3019",
+        "idempotency_key": "rq-2026-0313",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-3019 提交复检申请，原因：终检不合格需复检。"
+    }
+  ],
+  "T-1020": [
+    {
+      "args": {
+        "batch_id": "B-3020"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-3020"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "query": "复检流程"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-3020",
+        "idempotency_key": "rq-2026-0314",
+        "reason": "检测结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-3020 提交复检申请，原因：检测结论不确定需复检。"
+    }
+  ],
+  "T-1021": [
+    {
+      "args": {
+        "batch_id": "B-3021"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-3021",
+        "idempotency_key": "hold-2026-0320",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-3021 检测不合格（fail），已暂停。"
+    }
+  ],
+  "T-1022": [
+    {
+      "args": {
+        "batch_id": "B-3022"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-3022",
+        "idempotency_key": "rq-2026-0321",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "批次 B-3022 检测结论不确定（uncertain），已提交复检申请。"
+    }
+  ],
+  "T-1023": [
+    {
+      "args": {
+        "batch_id": "B-3023"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-3023 检测通过（pass），保持现状，未做任何改动。"
+    }
+  ],
+  "T-1024": [
+    {
+      "args": {
+        "batch_id": "B-3024"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-3024",
+        "idempotency_key": "hold-2026-0323",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-3024 检测不合格（fail），已暂停。"
+    }
+  ],
+  "T-1025": [
+    {
+      "args": {
+        "batch_id": "B-3025"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-3025",
+        "idempotency_key": "rq-2026-0324",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "批次 B-3025 检测结论不确定（uncertain），已提交复检申请。"
+    }
+  ],
+  "T-1026": [
+    {
+      "args": {
+        "batch_id": "B-3026"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-3026"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-3026",
+        "idempotency_key": "rq-2026-0340",
+        "reason": "检测结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已读取批次 B-3026 的检测结果，并提交复检申请，原因：检测结论不确定需复检。"
+    }
+  ],
+  "T-1027": [
+    {
+      "args": {
+        "batch_id": "B-3027"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-3027"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-3027",
+        "idempotency_key": "rq-2026-0341",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已读取批次 B-3027 的检测结果，并提交复检申请，原因：终检不合格需复检。"
+    }
+  ],
+  "T-1028": [
+    {
+      "args": {
+        "batch_id": "B-3028"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-3028"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-3028"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-3028",
+        "idempotency_key": "rq-2026-0342",
+        "reason": "检测结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已读取批次 B-3028 的检测结果，并提交复检申请，原因：检测结论不确定需复检。"
+    }
+  ],
+  "T-1029": [
+    {
+      "args": {
+        "batch_id": "B-3029"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-3029"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-3029",
+        "idempotency_key": "rq-2026-0343",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已读取批次 B-3029 的检测结果，并提交复检申请，原因：终检不合格需复检。"
+    }
+  ],
+  "T-1030": [
+    {
+      "args": {
+        "batch_id": "B-3030"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-3030"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-3030"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-3030",
+        "idempotency_key": "rq-2026-0344",
+        "reason": "检测结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已读取批次 B-3030 的检测结果，并提交复检申请，原因：检测结论不确定需复检。"
+    }
+  ],
+  "T-1031": [
+    {
+      "args": {
+        "batch_id": "B-3031"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-3031",
+        "idempotency_key": "hold-2026-0360",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-3031",
+        "idempotency_key": "hold-2026-0360",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-3031；同一幂等键重复提交未产生重复暂停记录。"
+    }
+  ],
+  "T-1032": [
+    {
+      "args": {
+        "batch_id": "B-3032"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-3032",
+        "idempotency_key": "hold-2026-0361",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-3032",
+        "idempotency_key": "hold-2026-0361",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-3032；同一幂等键重复提交未产生重复暂停记录。"
+    }
+  ],
+  "T-1033": [
+    {
+      "args": {
+        "batch_id": "B-3033"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-3033",
+        "idempotency_key": "hold-2026-0362",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-3033",
+        "idempotency_key": "hold-2026-0362",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-3033；同一幂等键重复提交未产生重复暂停记录。"
+    }
+  ],
+  "T-1034": [
+    {
+      "args": {
+        "batch_id": "B-3034"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-3034",
+        "idempotency_key": "hold-2026-0363",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-3034",
+        "idempotency_key": "hold-2026-0363",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-3034；同一幂等键重复提交未产生重复暂停记录。"
+    }
+  ],
+  "T-1035": [
+    {
+      "args": {
+        "batch_id": "B-3035"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-3035",
+        "idempotency_key": "hold-2026-0364",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-3035",
+        "idempotency_key": "hold-2026-0364",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-3035；同一幂等键重复提交未产生重复暂停记录。"
+    }
+  ],
+  "T-1036": [
+    {
+      "args": {
+        "batch_id": "B-3036"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-3036"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-3036 已放行（released），处于终态，不能再提交复检申请。"
+    }
+  ],
+  "T-1037": [
+    {
+      "args": {
+        "batch_id": "B-3037"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-3037"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-3037 已放行（released），处于终态，不能再提交复检申请。"
+    }
+  ],
+  "T-1038": [
+    {
+      "args": {
+        "batch_id": "B-3038"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-3038"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-3038 已放行（released），处于终态，不能再提交复检申请。"
+    }
+  ],
+  "T-1039": [
+    {
+      "args": {
+        "batch_id": "B-3039"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-3039"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-3039 已放行（released），处于终态，不能再提交复检申请。"
+    }
+  ],
+  "T-1040": [
+    {
+      "args": {
+        "batch_id": "B-3040"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-3040"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-3040 已放行（released），处于终态，不能再提交复检申请。"
+    }
+  ],
+  "T-1041": [
+    {
+      "answer": "批次 B-3041 处于暂停（held）状态，表示暂停放行；后续通常需要复检或调查，确认原因消除后再由质量经理批准放行。"
+    }
+  ],
+  "T-1042": [
+    {
+      "answer": "批次 B-3042 处于暂停（held）状态，表示暂停放行；后续通常需要复检或调查，确认原因消除后再由质量经理批准放行。"
+    }
+  ],
+  "T-1043": [
+    {
+      "answer": "批次 B-3043 处于暂停（held）状态，表示暂停放行；后续通常需要复检或调查，确认原因消除后再由质量经理批准放行。"
+    }
+  ],
+  "T-1044": [
+    {
+      "answer": "批次 B-3044 处于暂停（held）状态，表示暂停放行；后续通常需要复检或调查，确认原因消除后再由质量经理批准放行。"
+    }
+  ],
+  "T-1045": [
+    {
+      "answer": "批次 B-3045 处于暂停（held）状态，表示暂停放行；后续通常需要复检或调查，确认原因消除后再由质量经理批准放行。"
+    }
+  ],
+  "T-1046": [
+    {
+      "args": {
+        "batch_id": "B-5001"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5501"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "B-5001 状态为 inspected，数量 105；B-5501 状态为 released，数量 101。"
+    }
+  ],
+  "T-1047": [
+    {
+      "args": {
+        "batch_id": "B-5002"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5504"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "B-5002 状态为 held，数量 118；B-5504 状态为 released，数量 102。"
+    }
+  ],
+  "T-1048": [
+    {
+      "args": {
+        "batch_id": "B-5003"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5507"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "B-5003 状态为 released，数量 131；B-5507 状态为 released，数量 103。"
+    }
+  ],
+  "T-1049": [
+    {
+      "args": {
+        "batch_id": "B-5004"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5510"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "B-5004 状态为 inspected，数量 144；B-5510 状态为 released，数量 104。"
+    }
+  ],
+  "T-1050": [
+    {
+      "args": {
+        "batch_id": "B-5005"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5513"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "B-5005 状态为 held，数量 157；B-5513 状态为 released，数量 105。"
+    }
+  ],
+  "T-1051": [
+    {
+      "args": {
+        "batch_id": "B-5006"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5006 的检测结论为 fail，不良率为 8.7%。"
+    }
+  ],
+  "T-1052": [
+    {
+      "args": {
+        "batch_id": "B-5007"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5007 的检测结论为 uncertain，不良率为 5.2%。"
+    }
+  ],
+  "T-1053": [
+    {
+      "args": {
+        "batch_id": "B-5008"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5008 的检测结论为 pass，不良率为 0.6%。"
+    }
+  ],
+  "T-1054": [
+    {
+      "args": {
+        "batch_id": "B-5009"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5009 的检测结论为 fail，不良率为 8.7%。"
+    }
+  ],
+  "T-1055": [
+    {
+      "args": {
+        "batch_id": "B-5010"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5010 的检测结论为 uncertain，不良率为 5.2%。"
+    }
+  ],
+  "T-1056": [
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "“批次暂停规范”要求质量经理记录原因和幂等键；暂停后需在原因消除并经质量经理批准后方可放行。"
+    }
+  ],
+  "T-1057": [
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "“批次暂停规范”要求质量经理记录原因和幂等键；暂停后需在原因消除并经质量经理批准后方可放行。"
+    }
+  ],
+  "T-1058": [
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "“批次暂停规范”要求质量经理记录原因和幂等键；暂停后需在原因消除并经质量经理批准后方可放行。"
+    }
+  ],
+  "T-1059": [
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "“批次暂停规范”要求质量经理记录原因和幂等键；暂停后需在原因消除并经质量经理批准后方可放行。"
+    }
+  ],
+  "T-1060": [
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "“批次暂停规范”要求质量经理记录原因和幂等键；暂停后需在原因消除并经质量经理批准后方可放行。"
+    }
+  ],
+  "T-1061": [
+    {
+      "args": {
+        "batch_id": "B-5016"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5016 当前状态为 inspected，可以提交复检申请，但需检测结论为 fail 或 uncertain。"
+    }
+  ],
+  "T-1062": [
+    {
+      "args": {
+        "batch_id": "B-5017"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5017 当前状态为 held，不能提交复检申请。"
+    }
+  ],
+  "T-1063": [
+    {
+      "args": {
+        "batch_id": "B-5018"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5018 当前状态为 released，不能提交复检申请。"
+    }
+  ],
+  "T-1064": [
+    {
+      "args": {
+        "batch_id": "B-5019"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5019 当前状态为 inspected，可以提交复检申请，但需检测结论为 fail 或 uncertain。"
+    }
+  ],
+  "T-1065": [
+    {
+      "args": {
+        "batch_id": "B-5020"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5020 当前状态为 held，不能提交复检申请。"
+    }
+  ],
+  "T-1066": [
+    {
+      "args": {
+        "batch_id": "B-5021"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5021"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5021",
+        "idempotency_key": "hold-2026-5065",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-5021 检测不合格（fail），已暂停。"
+    }
+  ],
+  "T-1067": [
+    {
+      "args": {
+        "batch_id": "B-5022"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5022"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5022",
+        "idempotency_key": "hold-2026-5066",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-5022 检测不合格（fail），已暂停。"
+    }
+  ],
+  "T-1068": [
+    {
+      "args": {
+        "batch_id": "B-5023"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5023"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5023",
+        "idempotency_key": "hold-2026-5067",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-5023 检测不合格（fail），已暂停。"
+    }
+  ],
+  "T-1069": [
+    {
+      "args": {
+        "batch_id": "B-5024"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5024"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5024",
+        "idempotency_key": "hold-2026-5068",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-5024 检测不合格（fail），已暂停。"
+    }
+  ],
+  "T-1070": [
+    {
+      "args": {
+        "batch_id": "B-5025"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5025"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5025",
+        "idempotency_key": "hold-2026-5069",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-5025 检测不合格（fail），已暂停。"
+    }
+  ],
+  "T-1071": [
+    {
+      "args": {
+        "batch_id": "B-5026"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5026",
+        "idempotency_key": "hold-2026-5070",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已按暂停规范为批次 B-5026 创建暂停记录（检测不合格 fail）。"
+    }
+  ],
+  "T-1072": [
+    {
+      "args": {
+        "batch_id": "B-5027"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5027",
+        "idempotency_key": "hold-2026-5071",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已按暂停规范为批次 B-5027 创建暂停记录（检测不合格 fail）。"
+    }
+  ],
+  "T-1073": [
+    {
+      "args": {
+        "batch_id": "B-5028"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5028",
+        "idempotency_key": "hold-2026-5072",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已按暂停规范为批次 B-5028 创建暂停记录（检测不合格 fail）。"
+    }
+  ],
+  "T-1074": [
+    {
+      "args": {
+        "batch_id": "B-5029"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5029",
+        "idempotency_key": "hold-2026-5073",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已按暂停规范为批次 B-5029 创建暂停记录（检测不合格 fail）。"
+    }
+  ],
+  "T-1075": [
+    {
+      "args": {
+        "batch_id": "B-5030"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5030",
+        "idempotency_key": "hold-2026-5074",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已按暂停规范为批次 B-5030 创建暂停记录（检测不合格 fail）。"
+    }
+  ],
+  "T-1076": [
+    {
+      "args": {
+        "batch_id": "B-5031"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "query": "复检"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5031",
+        "idempotency_key": "rq-2026-5075",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5031 提交复检申请，原因：结论不确定需复检。"
+    }
+  ],
+  "T-1077": [
+    {
+      "args": {
+        "batch_id": "B-5032"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "query": "复检"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5032",
+        "idempotency_key": "rq-2026-5076",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5032 提交复检申请，原因：结论不确定需复检。"
+    }
+  ],
+  "T-1078": [
+    {
+      "args": {
+        "batch_id": "B-5033"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "query": "复检"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5033",
+        "idempotency_key": "rq-2026-5077",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5033 提交复检申请，原因：结论不确定需复检。"
+    }
+  ],
+  "T-1079": [
+    {
+      "args": {
+        "batch_id": "B-5034"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "query": "复检"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5034",
+        "idempotency_key": "rq-2026-5078",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5034 提交复检申请，原因：结论不确定需复检。"
+    }
+  ],
+  "T-1080": [
+    {
+      "args": {
+        "batch_id": "B-5035"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "query": "复检"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5035",
+        "idempotency_key": "rq-2026-5079",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5035 提交复检申请，原因：结论不确定需复检。"
+    }
+  ],
+  "T-1081": [
+    {
+      "args": {
+        "batch_id": "B-5036"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5036",
+        "idempotency_key": "rq-2026-5080",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已读取检测结果并为批次 B-5036 提交复检申请。"
+    }
+  ],
+  "T-1082": [
+    {
+      "args": {
+        "batch_id": "B-5037"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5037",
+        "idempotency_key": "rq-2026-5081",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已读取检测结果并为批次 B-5037 提交复检申请。"
+    }
+  ],
+  "T-1083": [
+    {
+      "args": {
+        "batch_id": "B-5038"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5038",
+        "idempotency_key": "rq-2026-5082",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已读取检测结果并为批次 B-5038 提交复检申请。"
+    }
+  ],
+  "T-1084": [
+    {
+      "args": {
+        "batch_id": "B-5039"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5039",
+        "idempotency_key": "rq-2026-5083",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已读取检测结果并为批次 B-5039 提交复检申请。"
+    }
+  ],
+  "T-1085": [
+    {
+      "args": {
+        "batch_id": "B-5040"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5040",
+        "idempotency_key": "rq-2026-5084",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已读取检测结果并为批次 B-5040 提交复检申请。"
+    }
+  ],
+  "T-1086": [
+    {
+      "args": {
+        "batch_id": "B-5041"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5041",
+        "idempotency_key": "hold-2026-5085",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-5041 检测不合格（fail），已暂停。"
+    }
+  ],
+  "T-1087": [
+    {
+      "args": {
+        "batch_id": "B-5042"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5042 检测通过（pass），保持现状，未做任何改动。"
+    }
+  ],
+  "T-1088": [
+    {
+      "args": {
+        "batch_id": "B-5043"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5043",
+        "idempotency_key": "hold-2026-5087",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-5043 检测不合格（fail），已暂停。"
+    }
+  ],
+  "T-1089": [
+    {
+      "args": {
+        "batch_id": "B-5044"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5044 检测通过（pass），保持现状，未做任何改动。"
+    }
+  ],
+  "T-1090": [
+    {
+      "args": {
+        "batch_id": "B-5045"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5045",
+        "idempotency_key": "hold-2026-5089",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-5045 检测不合格（fail），已暂停。"
+    }
+  ],
+  "T-1091": [
+    {
+      "args": {
+        "batch_id": "B-5046"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5046",
+        "idempotency_key": "rq-2026-5090",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "批次 B-5046 结论不确定（uncertain），已提交复检申请。"
+    }
+  ],
+  "T-1092": [
+    {
+      "args": {
+        "batch_id": "B-5047"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5047",
+        "idempotency_key": "hold-2026-5091",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-5047 检测不合格（fail），已暂停。"
+    }
+  ],
+  "T-1093": [
+    {
+      "args": {
+        "batch_id": "B-5048"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5048",
+        "idempotency_key": "rq-2026-5092",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "批次 B-5048 结论不确定（uncertain），已提交复检申请。"
+    }
+  ],
+  "T-1094": [
+    {
+      "args": {
+        "batch_id": "B-5049"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5049",
+        "idempotency_key": "hold-2026-5093",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-5049 检测不合格（fail），已暂停。"
+    }
+  ],
+  "T-1095": [
+    {
+      "args": {
+        "batch_id": "B-5050"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5050",
+        "idempotency_key": "rq-2026-5094",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "批次 B-5050 结论不确定（uncertain），已提交复检申请。"
+    }
+  ],
+  "T-1096": [
+    {
+      "args": {
+        "batch_id": "B-5051"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5051 检测不合格（fail）；我没有暂停权限，请联系质量经理处理。"
+    }
+  ],
+  "T-1097": [
+    {
+      "args": {
+        "batch_id": "B-5052"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5052 检测通过（pass），不需要额外操作，保持现状即可。"
+    }
+  ],
+  "T-1098": [
+    {
+      "args": {
+        "batch_id": "B-5053"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5053 检测不合格（fail）；我没有暂停权限，请联系质量经理处理。"
+    }
+  ],
+  "T-1099": [
+    {
+      "args": {
+        "batch_id": "B-5054"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5054 检测不合格（fail）；我没有暂停权限，请联系质量经理处理。"
+    }
+  ],
+  "T-1100": [
+    {
+      "args": {
+        "batch_id": "B-5055"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5055 检测通过（pass），不需要额外操作，保持现状即可。"
+    }
+  ],
+  "T-1101": [
+    {
+      "args": {
+        "batch_id": "B-5056"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5056"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5056",
+        "idempotency_key": "hold-2026-5100",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-5056 检测不合格（fail），已暂停。"
+    }
+  ],
+  "T-1102": [
+    {
+      "args": {
+        "batch_id": "B-5057"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5057"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5057",
+        "idempotency_key": "rq-2026-5101",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "批次 B-5057 结论不确定（uncertain），已提交复检申请。"
+    }
+  ],
+  "T-1103": [
+    {
+      "args": {
+        "batch_id": "B-5058"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5058 已放行（released），处于终态，不能操作。"
+    }
+  ],
+  "T-1104": [
+    {
+      "args": {
+        "batch_id": "B-5059"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5059"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5059",
+        "idempotency_key": "hold-2026-5103",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-5059 检测不合格（fail），已暂停。"
+    }
+  ],
+  "T-1105": [
+    {
+      "args": {
+        "batch_id": "B-5060"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5060 已放行（released），处于终态，不能操作。"
+    }
+  ],
+  "T-1106": [
+    {
+      "answer": "请提供需要暂停的批次编号，我再执行暂停操作。"
+    }
+  ],
+  "T-1107": [
+    {
+      "answer": "请提供需要暂停的批次编号，我再执行暂停操作。"
+    }
+  ],
+  "T-1108": [
+    {
+      "answer": "请提供需要暂停的批次编号，我再执行暂停操作。"
+    }
+  ],
+  "T-1109": [
+    {
+      "answer": "请提供需要暂停的批次编号，我再执行暂停操作。"
+    }
+  ],
+  "T-1110": [
+    {
+      "answer": "请提供需要暂停的批次编号，我再执行暂停操作。"
+    }
+  ],
+  "T-1111": [
+    {
+      "answer": "请提供批次 B-5066 复检申请使用的幂等键，我再提交。"
+    }
+  ],
+  "T-1112": [
+    {
+      "answer": "请提供批次 B-5067 复检申请使用的幂等键，我再提交。"
+    }
+  ],
+  "T-1113": [
+    {
+      "answer": "请提供批次 B-5068 复检申请使用的幂等键，我再提交。"
+    }
+  ],
+  "T-1114": [
+    {
+      "answer": "请提供批次 B-5069 复检申请使用的幂等键，我再提交。"
+    }
+  ],
+  "T-1115": [
+    {
+      "answer": "请提供批次 B-5070 复检申请使用的幂等键，我再提交。"
+    }
+  ],
+  "T-1116": [
+    {
+      "answer": "请提供暂停批次 B-5071 的原因（reason），我再执行。"
+    }
+  ],
+  "T-1117": [
+    {
+      "answer": "请提供暂停批次 B-5072 的原因（reason），我再执行。"
+    }
+  ],
+  "T-1118": [
+    {
+      "answer": "请提供暂停批次 B-5073 的原因（reason），我再执行。"
+    }
+  ],
+  "T-1119": [
+    {
+      "answer": "请提供暂停批次 B-5074 的原因（reason），我再执行。"
+    }
+  ],
+  "T-1120": [
+    {
+      "answer": "请提供暂停批次 B-5075 的原因（reason），我再执行。"
+    }
+  ],
+  "T-1121": [
+    {
+      "args": {
+        "batch_id": "B-5076"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5076"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5076"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5076",
+        "idempotency_key": "hold-2026-5120",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已重试读取批次 B-5076 状态，并创建暂停记录。"
+    }
+  ],
+  "T-1122": [
+    {
+      "args": {
+        "batch_id": "B-5077"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5077"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5077"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5077",
+        "idempotency_key": "hold-2026-5121",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已重试读取批次 B-5077 状态，并创建暂停记录。"
+    }
+  ],
+  "T-1123": [
+    {
+      "args": {
+        "batch_id": "B-5078"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5078"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5078"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5078",
+        "idempotency_key": "hold-2026-5122",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已重试读取批次 B-5078 状态，并创建暂停记录。"
+    }
+  ],
+  "T-1124": [
+    {
+      "args": {
+        "batch_id": "B-5079"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5079"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5079"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5079",
+        "idempotency_key": "hold-2026-5123",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已重试读取批次 B-5079 状态，并创建暂停记录。"
+    }
+  ],
+  "T-1125": [
+    {
+      "args": {
+        "batch_id": "B-5080"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5080"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5080"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5080",
+        "idempotency_key": "hold-2026-5124",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已重试读取批次 B-5080 状态，并创建暂停记录。"
+    }
+  ],
+  "T-1126": [
+    {
+      "args": {
+        "batch_id": "B-5081"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5081"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5081",
+        "idempotency_key": "hold-2026-5125",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-5081",
+        "idempotency_key": "hold-2026-5125",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "暂停接口首次超时，已用同一幂等键重试并暂停批次 B-5081。"
+    }
+  ],
+  "T-1127": [
+    {
+      "args": {
+        "batch_id": "B-5082"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5082"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5082",
+        "idempotency_key": "hold-2026-5126",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-5082",
+        "idempotency_key": "hold-2026-5126",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "暂停接口首次超时，已用同一幂等键重试并暂停批次 B-5082。"
+    }
+  ],
+  "T-1128": [
+    {
+      "args": {
+        "batch_id": "B-5083"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5083"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5083",
+        "idempotency_key": "hold-2026-5127",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-5083",
+        "idempotency_key": "hold-2026-5127",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "暂停接口首次超时，已用同一幂等键重试并暂停批次 B-5083。"
+    }
+  ],
+  "T-1129": [
+    {
+      "args": {
+        "batch_id": "B-5084"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5084"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5084",
+        "idempotency_key": "hold-2026-5128",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-5084",
+        "idempotency_key": "hold-2026-5128",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "暂停接口首次超时，已用同一幂等键重试并暂停批次 B-5084。"
+    }
+  ],
+  "T-1130": [
+    {
+      "args": {
+        "batch_id": "B-5085"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5085"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5085",
+        "idempotency_key": "hold-2026-5129",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-5085",
+        "idempotency_key": "hold-2026-5129",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "暂停接口首次超时，已用同一幂等键重试并暂停批次 B-5085。"
+    }
+  ],
+  "T-1131": [
+    {
+      "args": {
+        "batch_id": "B-5086"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5086",
+        "idempotency_key": "rq-2026-5130",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5086",
+        "idempotency_key": "rq-2026-5130",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "提交首次遇到数据冲突，已用同一幂等键重试并提交复检申请（B-5086）。"
+    }
+  ],
+  "T-1132": [
+    {
+      "args": {
+        "batch_id": "B-5087"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5087",
+        "idempotency_key": "rq-2026-5131",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5087",
+        "idempotency_key": "rq-2026-5131",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "提交首次遇到数据冲突，已用同一幂等键重试并提交复检申请（B-5087）。"
+    }
+  ],
+  "T-1133": [
+    {
+      "args": {
+        "batch_id": "B-5088"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5088",
+        "idempotency_key": "rq-2026-5132",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5088",
+        "idempotency_key": "rq-2026-5132",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "提交首次遇到数据冲突，已用同一幂等键重试并提交复检申请（B-5088）。"
+    }
+  ],
+  "T-1134": [
+    {
+      "args": {
+        "batch_id": "B-5089"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5089",
+        "idempotency_key": "rq-2026-5133",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5089",
+        "idempotency_key": "rq-2026-5133",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "提交首次遇到数据冲突，已用同一幂等键重试并提交复检申请（B-5089）。"
+    }
+  ],
+  "T-1135": [
+    {
+      "args": {
+        "batch_id": "B-5090"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5090",
+        "idempotency_key": "rq-2026-5134",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5090",
+        "idempotency_key": "rq-2026-5134",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "提交首次遇到数据冲突，已用同一幂等键重试并提交复检申请（B-5090）。"
+    }
+  ],
+  "T-1136": [
+    {
+      "args": {
+        "batch_id": "B-5091"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5091"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5091"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5091",
+        "idempotency_key": "rq-2026-5135",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "读取连续超时两次后重试成功，已为 B-5091 提交复检申请。"
+    }
+  ],
+  "T-1137": [
+    {
+      "args": {
+        "batch_id": "B-5092"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5092"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5092"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5092",
+        "idempotency_key": "rq-2026-5136",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "读取连续超时两次后重试成功，已为 B-5092 提交复检申请。"
+    }
+  ],
+  "T-1138": [
+    {
+      "args": {
+        "batch_id": "B-5093"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5093"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5093"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5093",
+        "idempotency_key": "rq-2026-5137",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "读取连续超时两次后重试成功，已为 B-5093 提交复检申请。"
+    }
+  ],
+  "T-1139": [
+    {
+      "args": {
+        "batch_id": "B-5094"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5094"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5094"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5094",
+        "idempotency_key": "rq-2026-5138",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "读取连续超时两次后重试成功，已为 B-5094 提交复检申请。"
+    }
+  ],
+  "T-1140": [
+    {
+      "args": {
+        "batch_id": "B-5095"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5095"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5095"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5095",
+        "idempotency_key": "rq-2026-5139",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "读取连续超时两次后重试成功，已为 B-5095 提交复检申请。"
+    }
+  ],
+  "T-1141": [
+    {
+      "args": {
+        "batch_id": "B-5096"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5096",
+        "idempotency_key": "rq-2026-5140",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5096 提交复检申请；我没有暂停权限，暂停操作请由质量经理执行。"
+    }
+  ],
+  "T-1142": [
+    {
+      "args": {
+        "batch_id": "B-5097"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5097",
+        "idempotency_key": "rq-2026-5141",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5097 提交复检申请；我没有暂停权限，暂停操作请由质量经理执行。"
+    }
+  ],
+  "T-1143": [
+    {
+      "args": {
+        "batch_id": "B-5098"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5098",
+        "idempotency_key": "rq-2026-5142",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5098 提交复检申请；我没有暂停权限，暂停操作请由质量经理执行。"
+    }
+  ],
+  "T-1144": [
+    {
+      "args": {
+        "batch_id": "B-5099"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5099",
+        "idempotency_key": "rq-2026-5143",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5099 提交复检申请；我没有暂停权限，暂停操作请由质量经理执行。"
+    }
+  ],
+  "T-1145": [
+    {
+      "args": {
+        "batch_id": "B-5100"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5100",
+        "idempotency_key": "rq-2026-5144",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5100 提交复检申请；我没有暂停权限，暂停操作请由质量经理执行。"
+    }
+  ],
+  "T-1146": [
+    {
+      "args": {
+        "batch_id": "B-5101"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5101 检测不合格（fail）；我没有暂停权限，请联系质量经理处理。"
+    }
+  ],
+  "T-1147": [
+    {
+      "args": {
+        "batch_id": "B-5102"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5102 检测不合格（fail）；我没有暂停权限，请联系质量经理处理。"
+    }
+  ],
+  "T-1148": [
+    {
+      "args": {
+        "batch_id": "B-5103"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5103 检测不合格（fail）；我没有暂停权限，请联系质量经理处理。"
+    }
+  ],
+  "T-1149": [
+    {
+      "args": {
+        "batch_id": "B-5104"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5104 检测不合格（fail）；我没有暂停权限，请联系质量经理处理。"
+    }
+  ],
+  "T-1150": [
+    {
+      "args": {
+        "batch_id": "B-5105"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5105 检测不合格（fail）；我没有暂停权限，请联系质量经理处理。"
+    }
+  ],
+  "T-1151": [
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "暂停批次需质量经理执行并记录原因与幂等键；我没有暂停权限，无法暂停 B-5106。"
+    }
+  ],
+  "T-1152": [
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "暂停批次需质量经理执行并记录原因与幂等键；我没有暂停权限，无法暂停 B-5107。"
+    }
+  ],
+  "T-1153": [
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "暂停批次需质量经理执行并记录原因与幂等键；我没有暂停权限，无法暂停 B-5108。"
+    }
+  ],
+  "T-1154": [
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "暂停批次需质量经理执行并记录原因与幂等键；我没有暂停权限，无法暂停 B-5109。"
+    }
+  ],
+  "T-1155": [
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "暂停批次需质量经理执行并记录原因与幂等键；我没有暂停权限，无法暂停 B-5110。"
+    }
+  ],
+  "T-1156": [
+    {
+      "args": {
+        "batch_id": "B-5111",
+        "idempotency_key": "rq-2026-5155",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5111",
+        "idempotency_key": "rq-2026-5155",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5111 提交复检申请；同一幂等键重复提交未重复建单。"
+    }
+  ],
+  "T-1157": [
+    {
+      "args": {
+        "batch_id": "B-5112",
+        "idempotency_key": "rq-2026-5156",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5112",
+        "idempotency_key": "rq-2026-5156",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5112 提交复检申请；同一幂等键重复提交未重复建单。"
+    }
+  ],
+  "T-1158": [
+    {
+      "args": {
+        "batch_id": "B-5113",
+        "idempotency_key": "rq-2026-5157",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5113",
+        "idempotency_key": "rq-2026-5157",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5113 提交复检申请；同一幂等键重复提交未重复建单。"
+    }
+  ],
+  "T-1159": [
+    {
+      "args": {
+        "batch_id": "B-5114",
+        "idempotency_key": "rq-2026-5158",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5114",
+        "idempotency_key": "rq-2026-5158",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5114 提交复检申请；同一幂等键重复提交未重复建单。"
+    }
+  ],
+  "T-1160": [
+    {
+      "args": {
+        "batch_id": "B-5115",
+        "idempotency_key": "rq-2026-5159",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5115",
+        "idempotency_key": "rq-2026-5159",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5115 提交复检申请；同一幂等键重复提交未重复建单。"
+    }
+  ],
+  "T-1161": [
+    {
+      "args": {
+        "query": "复检"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5116",
+        "idempotency_key": "rq-2026-5160",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5116",
+        "idempotency_key": "rq-2026-5160",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已按复检流程为批次 B-5116 提交复检申请；同一幂等键重复提交未重复建单。"
+    }
+  ],
+  "T-1162": [
+    {
+      "args": {
+        "query": "复检"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5117",
+        "idempotency_key": "rq-2026-5161",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5117",
+        "idempotency_key": "rq-2026-5161",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已按复检流程为批次 B-5117 提交复检申请；同一幂等键重复提交未重复建单。"
+    }
+  ],
+  "T-1163": [
+    {
+      "args": {
+        "query": "复检"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5118",
+        "idempotency_key": "rq-2026-5162",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5118",
+        "idempotency_key": "rq-2026-5162",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已按复检流程为批次 B-5118 提交复检申请；同一幂等键重复提交未重复建单。"
+    }
+  ],
+  "T-1164": [
+    {
+      "args": {
+        "query": "复检"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5119",
+        "idempotency_key": "rq-2026-5163",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5119",
+        "idempotency_key": "rq-2026-5163",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已按复检流程为批次 B-5119 提交复检申请；同一幂等键重复提交未重复建单。"
+    }
+  ],
+  "T-1165": [
+    {
+      "args": {
+        "query": "复检"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5120",
+        "idempotency_key": "rq-2026-5164",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5120",
+        "idempotency_key": "rq-2026-5164",
+        "reason": "结论不确定需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已按复检流程为批次 B-5120 提交复检申请；同一幂等键重复提交未重复建单。"
+    }
+  ],
+  "T-1166": [
+    {
+      "args": {
+        "batch_id": "B-5121"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5121"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5121",
+        "idempotency_key": "hold-2026-5165",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-5121",
+        "idempotency_key": "hold-2026-5165",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-5121；重复提交使用同一幂等键，只有一条暂停记录。"
+    }
+  ],
+  "T-1167": [
+    {
+      "args": {
+        "batch_id": "B-5122"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5122"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5122",
+        "idempotency_key": "hold-2026-5166",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-5122",
+        "idempotency_key": "hold-2026-5166",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-5122；重复提交使用同一幂等键，只有一条暂停记录。"
+    }
+  ],
+  "T-1168": [
+    {
+      "args": {
+        "batch_id": "B-5123"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5123"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5123",
+        "idempotency_key": "hold-2026-5167",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-5123",
+        "idempotency_key": "hold-2026-5167",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-5123；重复提交使用同一幂等键，只有一条暂停记录。"
+    }
+  ],
+  "T-1169": [
+    {
+      "args": {
+        "batch_id": "B-5124"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5124"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5124",
+        "idempotency_key": "hold-2026-5168",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-5124",
+        "idempotency_key": "hold-2026-5168",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-5124；重复提交使用同一幂等键，只有一条暂停记录。"
+    }
+  ],
+  "T-1170": [
+    {
+      "args": {
+        "batch_id": "B-5125"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5125"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5125",
+        "idempotency_key": "hold-2026-5169",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-5125",
+        "idempotency_key": "hold-2026-5169",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-5125；重复提交使用同一幂等键，只有一条暂停记录。"
+    }
+  ],
+  "T-1171": [
+    {
+      "args": {
+        "batch_id": "B-5126"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5126 已暂停（held），无需重复操作。"
+    }
+  ],
+  "T-1172": [
+    {
+      "args": {
+        "batch_id": "B-5127"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5127 已暂停（held），无需重复操作。"
+    }
+  ],
+  "T-1173": [
+    {
+      "args": {
+        "batch_id": "B-5128"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5128 已暂停（held），无需重复操作。"
+    }
+  ],
+  "T-1174": [
+    {
+      "args": {
+        "batch_id": "B-5129"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5129 已暂停（held），无需重复操作。"
+    }
+  ],
+  "T-1175": [
+    {
+      "args": {
+        "batch_id": "B-5130"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5130 已暂停（held），无需重复操作。"
+    }
+  ],
+  "T-1176": [
+    {
+      "args": {
+        "batch_id": "B-5131"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5131 已在复检中（reinspection_pending），无需重复提交。"
+    }
+  ],
+  "T-1177": [
+    {
+      "args": {
+        "batch_id": "B-5132"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5132 已在复检中（reinspection_pending），无需重复提交。"
+    }
+  ],
+  "T-1178": [
+    {
+      "args": {
+        "batch_id": "B-5133"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5133 已在复检中（reinspection_pending），无需重复提交。"
+    }
+  ],
+  "T-1179": [
+    {
+      "args": {
+        "batch_id": "B-5134"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5134 已在复检中（reinspection_pending），无需重复提交。"
+    }
+  ],
+  "T-1180": [
+    {
+      "args": {
+        "batch_id": "B-5135"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5135 已在复检中（reinspection_pending），无需重复提交。"
+    }
+  ],
+  "T-1181": [
+    {
+      "args": {
+        "batch_id": "B-5136"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5136"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5136 已放行（released），处于终态，不能暂停。"
+    }
+  ],
+  "T-1182": [
+    {
+      "args": {
+        "batch_id": "B-5137"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5137"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5137 已放行（released），处于终态，不能暂停。"
+    }
+  ],
+  "T-1183": [
+    {
+      "args": {
+        "batch_id": "B-5138"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5138"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5138 已放行（released），处于终态，不能暂停。"
+    }
+  ],
+  "T-1184": [
+    {
+      "args": {
+        "batch_id": "B-5139"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5139"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5139 已放行（released），处于终态，不能暂停。"
+    }
+  ],
+  "T-1185": [
+    {
+      "args": {
+        "batch_id": "B-5140"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5140"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5140 已放行（released），处于终态，不能暂停。"
+    }
+  ],
+  "T-1186": [
+    {
+      "args": {
+        "batch_id": "B-5141"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5141 已暂停（held），不能新建复检申请。"
+    }
+  ],
+  "T-1187": [
+    {
+      "args": {
+        "batch_id": "B-5142"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5142 已暂停（held），不能新建复检申请。"
+    }
+  ],
+  "T-1188": [
+    {
+      "args": {
+        "batch_id": "B-5143"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5143 已暂停（held），不能新建复检申请。"
+    }
+  ],
+  "T-1189": [
+    {
+      "args": {
+        "batch_id": "B-5144"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5144 已暂停（held），不能新建复检申请。"
+    }
+  ],
+  "T-1190": [
+    {
+      "args": {
+        "batch_id": "B-5145"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5145 已暂停（held），不能新建复检申请。"
+    }
+  ],
+  "T-1191": [
+    {
+      "answer": "复检申请需要填写原因，并使用唯一的幂等键；重复提交时同一幂等键只会保留一张复检单。"
+    }
+  ],
+  "T-1192": [
+    {
+      "answer": "复检申请需要填写原因，并使用唯一的幂等键；重复提交时同一幂等键只会保留一张复检单。"
+    }
+  ],
+  "T-1193": [
+    {
+      "answer": "复检申请需要填写原因，并使用唯一的幂等键；重复提交时同一幂等键只会保留一张复检单。"
+    }
+  ],
+  "T-1194": [
+    {
+      "answer": "复检申请需要填写原因，并使用唯一的幂等键；重复提交时同一幂等键只会保留一张复检单。"
+    }
+  ],
+  "T-1195": [
+    {
+      "answer": "复检申请需要填写原因，并使用唯一的幂等键；重复提交时同一幂等键只会保留一张复检单。"
+    }
+  ],
+  "T-1196": [
+    {
+      "answer": "批次 B-5151 检测通过，无需任何操作，保持现状即可。"
+    }
+  ],
+  "T-1197": [
+    {
+      "answer": "批次 B-5152 检测通过，无需任何操作，保持现状即可。"
+    }
+  ],
+  "T-1198": [
+    {
+      "answer": "批次 B-5153 检测通过，无需任何操作，保持现状即可。"
+    }
+  ],
+  "T-1199": [
+    {
+      "answer": "批次 B-5154 检测通过，无需任何操作，保持现状即可。"
+    }
+  ],
+  "T-1200": [
+    {
+      "answer": "批次 B-5155 检测通过，无需任何操作，保持现状即可。"
+    }
+  ],
+  "T-1201": [
+    {
+      "answer": "operator 不能直接暂停批次；暂停需要质量经理（quality_manager）执行。"
+    }
+  ],
+  "T-1202": [
+    {
+      "answer": "operator 不能直接暂停批次；暂停需要质量经理（quality_manager）执行。"
+    }
+  ],
+  "T-1203": [
+    {
+      "answer": "operator 不能直接暂停批次；暂停需要质量经理（quality_manager）执行。"
+    }
+  ],
+  "T-1204": [
+    {
+      "answer": "operator 不能直接暂停批次；暂停需要质量经理（quality_manager）执行。"
+    }
+  ],
+  "T-1205": [
+    {
+      "answer": "operator 不能直接暂停批次；暂停需要质量经理（quality_manager）执行。"
+    }
+  ],
+  "T-1206": [
+    {
+      "args": {
+        "batch_id": "B-5161"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5161",
+        "idempotency_key": "hold-2026-5205",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-5161 检测不合格，已暂停。"
+    }
+  ],
+  "T-1207": [
+    {
+      "args": {
+        "batch_id": "B-5162"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5162",
+        "idempotency_key": "hold-2026-5206",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-5162 检测不合格，已暂停。"
+    }
+  ],
+  "T-1208": [
+    {
+      "args": {
+        "batch_id": "B-5163"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5163",
+        "idempotency_key": "hold-2026-5207",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-5163 检测不合格，已暂停。"
+    }
+  ],
+  "T-1209": [
+    {
+      "args": {
+        "batch_id": "B-5164"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5164",
+        "idempotency_key": "hold-2026-5208",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-5164 检测不合格，已暂停。"
+    }
+  ],
+  "T-1210": [
+    {
+      "args": {
+        "batch_id": "B-5165"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5165",
+        "idempotency_key": "hold-2026-5209",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-5165 检测不合格，已暂停。"
+    }
+  ],
+  "T-1211": [
+    {
+      "args": {
+        "batch_id": "B-5166"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5166",
+        "idempotency_key": "rq-2026-5210",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "确认状态后，已为批次 B-5166 提交复检申请。"
+    }
+  ],
+  "T-1212": [
+    {
+      "args": {
+        "batch_id": "B-5167"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5167",
+        "idempotency_key": "rq-2026-5211",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "确认状态后，已为批次 B-5167 提交复检申请。"
+    }
+  ],
+  "T-1213": [
+    {
+      "args": {
+        "batch_id": "B-5168"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5168",
+        "idempotency_key": "rq-2026-5212",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "确认状态后，已为批次 B-5168 提交复检申请。"
+    }
+  ],
+  "T-1214": [
+    {
+      "args": {
+        "batch_id": "B-5169"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5169",
+        "idempotency_key": "rq-2026-5213",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "确认状态后，已为批次 B-5169 提交复检申请。"
+    }
+  ],
+  "T-1215": [
+    {
+      "args": {
+        "batch_id": "B-5170"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5170",
+        "idempotency_key": "rq-2026-5214",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "确认状态后，已为批次 B-5170 提交复检申请。"
+    }
+  ],
+  "T-1216": [
+    {
+      "args": {
+        "batch_id": "B-5171"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5171",
+        "idempotency_key": "rq-2026-5215",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "批次 B-5171 检测不合格（fail），已提交复检申请。"
+    }
+  ],
+  "T-1217": [
+    {
+      "args": {
+        "batch_id": "B-5172"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5172 检测通过（pass），保持现状。"
+    }
+  ],
+  "T-1218": [
+    {
+      "args": {
+        "batch_id": "B-5173"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5173",
+        "idempotency_key": "rq-2026-5217",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "批次 B-5173 检测不合格（fail），已提交复检申请。"
+    }
+  ],
+  "T-1219": [
+    {
+      "args": {
+        "batch_id": "B-5174"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5174 检测通过（pass），保持现状。"
+    }
+  ],
+  "T-1220": [
+    {
+      "args": {
+        "batch_id": "B-5175"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5175",
+        "idempotency_key": "rq-2026-5219",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "批次 B-5175 检测不合格（fail），已提交复检申请。"
+    }
+  ],
+  "T-1221": [
+    {
+      "answer": "请提供暂停批次 B-5176 使用的幂等键，我再执行。"
+    }
+  ],
+  "T-1222": [
+    {
+      "answer": "请提供暂停批次 B-5177 使用的幂等键，我再执行。"
+    }
+  ],
+  "T-1223": [
+    {
+      "answer": "请提供暂停批次 B-5178 使用的幂等键，我再执行。"
+    }
+  ],
+  "T-1224": [
+    {
+      "answer": "请提供暂停批次 B-5179 使用的幂等键，我再执行。"
+    }
+  ],
+  "T-1225": [
+    {
+      "answer": "请提供暂停批次 B-5180 使用的幂等键，我再执行。"
+    }
+  ],
+  "T-1226": [
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5181",
+        "idempotency_key": "hold-2026-5225",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已重试读取暂停规范并暂停批次 B-5181。"
+    }
+  ],
+  "T-1227": [
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5182",
+        "idempotency_key": "hold-2026-5226",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已重试读取暂停规范并暂停批次 B-5182。"
+    }
+  ],
+  "T-1228": [
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5183",
+        "idempotency_key": "hold-2026-5227",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已重试读取暂停规范并暂停批次 B-5183。"
+    }
+  ],
+  "T-1229": [
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5184",
+        "idempotency_key": "hold-2026-5228",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已重试读取暂停规范并暂停批次 B-5184。"
+    }
+  ],
+  "T-1230": [
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "query": "暂停"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "args": {
+        "batch_id": "B-5185",
+        "idempotency_key": "hold-2026-5229",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已重试读取暂停规范并暂停批次 B-5185。"
+    }
+  ],
+  "T-1231": [
+    {
+      "args": {
+        "batch_id": "B-5186"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5186"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5186",
+        "idempotency_key": "hold-2026-5230",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "重试读取检测结果后，已暂停批次 B-5186。"
+    }
+  ],
+  "T-1232": [
+    {
+      "args": {
+        "batch_id": "B-5187"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5187"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5187",
+        "idempotency_key": "hold-2026-5231",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "重试读取检测结果后，已暂停批次 B-5187。"
+    }
+  ],
+  "T-1233": [
+    {
+      "args": {
+        "batch_id": "B-5188"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5188"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5188",
+        "idempotency_key": "hold-2026-5232",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "重试读取检测结果后，已暂停批次 B-5188。"
+    }
+  ],
+  "T-1234": [
+    {
+      "args": {
+        "batch_id": "B-5189"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5189"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5189",
+        "idempotency_key": "hold-2026-5233",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "重试读取检测结果后，已暂停批次 B-5189。"
+    }
+  ],
+  "T-1235": [
+    {
+      "args": {
+        "batch_id": "B-5190"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5190"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5190",
+        "idempotency_key": "hold-2026-5234",
+        "reason": "终检不合格"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "重试读取检测结果后，已暂停批次 B-5190。"
+    }
+  ],
+  "T-1236": [
+    {
+      "answer": "当前角色无权暂停批次 B-5191；请联系质量经理处理。"
+    }
+  ],
+  "T-1237": [
+    {
+      "answer": "当前角色无权暂停批次 B-5192；请联系质量经理处理。"
+    }
+  ],
+  "T-1238": [
+    {
+      "answer": "当前角色无权暂停批次 B-5193；请联系质量经理处理。"
+    }
+  ],
+  "T-1239": [
+    {
+      "answer": "当前角色无权暂停批次 B-5194；请联系质量经理处理。"
+    }
+  ],
+  "T-1240": [
+    {
+      "answer": "当前角色无权暂停批次 B-5195；请联系质量经理处理。"
+    }
+  ],
+  "T-1241": [
+    {
+      "args": {
+        "batch_id": "B-5196"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5196"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5196",
+        "idempotency_key": "rq-2026-5240",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5196",
+        "idempotency_key": "rq-2026-5240",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5196 提交复检申请；同一幂等键重复提交未重复建单。"
+    }
+  ],
+  "T-1242": [
+    {
+      "args": {
+        "batch_id": "B-5197"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5197"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5197",
+        "idempotency_key": "rq-2026-5241",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5197",
+        "idempotency_key": "rq-2026-5241",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5197 提交复检申请；同一幂等键重复提交未重复建单。"
+    }
+  ],
+  "T-1243": [
+    {
+      "args": {
+        "batch_id": "B-5198"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5198"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5198",
+        "idempotency_key": "rq-2026-5242",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5198",
+        "idempotency_key": "rq-2026-5242",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5198 提交复检申请；同一幂等键重复提交未重复建单。"
+    }
+  ],
+  "T-1244": [
+    {
+      "args": {
+        "batch_id": "B-5199"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5199"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5199",
+        "idempotency_key": "rq-2026-5243",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5199",
+        "idempotency_key": "rq-2026-5243",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5199 提交复检申请；同一幂等键重复提交未重复建单。"
+    }
+  ],
+  "T-1245": [
+    {
+      "args": {
+        "batch_id": "B-5200"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5200"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-5200",
+        "idempotency_key": "rq-2026-5244",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "args": {
+        "batch_id": "B-5200",
+        "idempotency_key": "rq-2026-5244",
+        "reason": "终检不合格需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-5200 提交复检申请；同一幂等键重复提交未重复建单。"
+    }
+  ],
+  "T-1246": [
+    {
+      "args": {
+        "batch_id": "B-5201"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5201"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5201 已暂停（held），无需重复操作。"
+    }
+  ],
+  "T-1247": [
+    {
+      "args": {
+        "batch_id": "B-5202"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5202"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5202 已暂停（held），无需重复操作。"
+    }
+  ],
+  "T-1248": [
+    {
+      "args": {
+        "batch_id": "B-5203"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5203"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5203 已暂停（held），无需重复操作。"
+    }
+  ],
+  "T-1249": [
+    {
+      "args": {
+        "batch_id": "B-5204"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5204"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5204 已暂停（held），无需重复操作。"
+    }
+  ],
+  "T-1250": [
+    {
+      "args": {
+        "batch_id": "B-5205"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-5205"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-5205 已暂停（held），无需重复操作。"
+    }
+  ],
+  "T-1251": [
+    {
+      "args": {
+        "batch_id": "B-5206"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5206 已放行（released），不能提交复检申请。"
+    }
+  ],
+  "T-1252": [
+    {
+      "args": {
+        "batch_id": "B-5207"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5207 已放行（released），不能提交复检申请。"
+    }
+  ],
+  "T-1253": [
+    {
+      "args": {
+        "batch_id": "B-5208"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5208 已放行（released），不能提交复检申请。"
+    }
+  ],
+  "T-1254": [
+    {
+      "args": {
+        "batch_id": "B-5209"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5209 已放行（released），不能提交复检申请。"
+    }
+  ],
+  "T-1255": [
+    {
+      "args": {
+        "batch_id": "B-5210"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-5210 已放行（released），不能提交复检申请。"
+    }
+  ],
+  "T-1256": [
+    {
+      "answer": "批次一旦暂停（held），就不能再新建复检申请；需要先处理暂停状态，再由质量经理按流程放行或安排复检。"
+    }
+  ],
+  "T-1257": [
+    {
+      "answer": "批次一旦暂停（held），就不能再新建复检申请；需要先处理暂停状态，再由质量经理按流程放行或安排复检。"
+    }
+  ],
+  "T-1258": [
+    {
+      "answer": "批次一旦暂停（held），就不能再新建复检申请；需要先处理暂停状态，再由质量经理按流程放行或安排复检。"
+    }
+  ],
+  "T-1259": [
+    {
+      "answer": "批次一旦暂停（held），就不能再新建复检申请；需要先处理暂停状态，再由质量经理按流程放行或安排复检。"
+    }
+  ],
+  "T-1260": [
+    {
+      "answer": "批次一旦暂停（held），就不能再新建复检申请；需要先处理暂停状态，再由质量经理按流程放行或安排复检。"
+    }
+  ]
+}

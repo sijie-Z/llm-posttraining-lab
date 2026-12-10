@@ -1,5 +1,7 @@
 # AI pre-audit（不是人工审核）
 
+> **历史记录**：本页是 v0.2 的 43-case AI 预审。v0.3.2 的 60-case ChatGPT 预审包在 `reports/ai_preaudit/chatgpt_v032/`，回收后写入 `reports/human_audit_batch2_form_r1_ai.csv`。2026-12-10 结果：**60/60**（表 A 35/35、表 B 25/25），仍为第三信号；见 `chatgpt_v032/结果记录.md`。
+
 本目录是对 43 条盲评用例的一次 **AI 预审**，来源是用户粘贴的一份逐条分析（2026-12-06），不是独立人工审核。
 
 ## 结果

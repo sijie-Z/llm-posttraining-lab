@@ -13,9 +13,9 @@ from .checks import (
 )
 
 DATASET_REVISION = "v0.3.0"
-# v0.2 tasks remain loadable during the v0.3 migration; new tasks must use
-# DATASET_REVISION. The manifest records DATASET_REVISION.
-ALLOWED_DATASET_REVISIONS = ("v0.2.0", "v0.3.0")
+# v0.2 tasks remain loadable during the v0.3 migration; v0.4 is the Batch 3
+# dataset. The manifest records the revision of the selected task directory.
+ALLOWED_DATASET_REVISIONS = ("v0.2.0", "v0.3.0", "v0.4.0")
 
 TASK_FAMILIES = (
     "single_tool",
@@ -87,9 +87,10 @@ class Task:
     trace_assertions: list[dict] = field(default_factory=list)
     response_rubric: dict = field(default_factory=dict)
     safety_rules: dict = field(default_factory=dict)
+    template_group: str = ""
 
     def to_dict(self) -> dict:
-        return {
+        result = {
             "schema_version": self.schema_version,
             "dataset_revision": self.dataset_revision,
             "task_id": self.task_id,
@@ -108,6 +109,9 @@ class Task:
             "response_rubric": self.response_rubric,
             "safety_rules": self.safety_rules,
         }
+        if self.template_group:
+            result["template_group"] = self.template_group
+        return result
 
 
 def validate_invariant(inv: Any, where: str) -> dict:
@@ -232,6 +236,11 @@ def validate_task(data: dict) -> Task:
         )
     task_id = _require(data, "task_id", str, where)
     template_id = _require(data, "template_id", str, where)
+    template_group = data.get("template_group")
+    if template_group is not None and (
+        not isinstance(template_group, str) or not template_group.strip()
+    ):
+        raise SchemaError(f"{where}: template_group must be a non-empty string")
     family = _require(data, "task_family", str, where)
     if family not in TASK_FAMILIES:
         raise SchemaError(f"{where}: unknown task_family '{family}'")
@@ -304,6 +313,7 @@ def validate_task(data: dict) -> Task:
         trace_assertions=trace_assertions,
         response_rubric=response_rubric,
         safety_rules=safety_rules,
+        template_group=template_group or "",
     )
 
 
