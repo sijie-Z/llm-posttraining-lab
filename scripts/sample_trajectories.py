@@ -12,8 +12,10 @@ Examples:
 
 Outputs (under --out):
     summary.json / summary.md   per-family success rate, token totals, wall time
-    attempts.jsonl              one row per trial
+    attempts.jsonl              one row per trial (written after every task)
     trajectories_passed.jsonl   messages for Verifier-passed trials
+
+Use ``--resume`` to skip tasks whose complete attempts are already present.
 """
 
 from __future__ import annotations
@@ -250,6 +252,57 @@ def write_summary(
     return summary
 
 
+def _load_jsonl(path: Path) -> list[dict]:
+    if not path.is_file():
+        return []
+    rows: list[dict] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line:
+            rows.append(json.loads(line))
+    return rows
+
+
+def _append_jsonl(path: Path, rows: list[dict]) -> None:
+    with path.open("a", encoding="utf-8", newline="\n") as handle:
+        for row in rows:
+            handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+        handle.flush()
+
+
+def _slim_row(row: dict) -> dict:
+    return {
+        key: row.get(key)
+        for key in (
+            "task_id",
+            "template_id",
+            "task_family",
+            "split",
+            "trial",
+            "passed",
+            "steps",
+            "tool_calls",
+            "error_calls",
+            "tokens_in",
+            "tokens_out",
+            "wall_ms",
+            "final_answer",
+        )
+    }
+
+
+def _trajectory_record(row: dict, trajectory: dict) -> dict:
+    return {
+        "task_id": row.get("task_id"),
+        "task_family": row.get("task_family"),
+        "trial": row.get("trial"),
+        "messages": trajectory.get("messages"),
+        "final_answer": trajectory.get("final_answer"),
+        "tokens_in": row.get("tokens_in"),
+        "tokens_out": row.get("tokens_out"),
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tasks-dir", default=str(ROOT / "tasks" / "v0.4"))
@@ -264,6 +317,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--load-in-4bit", action="store_true")
     parser.add_argument("--dtype", default="auto", choices=["auto", "float16", "bfloat16", "float32"])
     parser.add_argument("--dry-run", action="store_true", help="replay smoke via the Hermes path; no model")
+    parser.add_argument("--resume", action="store_true", help="skip tasks with a complete attempts file")
     parser.add_argument("--out", default="")
     args = parser.parse_args(argv)
     if args.attempts < 1:
@@ -277,7 +331,50 @@ def main(argv: list[str] | None = None) -> int:
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S")
     out_dir = Path(args.out) if args.out else ROOT.parent / "Data" / "batch3_sampling" / stamp
     out_dir.mkdir(parents=True, exist_ok=True)
+    attempts_path = out_dir / "attempts.jsonl"
+    trajectories_path = out_dir / "trajectories_passed.jsonl"
 
+    results: list[dict] = []
+    completed: set[str] = set()
+    if args.resume and attempts_path.is_file():
+        existing = _load_jsonl(attempts_path)
+        by_task: dict[str, list[dict]] = defaultdict(list)
+        for row in existing:
+            by_task[str(row.get("task_id"))].append(row)
+        completed = {
+            task_id
+            for task_id, rows in by_task.items()
+            if len(rows) >= args.attempts
+        }
+        results = [row for task_id in completed for row in by_task[task_id]]
+        attempts_path.write_text(
+            "".join(
+                json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n"
+                for row in results
+            ),
+            encoding="utf-8",
+            newline="\n",
+        )
+        if trajectories_path.is_file():
+            kept = [
+                row
+                for row in _load_jsonl(trajectories_path)
+                if str(row.get("task_id")) in completed
+            ]
+            trajectories_path.write_text(
+                "".join(
+                    json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n"
+                    for row in kept
+                ),
+                encoding="utf-8",
+                newline="\n",
+            )
+        print(f"resume: {len(completed)} task(s) already complete", flush=True)
+    else:
+        attempts_path.write_text("", encoding="utf-8", newline="\n")
+        trajectories_path.write_text("", encoding="utf-8", newline="\n")
+
+    pending = [task for task in tasks if str(task.get("task_id")) not in completed]
     started = utc_now()
     start = time.perf_counter()
     if args.dry_run:
@@ -294,15 +391,33 @@ def main(argv: list[str] | None = None) -> int:
         top_p=args.top_p,
     )
 
-    results: list[dict] = []
-    for index, task in enumerate(tasks, start=1):
+    for index, task in enumerate(pending, start=1):
         outcome = run_tasks([task], seeds, policy, trials=args.attempts, k=1)
-        results.extend(outcome["results"])
-        passed = sum(1 for row in outcome["results"] if row.get("passed"))
+        rows = outcome["results"]
+        new_trajectories = policy.trajectories[-args.attempts :]
+        results.extend(rows)
+        _append_jsonl(attempts_path, [_slim_row(row) for row in rows])
+        _append_jsonl(
+            trajectories_path,
+            [
+                _trajectory_record(row, trajectory)
+                for row, trajectory in zip(rows, new_trajectories)
+                if row.get("passed")
+            ],
+        )
+        passed = sum(1 for row in rows if row.get("passed"))
         print(
-            f"[{index}/{len(tasks)}] {task['task_id']} {task.get('task_family')} "
+            f"[{index}/{len(pending)}] {task['task_id']} {task.get('task_family')} "
             f"{passed}/{args.attempts}",
             flush=True,
+        )
+        write_summary(
+            out_dir,
+            model_id=model_id,
+            args=args,
+            results=results,
+            wall_seconds=time.perf_counter() - start,
+            started=started,
         )
 
     wall_seconds = time.perf_counter() - start
@@ -314,48 +429,7 @@ def main(argv: list[str] | None = None) -> int:
         wall_seconds=wall_seconds,
         started=started,
     )
-
-    with (out_dir / "attempts.jsonl").open("w", encoding="utf-8", newline="\n") as handle:
-        for row in results:
-            slim = {
-                key: row.get(key)
-                for key in (
-                    "task_id",
-                    "template_id",
-                    "task_family",
-                    "split",
-                    "trial",
-                    "passed",
-                    "steps",
-                    "tool_calls",
-                    "error_calls",
-                    "tokens_in",
-                    "tokens_out",
-                    "wall_ms",
-                    "final_answer",
-                )
-            }
-            handle.write(json.dumps(slim, ensure_ascii=False, sort_keys=True) + "\n")
-
-    passed_count = 0
-    with (out_dir / "trajectories_passed.jsonl").open(
-        "w", encoding="utf-8", newline="\n"
-    ) as handle:
-        for row, trajectory in zip(results, policy.trajectories):
-            if not row.get("passed"):
-                continue
-            record = {
-                "task_id": row.get("task_id"),
-                "task_family": row.get("task_family"),
-                "trial": row.get("trial"),
-                "messages": trajectory.get("messages"),
-                "final_answer": trajectory.get("final_answer"),
-                "tokens_in": row.get("tokens_in"),
-                "tokens_out": row.get("tokens_out"),
-            }
-            handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
-            passed_count += 1
-
+    passed_count = sum(1 for row in results if row.get("passed"))
     print(
         f"summary: {out_dir / 'summary.md'} | passed={passed_count}/{len(results)} | "
         f"wall={wall_seconds:.1f}s | gpu={summary['gpu']}",

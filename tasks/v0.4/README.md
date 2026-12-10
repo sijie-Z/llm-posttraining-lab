@@ -43,7 +43,8 @@ AILAB_TASKS_VERSION=v0.4 python scripts/verifier_audit_v2.py
 - `scripts/sample_trajectories.py`：真实模型在 v0.4 train split 采样；默认 `Qwen/Qwen2.5-1.5B-Instruct`，每任务 8 次、温度 0.8。
 - `notebooks/colab_batch3_sampling.ipynb`：Colab 一键；先 dry-run + 3 条 smoke，再跑 full。
 - 本地 dry-run 60/60 通过（只验证管线，不是模型能力）。
-- 输出 `summary.json/md`、`attempts.jsonl`、`trajectories_passed.jsonl`，写到 `Data/batch3_sampling/<run-id>/`。
+- 输出 `summary.json/md`、`attempts.jsonl`、`trajectories_passed.jsonl`，写到 `Data/batch3_sampling/<run-id>/`；**每完成一个任务就写盘**。
+- 断线后重跑加 `--resume`，会跳过已完成全部 attempts 的任务；Colab 的 `RESUME_RUN_ID` 可续到同一 run 目录。
 - 云端运行尚未执行；CU 以 Colab UI 为准，`summary.json` 记录 GPU-hours。
 
 ## 生成
