@@ -86,7 +86,7 @@ python scripts/private_eval.py
 - Phase 4：真实模型采样脚本与 Colab notebook 已就绪（`scripts/sample_trajectories.py`、`notebooks/colab_batch3_sampling.ipynb`）；云端运行尚未执行，CU 以 Colab UI 为准。
 - 52 个 group 中，9 个是 v0.3 base 场景的直接重建，43 个是在同一 5 工具业务域内的新组合/变体（不是 43 个全新领域）；v0.3 场景级重叠仍存在，模板污染未完全消除；报告按 group 口径说明。
 - 新增 `template_group` 元数据；切分与泄漏检查按 group，而不是单个 `template_id`；train/eval group 不混用。
-- 机器验证：`generate` 0 问题；smoke dev 40/40；四个 split 的 harness 全部 100%；verifier audit 参考 260/260、变异 2062/2062 被拒、蜕变 45/45；私有回放 20/20；总计 **212** 个测试通过。
+- 机器验证：`generate` 0 问题；smoke dev 40/40；四个 split 的 harness 全部 100%；verifier audit 参考 260/260、变异 2062/2062 被拒、蜕变 45/45；私有回放 20/20；总计 **213** 个测试通过。
 - **这不是 M2 准入**：M1 人工门禁仍 open；真实模型采样与 CU 实测仍是 Phase 4。详见 [tasks/v0.4/README.md](tasks/v0.4/README.md)、[私有集说明](tasks/v0.4/PRIVATE_HIDDEN_TEST.md) 与上级目录 `00_执行计划/Batch3_计划.md`。
 
 ## v0.3 已知限制（如实声明）

@@ -73,8 +73,8 @@ class ScriptedModel:
         self.scripts = scripts
         self.counts: dict[str, int] = defaultdict(int)
 
-    def generate(self, messages, *, max_new_tokens, temperature, top_p, seed):
-        del max_new_tokens, temperature, top_p, seed
+    def generate(self, messages, *, max_new_tokens, temperature, top_p, seed, tools=None):
+        del max_new_tokens, temperature, top_p, seed, tools
         system = messages[0].get("content", "") if messages else ""
         match = re.search(r"任务 ID：([A-Za-z0-9-]+)", system)
         task_id = match.group(1) if match else ""
@@ -119,12 +119,19 @@ class HFModel:
         self.model = AutoModelForCausalLM.from_pretrained(model_id, **kwargs)
         self.model.eval()
 
-    def generate(self, messages, *, max_new_tokens, temperature, top_p, seed):
+    def generate(self, messages, *, max_new_tokens, temperature, top_p, seed, tools=None):
         torch = self.torch
         torch.manual_seed(int(seed))
-        prompt = self.tokenizer.apply_chat_template(
-            messages, tokenize=False, add_generation_prompt=True
-        )
+        template_kwargs = {"tokenize": False, "add_generation_prompt": True}
+        if tools:
+            template_kwargs["tools"] = tools
+        try:
+            prompt = self.tokenizer.apply_chat_template(messages, **template_kwargs)
+        except TypeError:
+            # Older templates do not accept tools; fall back to the manual prompt.
+            prompt = self.tokenizer.apply_chat_template(
+                messages, tokenize=False, add_generation_prompt=True
+            )
         inputs = self.tokenizer(prompt, return_tensors="pt")
         inputs = {key: value.to(self.model.device) for key, value in inputs.items()}
         with torch.inference_mode():

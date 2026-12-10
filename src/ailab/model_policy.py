@@ -12,14 +12,10 @@ and records a trajectory for SFT/inspection.
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
-from .hermes import (
-    format_tool_call,
-    parse_tool_call,
-    system_prompt,
-    tool_response_text,
-)
+from .hermes import parse_tool_call, system_prompt
 from .interfaces import FinalAnswer, Observation, ToolCall
 
 
@@ -84,24 +80,67 @@ class ModelPolicy:
                     role=role,
                     allowed_tools=list(observation.allowed_tools),
                     tool_schemas=observation.tool_schemas,
+                    include_tools=False,
                 ),
             },
             {"role": "user", "content": observation.instruction},
         ]
-        for entry in observation.history:
+        for index, entry in enumerate(observation.history):
             if not isinstance(entry, dict):
                 continue
             tool = entry.get("tool")
+            if not isinstance(tool, str) or not tool:
+                continue
             args = entry.get("args")
-            if isinstance(tool, str) and tool:
-                messages.append(
-                    {
-                        "role": "assistant",
-                        "content": format_tool_call(tool, args if isinstance(args, dict) else {}),
-                    }
-                )
-            messages.append({"role": "user", "content": tool_response_text(entry)})
+            args = dict(args) if isinstance(args, dict) else {}
+            call_id = str(entry.get("call_id") or f"call_{index + 1}")
+            messages.append(
+                {
+                    "role": "assistant",
+                    "content": "",
+                    "tool_calls": [
+                        {
+                            "type": "function",
+                            "function": {
+                                "name": tool,
+                                "arguments": json.dumps(args, ensure_ascii=False),
+                            },
+                        }
+                    ],
+                }
+            )
+            payload: dict[str, Any] = {
+                "tool": tool,
+                "status": entry.get("status"),
+                "result": entry.get("result"),
+            }
+            if entry.get("error_code"):
+                payload["error_code"] = entry.get("error_code")
+            messages.append(
+                {
+                    "role": "tool",
+                    "content": json.dumps(payload, ensure_ascii=False, sort_keys=True),
+                    "tool_call_id": call_id,
+                }
+            )
         return messages
+
+    @staticmethod
+    def _tool_specs(observation: Observation) -> list[dict]:
+        specs: list[dict] = []
+        for name in observation.allowed_tools:
+            schema = observation.tool_schemas.get(name) or {}
+            specs.append(
+                {
+                    "type": "function",
+                    "function": {
+                        "name": name,
+                        "description": schema.get("description", ""),
+                        "parameters": schema.get("parameters", {}),
+                    },
+                }
+            )
+        return specs
 
     def act(self, observation: Observation) -> ToolCall | FinalAnswer:
         messages = self._messages(observation)
@@ -111,6 +150,7 @@ class ModelPolicy:
             temperature=self.temperature,
             top_p=self.top_p,
             seed=self._seed + 1000 * self._trial_index + observation.step,
+            tools=self._tool_specs(observation),
         )
         text = str(text or "")
         if isinstance(usage, dict):

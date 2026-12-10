@@ -34,6 +34,13 @@ class ParseTests(unittest.TestCase):
             {"name": "retrieve_sop", "arguments": {"query": "复检"}},
         )
 
+    def test_parses_raw_json_object_fallback(self) -> None:
+        text = 'I will call {"name": "get_batch_info", "arguments": {"batch_id": "B-7"}} now.'
+        self.assertEqual(
+            hermes.parse_tool_call(text),
+            {"name": "get_batch_info", "arguments": {"batch_id": "B-7"}},
+        )
+
     def test_returns_none_for_plain_answer(self) -> None:
         self.assertIsNone(hermes.parse_tool_call("批次 B-1 已暂停。"))
         self.assertIsNone(hermes.parse_tool_call(""))

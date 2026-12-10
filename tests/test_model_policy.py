@@ -19,9 +19,11 @@ class FakeModel:
     def __init__(self, outputs: list[str]) -> None:
         self.outputs = list(outputs)
         self.calls: list[list[dict]] = []
+        self.last_tools: list[dict] = []
 
-    def generate(self, messages, *, max_new_tokens, temperature, top_p, seed):
+    def generate(self, messages, *, max_new_tokens, temperature, top_p, seed, tools=None):
         self.calls.append(messages)
+        self.last_tools = list(tools or [])
         text = self.outputs.pop(0)
         return text, {"tokens_in": 10, "tokens_out": 5}
 
@@ -66,7 +68,13 @@ class ModelPolicyTests(unittest.TestCase):
         self.assertEqual(record["task_id"], "T-1")
         self.assertEqual(record["final_answer"], second.answer)
         self.assertEqual(len(record["tool_calls"]), 1)
-        self.assertTrue(any("<tool_response>" in message["content"] for message in model.calls[1]))
+        self.assertEqual(model.last_tools[0]["function"]["name"], "get_batch_info")
+        self.assertTrue(
+            any(
+                message.get("role") == "tool" and "get_batch_info" in message["content"]
+                for message in model.calls[1]
+            )
+        )
 
     def test_empty_output_becomes_a_final_answer(self) -> None:
         policy = ModelPolicy(FakeModel([""]))
