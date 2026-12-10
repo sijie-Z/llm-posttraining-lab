@@ -41,6 +41,7 @@ AILAB_TASKS_VERSION=v0.4 python scripts/verifier_audit_v2.py
 ## Phase 4 采样（云端，代码就绪）
 
 - `scripts/sample_trajectories.py`：真实模型在 v0.4 train split 采样；默认 `Qwen/Qwen2.5-1.5B-Instruct`，每任务 8 次、温度 0.8；使用 Qwen chat template 的 `tools` 参数，并保留裸 JSON 解析回退。
+- 基线：`Qwen/Qwen2.5-3B-Instruct` 在 200 条 eval（dev+validation+generalization）×2 次；用 `--splits dev,validation,generalization`。
 - `notebooks/colab_batch3_sampling.ipynb`：Colab 一键；先 dry-run + 3 条 smoke，再跑 full。
 - 本地 dry-run 60/60 通过（只验证管线，不是模型能力）。
 - 输出 `summary.json/md`、`attempts.jsonl`、`trajectories_passed.jsonl`，写到 `Data/batch3_sampling/<run-id>/`；**每完成一个任务就写盘**。

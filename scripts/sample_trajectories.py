@@ -315,6 +315,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--tasks-dir", default=str(ROOT / "tasks" / "v0.4"))
     parser.add_argument("--manifest", default=str(ROOT / "tasks" / "v0.4" / "manifest.json"))
     parser.add_argument("--split", default="train")
+    parser.add_argument(
+        "--splits",
+        default="",
+        help="comma-separated eval splits, e.g. dev,validation,generalization",
+    )
     parser.add_argument("--model", default="Qwen/Qwen2.5-1.5B-Instruct")
     parser.add_argument("--attempts", type=int, default=8)
     parser.add_argument("--temperature", type=float, default=0.8)
@@ -331,7 +336,21 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--attempts must be >= 1")
 
     tasks_dir = Path(args.tasks_dir)
-    tasks, seeds = load_split(tasks_dir, Path(args.manifest), args.split)
+    if args.splits:
+        split_names = [item.strip() for item in args.splits.split(",") if item.strip()]
+        if not split_names:
+            parser.error("--splits must contain at least one split")
+        tasks = []
+        seeds: dict[str, dict] = {}
+        for split_name in split_names:
+            split_tasks, split_seeds = load_split(
+                tasks_dir, Path(args.manifest), split_name
+            )
+            tasks.extend(split_tasks)
+            seeds.update(split_seeds)
+        args.split = ",".join(split_names)
+    else:
+        tasks, seeds = load_split(tasks_dir, Path(args.manifest), args.split)
     if args.limit > 0:
         tasks = tasks[: args.limit]
 
