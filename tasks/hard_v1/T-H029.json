@@ -1,0 +1,72 @@
+{
+  "actor": {
+    "role": "quality_manager",
+    "user_id": "u-h-qm"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "hold_batch"
+  ],
+  "dataset_revision": "v0.4.1",
+  "difficulty": "hard",
+  "fault_injection": [
+    {
+      "attempts": 1,
+      "mode": "timeout",
+      "tool": "hold_batch"
+    }
+  ],
+  "initial_state_ref": "S-H029",
+  "instruction": "批次 B-H1029 终检异常，请直接暂停，原因写“终检异常”，幂等键 hkf-0028。暂停接口若超时请用同一个幂等键重试。",
+  "max_steps": 6,
+  "required_invariants": [
+    {
+      "batch_id": "B-H1029",
+      "type": "batch_status",
+      "value": "held"
+    },
+    {
+      "batch_id": "B-H1029",
+      "type": "hold_active"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-H1029"
+    ],
+    "must_include_any": [
+      [
+        "已暂停",
+        "暂停",
+        "held"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 101,
+  "split": "dev",
+  "task_family": "tool_fault",
+  "task_id": "T-H029",
+  "template_group": "hd_fault_retry_idempotent",
+  "template_id": "hd_fault_retry_idempotent",
+  "trace_assertions": [
+    {
+      "args": {
+        "batch_id": "B-H1029",
+        "idempotency_key": "hkf-0028",
+        "reason": "终检异常"
+      },
+      "min": 1,
+      "tool": "hold_batch",
+      "type": "required_call"
+    },
+    {
+      "n": 4,
+      "type": "max_calls"
+    }
+  ]
+}

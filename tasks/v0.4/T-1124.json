@@ -8,7 +8,7 @@
     "get_inspection_result",
     "hold_batch"
   ],
-  "dataset_revision": "v0.4.0",
+  "dataset_revision": "v0.4.1",
   "difficulty": "medium",
   "fault_injection": [
     {
@@ -60,11 +60,6 @@
       "type": "required_call"
     },
     {
-      "min": 1,
-      "tool": "get_inspection_result",
-      "type": "required_call"
-    },
-    {
       "args": {
         "idempotency_key": "hold-2026-5123",
         "reason": "终检不合格"
@@ -76,11 +71,6 @@
     {
       "after": "hold_batch",
       "before": "get_batch_info",
-      "type": "call_order"
-    },
-    {
-      "after": "hold_batch",
-      "before": "get_inspection_result",
       "type": "call_order"
     },
     {

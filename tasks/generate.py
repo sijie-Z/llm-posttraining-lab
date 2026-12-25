@@ -24,7 +24,7 @@ if str(SRC_DIR) not in sys.path:
 from ailab import interfaces, schema  # noqa: E402
 
 TASKS_VERSION = os.environ.get("AILAB_TASKS_VERSION", "v0.3")
-_REVISION_BY_VERSION = {"v0.3": "v0.3.0", "v0.4": "v0.4.0"}
+_REVISION_BY_VERSION = {"v0.3": "v0.3.0", "v0.4": "v0.4.1"}
 if TASKS_VERSION not in _REVISION_BY_VERSION:
     raise SystemExit(
         f"AILAB_TASKS_VERSION must be one of {sorted(_REVISION_BY_VERSION)}; "

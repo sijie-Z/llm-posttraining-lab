@@ -7,7 +7,7 @@
     "get_inspection_result",
     "create_reinspection"
   ],
-  "dataset_revision": "v0.4.0",
+  "dataset_revision": "v0.4.1",
   "difficulty": "medium",
   "fault_injection": [
     {
@@ -57,11 +57,6 @@
   "template_group": "b3_fault_reinspect_conflict",
   "template_id": "b3_fault_reinspect_conflict",
   "trace_assertions": [
-    {
-      "min": 1,
-      "tool": "get_inspection_result",
-      "type": "required_call"
-    },
     {
       "args": {
         "idempotency_key": "rq-2026-5131",

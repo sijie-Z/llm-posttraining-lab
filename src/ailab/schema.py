@@ -15,7 +15,7 @@ from .checks import (
 DATASET_REVISION = "v0.3.0"
 # v0.2 tasks remain loadable during the v0.3 migration; v0.4 is the Batch 3
 # dataset. The manifest records the revision of the selected task directory.
-ALLOWED_DATASET_REVISIONS = ("v0.2.0", "v0.3.0", "v0.4.0")
+ALLOWED_DATASET_REVISIONS = ("v0.2.0", "v0.3.0", "v0.4.0", "v0.4.1")
 
 TASK_FAMILIES = (
     "single_tool",

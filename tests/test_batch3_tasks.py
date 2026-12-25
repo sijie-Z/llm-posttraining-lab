@@ -79,9 +79,9 @@ class Batch3PilotTests(unittest.TestCase):
         self.assertEqual(sum(counts.values()), EXPECTED_TASKS)
 
     def test_dataset_revision_and_schema(self) -> None:
-        self.assertEqual(self.manifest["dataset_revision"], "v0.4.0")
+        self.assertEqual(self.manifest["dataset_revision"], "v0.4.1")
         for task in self.tasks:
-            self.assertEqual(task["dataset_revision"], "v0.4.0")
+            self.assertEqual(task["dataset_revision"], "v0.4.1")
             self.assertEqual(task["schema_version"], "task-v3")
             self.assertTrue(task["template_group"])
             self.assertTrue(task["trace_assertions"])

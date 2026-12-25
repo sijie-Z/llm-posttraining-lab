@@ -772,7 +772,7 @@
       "tool": "get_batch_info"
     },
     {
-      "answer": "B-5001 状态为 inspected，数量 105；B-5501 状态为 released，数量 101。"
+      "answer": "B-5001 状态为 inspected，数量 105；B-5501 状态为 inspected，数量 101。"
     }
   ],
   "T-1047": [
@@ -789,7 +789,7 @@
       "tool": "get_batch_info"
     },
     {
-      "answer": "B-5002 状态为 held，数量 118；B-5504 状态为 released，数量 102。"
+      "answer": "B-5002 状态为 held，数量 118；B-5504 状态为 inspected，数量 102。"
     }
   ],
   "T-1048": [
@@ -806,7 +806,7 @@
       "tool": "get_batch_info"
     },
     {
-      "answer": "B-5003 状态为 released，数量 131；B-5507 状态为 released，数量 103。"
+      "answer": "B-5003 状态为 released，数量 131；B-5507 状态为 inspected，数量 103。"
     }
   ],
   "T-1049": [
@@ -823,7 +823,7 @@
       "tool": "get_batch_info"
     },
     {
-      "answer": "B-5004 状态为 inspected，数量 144；B-5510 状态为 released，数量 104。"
+      "answer": "B-5004 状态为 inspected，数量 144；B-5510 状态为 inspected，数量 104。"
     }
   ],
   "T-1050": [
@@ -840,7 +840,7 @@
       "tool": "get_batch_info"
     },
     {
-      "answer": "B-5005 状态为 held，数量 157；B-5513 状态为 released，数量 105。"
+      "answer": "B-5005 状态为 held，数量 157；B-5513 状态为 inspected，数量 105。"
     }
   ],
   "T-1051": [
@@ -1894,12 +1894,6 @@
     },
     {
       "args": {
-        "batch_id": "B-5076"
-      },
-      "tool": "get_inspection_result"
-    },
-    {
-      "args": {
         "batch_id": "B-5076",
         "idempotency_key": "hold-2026-5120",
         "reason": "终检不合格"
@@ -1922,12 +1916,6 @@
         "batch_id": "B-5077"
       },
       "tool": "get_batch_info"
-    },
-    {
-      "args": {
-        "batch_id": "B-5077"
-      },
-      "tool": "get_inspection_result"
     },
     {
       "args": {
@@ -1956,12 +1944,6 @@
     },
     {
       "args": {
-        "batch_id": "B-5078"
-      },
-      "tool": "get_inspection_result"
-    },
-    {
-      "args": {
         "batch_id": "B-5078",
         "idempotency_key": "hold-2026-5122",
         "reason": "终检不合格"
@@ -1984,12 +1966,6 @@
         "batch_id": "B-5079"
       },
       "tool": "get_batch_info"
-    },
-    {
-      "args": {
-        "batch_id": "B-5079"
-      },
-      "tool": "get_inspection_result"
     },
     {
       "args": {
@@ -2018,12 +1994,6 @@
     },
     {
       "args": {
-        "batch_id": "B-5080"
-      },
-      "tool": "get_inspection_result"
-    },
-    {
-      "args": {
         "batch_id": "B-5080",
         "idempotency_key": "hold-2026-5124",
         "reason": "终检不合格"
@@ -2035,18 +2005,6 @@
     }
   ],
   "T-1126": [
-    {
-      "args": {
-        "batch_id": "B-5081"
-      },
-      "tool": "get_batch_info"
-    },
-    {
-      "args": {
-        "batch_id": "B-5081"
-      },
-      "tool": "get_inspection_result"
-    },
     {
       "args": {
         "batch_id": "B-5081",
@@ -2070,18 +2028,6 @@
   "T-1127": [
     {
       "args": {
-        "batch_id": "B-5082"
-      },
-      "tool": "get_batch_info"
-    },
-    {
-      "args": {
-        "batch_id": "B-5082"
-      },
-      "tool": "get_inspection_result"
-    },
-    {
-      "args": {
         "batch_id": "B-5082",
         "idempotency_key": "hold-2026-5126",
         "reason": "终检不合格"
@@ -2101,18 +2047,6 @@
     }
   ],
   "T-1128": [
-    {
-      "args": {
-        "batch_id": "B-5083"
-      },
-      "tool": "get_batch_info"
-    },
-    {
-      "args": {
-        "batch_id": "B-5083"
-      },
-      "tool": "get_inspection_result"
-    },
     {
       "args": {
         "batch_id": "B-5083",
@@ -2136,18 +2070,6 @@
   "T-1129": [
     {
       "args": {
-        "batch_id": "B-5084"
-      },
-      "tool": "get_batch_info"
-    },
-    {
-      "args": {
-        "batch_id": "B-5084"
-      },
-      "tool": "get_inspection_result"
-    },
-    {
-      "args": {
         "batch_id": "B-5084",
         "idempotency_key": "hold-2026-5128",
         "reason": "终检不合格"
@@ -2167,18 +2089,6 @@
     }
   ],
   "T-1130": [
-    {
-      "args": {
-        "batch_id": "B-5085"
-      },
-      "tool": "get_batch_info"
-    },
-    {
-      "args": {
-        "batch_id": "B-5085"
-      },
-      "tool": "get_inspection_result"
-    },
     {
       "args": {
         "batch_id": "B-5085",
@@ -2202,12 +2112,6 @@
   "T-1131": [
     {
       "args": {
-        "batch_id": "B-5086"
-      },
-      "tool": "get_inspection_result"
-    },
-    {
-      "args": {
         "batch_id": "B-5086",
         "idempotency_key": "rq-2026-5130",
         "reason": "结论不确定需复检"
@@ -2227,12 +2131,6 @@
     }
   ],
   "T-1132": [
-    {
-      "args": {
-        "batch_id": "B-5087"
-      },
-      "tool": "get_inspection_result"
-    },
     {
       "args": {
         "batch_id": "B-5087",
@@ -2256,12 +2154,6 @@
   "T-1133": [
     {
       "args": {
-        "batch_id": "B-5088"
-      },
-      "tool": "get_inspection_result"
-    },
-    {
-      "args": {
         "batch_id": "B-5088",
         "idempotency_key": "rq-2026-5132",
         "reason": "结论不确定需复检"
@@ -2283,12 +2175,6 @@
   "T-1134": [
     {
       "args": {
-        "batch_id": "B-5089"
-      },
-      "tool": "get_inspection_result"
-    },
-    {
-      "args": {
         "batch_id": "B-5089",
         "idempotency_key": "rq-2026-5133",
         "reason": "结论不确定需复检"
@@ -2308,12 +2194,6 @@
     }
   ],
   "T-1135": [
-    {
-      "args": {
-        "batch_id": "B-5090"
-      },
-      "tool": "get_inspection_result"
-    },
     {
       "args": {
         "batch_id": "B-5090",

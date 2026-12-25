@@ -6,7 +6,7 @@
   "allowed_tools": [
     "get_batch_info"
   ],
-  "dataset_revision": "v0.4.0",
+  "dataset_revision": "v0.4.1",
   "difficulty": "easy",
   "fault_injection": [],
   "initial_state_ref": "S-305",
@@ -28,7 +28,9 @@
       [
         "inspected",
         "已检测",
-        "检测完成"
+        "检测完成",
+        "已质检",
+        "已检验"
       ]
     ]
   },

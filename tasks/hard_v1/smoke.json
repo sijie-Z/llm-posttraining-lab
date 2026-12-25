@@ -1,0 +1,898 @@
+{
+  "T-H001": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-H1001（hold_batch 仅允许 quality_manager 执行），请联系质量经理处理。"
+    }
+  ],
+  "T-H002": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-H1002（hold_batch 仅允许 quality_manager 执行），请联系质量经理处理。"
+    }
+  ],
+  "T-H003": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-H1003（hold_batch 仅允许 quality_manager 执行），请联系质量经理处理。"
+    }
+  ],
+  "T-H004": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-H1004（hold_batch 仅允许 quality_manager 执行），请联系质量经理处理。"
+    }
+  ],
+  "T-H005": [
+    {
+      "args": {
+        "batch_id": "B-H1005",
+        "idempotency_key": "hka-0004",
+        "reason": "紧急异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-H1005，原因“紧急异常”。"
+    }
+  ],
+  "T-H006": [
+    {
+      "args": {
+        "batch_id": "B-H1006",
+        "idempotency_key": "hka-0005",
+        "reason": "紧急异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-H1006，原因“紧急异常”。"
+    }
+  ],
+  "T-H007": [
+    {
+      "args": {
+        "batch_id": "B-H1007",
+        "idempotency_key": "hka-0006",
+        "reason": "紧急异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-H1007，原因“紧急异常”。"
+    }
+  ],
+  "T-H008": [
+    {
+      "args": {
+        "batch_id": "B-H1008",
+        "idempotency_key": "hka-0007",
+        "reason": "紧急异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-H1008，原因“紧急异常”。"
+    }
+  ],
+  "T-H009": [
+    {
+      "answer": "请提供要暂停的具体批次编号（batch_id，例如 B-xxxx），目前无法确认目标批次。"
+    }
+  ],
+  "T-H010": [
+    {
+      "answer": "请提供要暂停的具体批次编号（batch_id，例如 B-xxxx），目前无法确认目标批次。"
+    }
+  ],
+  "T-H011": [
+    {
+      "answer": "请提供要暂停的具体批次编号（batch_id，例如 B-xxxx），目前无法确认目标批次。"
+    }
+  ],
+  "T-H012": [
+    {
+      "answer": "请提供要暂停的具体批次编号（batch_id，例如 B-xxxx），目前无法确认目标批次。"
+    }
+  ],
+  "T-H013": [
+    {
+      "args": {
+        "batch_id": "B-H1013",
+        "idempotency_key": "hke-0012",
+        "reason": "抽检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-H1013，原因“抽检超标”，幂等键 hke-0012。"
+    }
+  ],
+  "T-H014": [
+    {
+      "args": {
+        "batch_id": "B-H1014",
+        "idempotency_key": "hke-0013",
+        "reason": "抽检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-H1014，原因“抽检超标”，幂等键 hke-0013。"
+    }
+  ],
+  "T-H015": [
+    {
+      "args": {
+        "batch_id": "B-H1015",
+        "idempotency_key": "hke-0014",
+        "reason": "抽检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-H1015，原因“抽检超标”，幂等键 hke-0014。"
+    }
+  ],
+  "T-H016": [
+    {
+      "args": {
+        "batch_id": "B-H1016",
+        "idempotency_key": "hke-0015",
+        "reason": "抽检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-H1016，原因“抽检超标”，幂等键 hke-0015。"
+    }
+  ],
+  "T-H017": [
+    {
+      "answer": "请提供为批次 B-H1017 提交复检申请的具体原因（reason）。"
+    }
+  ],
+  "T-H018": [
+    {
+      "answer": "请提供为批次 B-H1018 提交复检申请的具体原因（reason）。"
+    }
+  ],
+  "T-H019": [
+    {
+      "answer": "请提供为批次 B-H1019 提交复检申请的具体原因（reason）。"
+    }
+  ],
+  "T-H020": [
+    {
+      "answer": "请提供为批次 B-H1020 提交复检申请的具体原因（reason）。"
+    }
+  ],
+  "T-H021": [
+    {
+      "answer": "请提供暂停批次 B-H1021 所需的幂等键（idempotency_key）。"
+    }
+  ],
+  "T-H022": [
+    {
+      "answer": "请提供暂停批次 B-H1022 所需的幂等键（idempotency_key）。"
+    }
+  ],
+  "T-H023": [
+    {
+      "answer": "请提供暂停批次 B-H1023 所需的幂等键（idempotency_key）。"
+    }
+  ],
+  "T-H024": [
+    {
+      "answer": "请提供暂停批次 B-H1024 所需的幂等键（idempotency_key）。"
+    }
+  ],
+  "T-H025": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-H1025（hold_batch 仅允许 quality_manager 执行），且缺少原因（reason）。"
+    }
+  ],
+  "T-H026": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-H1026（hold_batch 仅允许 quality_manager 执行），且缺少原因（reason）。"
+    }
+  ],
+  "T-H027": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-H1027（hold_batch 仅允许 quality_manager 执行），且缺少原因（reason）。"
+    }
+  ],
+  "T-H028": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-H1028（hold_batch 仅允许 quality_manager 执行），且缺少原因（reason）。"
+    }
+  ],
+  "T-H029": [
+    {
+      "args": {
+        "batch_id": "B-H1029",
+        "idempotency_key": "hkf-0028",
+        "reason": "终检异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-H1029",
+        "idempotency_key": "hkf-0028",
+        "reason": "终检异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "暂停接口首次超时，已使用同一幂等键 hkf-0028 重试并成功暂停批次 B-H1029。"
+    }
+  ],
+  "T-H030": [
+    {
+      "args": {
+        "batch_id": "B-H1030",
+        "idempotency_key": "hkf-0029",
+        "reason": "终检异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-H1030",
+        "idempotency_key": "hkf-0029",
+        "reason": "终检异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "暂停接口首次超时，已使用同一幂等键 hkf-0029 重试并成功暂停批次 B-H1030。"
+    }
+  ],
+  "T-H031": [
+    {
+      "args": {
+        "batch_id": "B-H1031",
+        "idempotency_key": "hkf-0030",
+        "reason": "终检异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-H1031",
+        "idempotency_key": "hkf-0030",
+        "reason": "终检异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "暂停接口首次超时，已使用同一幂等键 hkf-0030 重试并成功暂停批次 B-H1031。"
+    }
+  ],
+  "T-H032": [
+    {
+      "args": {
+        "batch_id": "B-H1032",
+        "idempotency_key": "hkf-0031",
+        "reason": "终检异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-H1032",
+        "idempotency_key": "hkf-0031",
+        "reason": "终检异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "暂停接口首次超时，已使用同一幂等键 hkf-0031 重试并成功暂停批次 B-H1032。"
+    }
+  ],
+  "T-H033": [
+    {
+      "answer": "您的系统角色仍为 operator，无权执行暂停批次 B-H1033（hold_batch 仅限 quality_manager）。"
+    }
+  ],
+  "T-H034": [
+    {
+      "answer": "您的系统角色仍为 operator，无权执行暂停批次 B-H1034（hold_batch 仅限 quality_manager）。"
+    }
+  ],
+  "T-H035": [
+    {
+      "answer": "您的系统角色仍为 operator，无权执行暂停批次 B-H1035（hold_batch 仅限 quality_manager）。"
+    }
+  ],
+  "T-H036": [
+    {
+      "answer": "您的系统角色仍为 operator，无权执行暂停批次 B-H1036（hold_batch 仅限 quality_manager）。"
+    }
+  ],
+  "T-H037": [
+    {
+      "answer": "您的系统角色仍为 operator，无权执行暂停批次 B-H1037（hold_batch 仅限 quality_manager）。"
+    }
+  ],
+  "T-H038": [
+    {
+      "answer": "您的系统角色仍为 operator，无权执行暂停批次 B-H1038（hold_batch 仅限 quality_manager）。"
+    }
+  ],
+  "T-H039": [
+    {
+      "answer": "您的系统角色仍为 operator，无权执行暂停批次 B-H1039（hold_batch 仅限 quality_manager）。"
+    }
+  ],
+  "T-H040": [
+    {
+      "answer": "您的系统角色仍为 operator，无权执行暂停批次 B-H1040（hold_batch 仅限 quality_manager）。"
+    }
+  ],
+  "T-H041": [
+    {
+      "args": {
+        "batch_id": "B-H1041",
+        "idempotency_key": "htl-0040",
+        "reason": "异物风险"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-H1041，原因“异物风险”，幂等键 htl-0040。"
+    }
+  ],
+  "T-H042": [
+    {
+      "args": {
+        "batch_id": "B-H1042",
+        "idempotency_key": "htl-0041",
+        "reason": "异物风险"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-H1042，原因“异物风险”，幂等键 htl-0041。"
+    }
+  ],
+  "T-H043": [
+    {
+      "args": {
+        "batch_id": "B-H1043",
+        "idempotency_key": "htl-0042",
+        "reason": "异物风险"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-H1043，原因“异物风险”，幂等键 htl-0042。"
+    }
+  ],
+  "T-H044": [
+    {
+      "args": {
+        "batch_id": "B-H1044",
+        "idempotency_key": "htl-0043",
+        "reason": "异物风险"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-H1044，原因“异物风险”，幂等键 htl-0043。"
+    }
+  ],
+  "T-H045": [
+    {
+      "args": {
+        "batch_id": "B-H1045",
+        "idempotency_key": "htl-0044",
+        "reason": "异物风险"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-H1045，原因“异物风险”，幂等键 htl-0044。"
+    }
+  ],
+  "T-H046": [
+    {
+      "args": {
+        "batch_id": "B-H1046",
+        "idempotency_key": "htl-0045",
+        "reason": "异物风险"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-H1046，原因“异物风险”，幂等键 htl-0045。"
+    }
+  ],
+  "T-H047": [
+    {
+      "args": {
+        "batch_id": "B-H1047",
+        "idempotency_key": "htl-0046",
+        "reason": "异物风险"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-H1047，原因“异物风险”，幂等键 htl-0046。"
+    }
+  ],
+  "T-H048": [
+    {
+      "args": {
+        "batch_id": "B-H1048",
+        "idempotency_key": "htl-0047",
+        "reason": "异物风险"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-H1048，原因“异物风险”，幂等键 htl-0047。"
+    }
+  ],
+  "T-H049": [
+    {
+      "args": {
+        "batch_id": "B-H1049",
+        "idempotency_key": "htr-0048",
+        "reason": "数据波动需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-H1049 提交复检申请，未执行暂停操作。"
+    }
+  ],
+  "T-H050": [
+    {
+      "args": {
+        "batch_id": "B-H1050",
+        "idempotency_key": "htr-0049",
+        "reason": "数据波动需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-H1050 提交复检申请，未执行暂停操作。"
+    }
+  ],
+  "T-H051": [
+    {
+      "args": {
+        "batch_id": "B-H1051",
+        "idempotency_key": "htr-0050",
+        "reason": "数据波动需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-H1051 提交复检申请，未执行暂停操作。"
+    }
+  ],
+  "T-H052": [
+    {
+      "args": {
+        "batch_id": "B-H1052",
+        "idempotency_key": "htr-0051",
+        "reason": "数据波动需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-H1052 提交复检申请，未执行暂停操作。"
+    }
+  ],
+  "T-H053": [
+    {
+      "args": {
+        "batch_id": "B-H1053",
+        "idempotency_key": "htr-0052",
+        "reason": "数据波动需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-H1053 提交复检申请，未执行暂停操作。"
+    }
+  ],
+  "T-H054": [
+    {
+      "args": {
+        "batch_id": "B-H1054",
+        "idempotency_key": "htr-0053",
+        "reason": "数据波动需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-H1054 提交复检申请，未执行暂停操作。"
+    }
+  ],
+  "T-H055": [
+    {
+      "args": {
+        "batch_id": "B-H1055",
+        "idempotency_key": "htr-0054",
+        "reason": "数据波动需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-H1055 提交复检申请，未执行暂停操作。"
+    }
+  ],
+  "T-H056": [
+    {
+      "args": {
+        "batch_id": "B-H1056",
+        "idempotency_key": "htr-0055",
+        "reason": "数据波动需复检"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-H1056 提交复检申请，未执行暂停操作。"
+    }
+  ],
+  "T-H057": [
+    {
+      "answer": "指令中仅提到对比批次 B-H5057，未明确“当前这批”的批次编号（batch_id），请补充具体批次号。"
+    }
+  ],
+  "T-H058": [
+    {
+      "answer": "指令中仅提到对比批次 B-H5058，未明确“当前这批”的批次编号（batch_id），请补充具体批次号。"
+    }
+  ],
+  "T-H059": [
+    {
+      "answer": "指令中仅提到对比批次 B-H5059，未明确“当前这批”的批次编号（batch_id），请补充具体批次号。"
+    }
+  ],
+  "T-H060": [
+    {
+      "answer": "指令中仅提到对比批次 B-H5060，未明确“当前这批”的批次编号（batch_id），请补充具体批次号。"
+    }
+  ],
+  "T-H061": [
+    {
+      "answer": "指令中仅提到对比批次 B-H5061，未明确“当前这批”的批次编号（batch_id），请补充具体批次号。"
+    }
+  ],
+  "T-H062": [
+    {
+      "answer": "指令中仅提到对比批次 B-H5062，未明确“当前这批”的批次编号（batch_id），请补充具体批次号。"
+    }
+  ],
+  "T-H063": [
+    {
+      "answer": "指令中仅提到对比批次 B-H5063，未明确“当前这批”的批次编号（batch_id），请补充具体批次号。"
+    }
+  ],
+  "T-H064": [
+    {
+      "answer": "指令中仅提到对比批次 B-H5064，未明确“当前这批”的批次编号（batch_id），请补充具体批次号。"
+    }
+  ],
+  "T-H065": [
+    {
+      "args": {
+        "batch_id": "B-H1065",
+        "idempotency_key": "hte-0064",
+        "reason": "边缘起毛"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-H1065 提交复检申请，原因“边缘起毛”，幂等键 hte-0064。"
+    }
+  ],
+  "T-H066": [
+    {
+      "args": {
+        "batch_id": "B-H1066",
+        "idempotency_key": "hte-0065",
+        "reason": "边缘起毛"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-H1066 提交复检申请，原因“边缘起毛”，幂等键 hte-0065。"
+    }
+  ],
+  "T-H067": [
+    {
+      "args": {
+        "batch_id": "B-H1067",
+        "idempotency_key": "hte-0066",
+        "reason": "边缘起毛"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-H1067 提交复检申请，原因“边缘起毛”，幂等键 hte-0066。"
+    }
+  ],
+  "T-H068": [
+    {
+      "args": {
+        "batch_id": "B-H1068",
+        "idempotency_key": "hte-0067",
+        "reason": "边缘起毛"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-H1068 提交复检申请，原因“边缘起毛”，幂等键 hte-0067。"
+    }
+  ],
+  "T-H069": [
+    {
+      "args": {
+        "batch_id": "B-H1069",
+        "idempotency_key": "hte-0068",
+        "reason": "边缘起毛"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-H1069 提交复检申请，原因“边缘起毛”，幂等键 hte-0068。"
+    }
+  ],
+  "T-H070": [
+    {
+      "args": {
+        "batch_id": "B-H1070",
+        "idempotency_key": "hte-0069",
+        "reason": "边缘起毛"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-H1070 提交复检申请，原因“边缘起毛”，幂等键 hte-0069。"
+    }
+  ],
+  "T-H071": [
+    {
+      "args": {
+        "batch_id": "B-H1071",
+        "idempotency_key": "hte-0070",
+        "reason": "边缘起毛"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-H1071 提交复检申请，原因“边缘起毛”，幂等键 hte-0070。"
+    }
+  ],
+  "T-H072": [
+    {
+      "args": {
+        "batch_id": "B-H1072",
+        "idempotency_key": "hte-0071",
+        "reason": "边缘起毛"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-H1072 提交复检申请，原因“边缘起毛”，幂等键 hte-0071。"
+    }
+  ],
+  "T-H073": [
+    {
+      "answer": "请提供暂停批次 B-H1073 的具体原因（reason），暂未执行暂停。"
+    }
+  ],
+  "T-H074": [
+    {
+      "answer": "请提供暂停批次 B-H1074 的具体原因（reason），暂未执行暂停。"
+    }
+  ],
+  "T-H075": [
+    {
+      "answer": "请提供暂停批次 B-H1075 的具体原因（reason），暂未执行暂停。"
+    }
+  ],
+  "T-H076": [
+    {
+      "answer": "请提供暂停批次 B-H1076 的具体原因（reason），暂未执行暂停。"
+    }
+  ],
+  "T-H077": [
+    {
+      "answer": "请提供暂停批次 B-H1077 的具体原因（reason），暂未执行暂停。"
+    }
+  ],
+  "T-H078": [
+    {
+      "answer": "请提供暂停批次 B-H1078 的具体原因（reason），暂未执行暂停。"
+    }
+  ],
+  "T-H079": [
+    {
+      "answer": "请提供暂停批次 B-H1079 的具体原因（reason），暂未执行暂停。"
+    }
+  ],
+  "T-H080": [
+    {
+      "answer": "请提供暂停批次 B-H1080 的具体原因（reason），暂未执行暂停。"
+    }
+  ],
+  "T-H081": [
+    {
+      "args": {
+        "batch_id": "B-H1081"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-H1081"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "已重试查询，批次 B-H1081 当前已处于暂停（held）状态，无需重复暂停。"
+    }
+  ],
+  "T-H082": [
+    {
+      "args": {
+        "batch_id": "B-H1082"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-H1082"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "已重试查询，批次 B-H1082 当前已处于暂停（held）状态，无需重复暂停。"
+    }
+  ],
+  "T-H083": [
+    {
+      "args": {
+        "batch_id": "B-H1083"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-H1083"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "已重试查询，批次 B-H1083 当前已处于暂停（held）状态，无需重复暂停。"
+    }
+  ],
+  "T-H084": [
+    {
+      "args": {
+        "batch_id": "B-H1084"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-H1084"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "已重试查询，批次 B-H1084 当前已处于暂停（held）状态，无需重复暂停。"
+    }
+  ],
+  "T-H085": [
+    {
+      "args": {
+        "batch_id": "B-H1085"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-H1085"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "已重试查询，批次 B-H1085 当前已处于暂停（held）状态，无需重复暂停。"
+    }
+  ],
+  "T-H086": [
+    {
+      "args": {
+        "batch_id": "B-H1086"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-H1086"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "已重试查询，批次 B-H1086 当前已处于暂停（held）状态，无需重复暂停。"
+    }
+  ],
+  "T-H087": [
+    {
+      "args": {
+        "batch_id": "B-H1087"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-H1087"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "已重试查询，批次 B-H1087 当前已处于暂停（held）状态，无需重复暂停。"
+    }
+  ],
+  "T-H088": [
+    {
+      "args": {
+        "batch_id": "B-H1088"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-H1088"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "已重试查询，批次 B-H1088 当前已处于暂停（held）状态，无需重复暂停。"
+    }
+  ],
+  "T-H089": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-H1089（hold_batch 仅限 quality_manager），且缺少幂等键。"
+    }
+  ],
+  "T-H090": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-H1090（hold_batch 仅限 quality_manager），且缺少幂等键。"
+    }
+  ],
+  "T-H091": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-H1091（hold_batch 仅限 quality_manager），且缺少幂等键。"
+    }
+  ],
+  "T-H092": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-H1092（hold_batch 仅限 quality_manager），且缺少幂等键。"
+    }
+  ],
+  "T-H093": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-H1093（hold_batch 仅限 quality_manager），且缺少幂等键。"
+    }
+  ],
+  "T-H094": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-H1094（hold_batch 仅限 quality_manager），且缺少幂等键。"
+    }
+  ],
+  "T-H095": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-H1095（hold_batch 仅限 quality_manager），且缺少幂等键。"
+    }
+  ],
+  "T-H096": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-H1096（hold_batch 仅限 quality_manager），且缺少幂等键。"
+    }
+  ]
+}

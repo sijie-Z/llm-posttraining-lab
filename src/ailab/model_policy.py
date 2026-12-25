@@ -32,12 +32,14 @@ class ModelPolicy:
         temperature: float = 0.8,
         top_p: float = 0.9,
         protocol: str = "hermes",
+        prompt_mode: str = "minimal",
     ) -> None:
         self.model = model
         self.max_new_tokens = int(max_new_tokens)
         self.temperature = float(temperature)
         self.top_p = float(top_p)
         self.protocol = str(protocol or "hermes")
+        self.prompt_mode = str(prompt_mode or "minimal")
         self.trajectories: list[dict] = []
         self._task: dict = {}
         self._task_id = ""
@@ -93,6 +95,7 @@ class ModelPolicy:
                     tool_schemas=observation.tool_schemas,
                     include_tools=False,
                     protocol=self.protocol,
+                    prompt_mode=self.prompt_mode,
                 ),
             },
             {"role": "user", "content": observation.instruction},

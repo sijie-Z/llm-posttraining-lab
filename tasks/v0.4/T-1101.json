@@ -9,7 +9,7 @@
     "hold_batch",
     "create_reinspection"
   ],
-  "dataset_revision": "v0.4.0",
+  "dataset_revision": "v0.4.1",
   "difficulty": "medium",
   "fault_injection": [],
   "initial_state_ref": "S-401",

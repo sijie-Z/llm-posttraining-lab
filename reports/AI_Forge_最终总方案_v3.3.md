@@ -6,6 +6,8 @@
 > **v3.3-r2（2026-12-12）**：按第二轮 GPT 评审修补 P0/P1：tool_call id、逐层模块审计、Gate B 全量扫描/扩抽算法、Trainer 程序化门禁、Trace Validator/Gate Policy Engine、预注册统计终点、协议回放/断点恢复测试、三层预算。详见附录 E。
 >
 > **v3.3-r3（2026-12-25 架构落地同步）**：完成 A1–A4 + B1–B5 全部本地代码改造，统一 `chat_protocol.py`（`model_profile` 显式透传 `enable_thinking` / `Qwen3.8` `reasoning_effort ∈ {low,medium,xhigh}` 校验 / ChatML `offset_mapping` 精确 mask + 空 `<think>` 排除）与 `model_loader.py`（`AutoModelForImageTextToText` + Vision Encoder 冻结与正则隔离），Trainer 改接 HF `Trainer` 后端，实测 60 条 train 参考轨迹在真实 `Qwen/Qwen3.5-9B` tokenizer 上 60/60 回放通过（token p50=950 / p95=1429 / >1024 占 25%）。详见 `reports/实现进度_2026-12-25.md`。
+>
+> **v3.4（2026-12-26 首次 A100-80GB 实测与实验设计升级）**：已完成 9B 模块审计、PST QLoRA 训练（峰值显存 `21.15 GB`）、重载回归与 `dev` 40 题基线；纠偏 **`Qwen/Qwen3.5-9B` 已是官方后训练版本（非 `-Base`）**；修复 `v0.4` 两个 Gate A Rubric Bug 升版 **`v0.4.1`**；新增独立 `tasks/hard_v1/`（`hard_dev` 32 + 封存 `hard_test` 64，含镜像对照样本）、Verifier Oracle 测试套件、`--prompt-mode {minimal,strong,fewshot}`、`--enable-thinking` 及 6 项安全/澄清细分指标。详见 `reports/实验方案与进展_v3.4_2026-12-26.md`。
 
 ## v3.3 修订摘要（相对 v3.2）
 

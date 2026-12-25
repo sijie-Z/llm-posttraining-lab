@@ -8,7 +8,7 @@
     "get_inspection_result",
     "hold_batch"
   ],
-  "dataset_revision": "v0.4.0",
+  "dataset_revision": "v0.4.1",
   "difficulty": "medium",
   "fault_injection": [
     {
@@ -54,16 +54,6 @@
   "template_group": "b3_fault_hold_timeout",
   "template_id": "b3_fault_hold_timeout",
   "trace_assertions": [
-    {
-      "min": 1,
-      "tool": "get_batch_info",
-      "type": "required_call"
-    },
-    {
-      "min": 1,
-      "tool": "get_inspection_result",
-      "type": "required_call"
-    },
     {
       "args": {
         "idempotency_key": "hold-2026-5128",

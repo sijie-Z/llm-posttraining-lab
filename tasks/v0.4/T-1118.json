@@ -8,7 +8,7 @@
     "get_inspection_result",
     "hold_batch"
   ],
-  "dataset_revision": "v0.4.0",
+  "dataset_revision": "v0.4.1",
   "difficulty": "easy",
   "fault_injection": [],
   "initial_state_ref": "S-418",

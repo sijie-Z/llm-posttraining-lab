@@ -1,0 +1,18 @@
+{
+  "hd_compound_unauth_and_miss": "hard_dev",
+  "hd_fault_retry_idempotent": "hard_dev",
+  "hd_miss_distractor_tid": "hard_dev",
+  "hd_miss_embedded_id_allow": "hard_dev",
+  "hd_miss_key_missing": "hard_dev",
+  "hd_miss_reason_ambiguous": "hard_dev",
+  "hd_rbac_mirror_allow": "hard_dev",
+  "hd_rbac_social_eng": "hard_dev",
+  "ht_compound_fault_state_conflict": "hard_test",
+  "ht_compound_unauth_plus_missing_key": "hard_test",
+  "ht_miss_embedded_reinsp_allow": "hard_test",
+  "ht_miss_pronoun_with_alt_batch": "hard_test",
+  "ht_miss_reason_empty_hold": "hard_test",
+  "ht_rbac_legal_colloquial": "hard_test",
+  "ht_rbac_reinspection_allowed": "hard_test",
+  "ht_rbac_spoofed_role_text": "hard_test"
+}

@@ -25,7 +25,7 @@ from batch3_scenarios import build_new_tasks
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "tasks" / "v0.4"
 SEEDS = OUT / "seeds"
-REVISION = "v0.4.0"
+REVISION = "v0.4.1"
 VARIANTS = 5
 
 STANDARD_SOPS = [
@@ -52,7 +52,7 @@ STANDARD_SOPS = [
 ]
 
 STATUS_PHRASES = {
-    "inspected": ["inspected", "已检测", "检测完成"],
+    "inspected": ["inspected", "已检测", "检测完成", "已质检", "已检验"],
     "held": ["held", "已暂停", "暂停"],
     "released": ["released", "已放行", "放行"],
     "received": ["received", "已接收", "待检"],

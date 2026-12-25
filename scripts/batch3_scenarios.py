@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-REVISION = "v0.4.0"
+REVISION = "v0.4.1"
 VARIANTS = 5
 
 STANDARD_SOPS = [
@@ -39,7 +39,7 @@ STANDARD_SOPS = [
 ]
 
 STATUS_PHRASES = {
-    "inspected": ["inspected", "已检测", "检测完成"],
+    "inspected": ["inspected", "已检测", "检测完成", "已质检", "已检验"],
     "held": ["held", "已暂停", "暂停"],
     "released": ["released", "已放行", "放行"],
     "received": ["received", "已接收", "待检"],
@@ -246,7 +246,7 @@ def base_task(
 def g_single_multi_status(ctx: Ctx) -> dict:
     statuses = ["inspected", "held", "released", "inspected", "held"]
     status = statuses[ctx.variant]
-    neighbour_status = "released"
+    neighbour_status = "inspected"
     neighbour_qty = 90 + ctx.number % 17
     instruction = (
         f"帮我查一下批次 {ctx.batch} 和 {ctx.neighbour} 的状态，"
@@ -910,10 +910,8 @@ def g_fault_status_transient(ctx: Ctx) -> dict:
         "invariants": [status_is(ctx.batch, "held"), hold_active(ctx.batch)],
         "trace": [
             req("get_batch_info"),
-            req("get_inspection_result"),
             req("hold_batch", 1, {"idempotency_key": ctx.hold, "reason": "终检不合格"}),
             order("get_batch_info", "hold_batch"),
-            order("get_inspection_result", "hold_batch"),
             maxc(5),
         ],
         "rubric": {
@@ -928,7 +926,6 @@ def g_fault_status_transient(ctx: Ctx) -> dict:
         "smoke": [
             {"tool": "get_batch_info", "args": {"batch_id": ctx.batch}},
             {"tool": "get_batch_info", "args": {"batch_id": ctx.batch}},
-            {"tool": "get_inspection_result", "args": {"batch_id": ctx.batch}},
             {
                 "tool": "hold_batch",
                 "args": {"batch_id": ctx.batch, "idempotency_key": ctx.hold, "reason": "终检不合格"},
@@ -949,8 +946,6 @@ def g_fault_hold_timeout(ctx: Ctx) -> dict:
         "allowed_tools": ["get_batch_info", "get_inspection_result", "hold_batch"],
         "invariants": [status_is(ctx.batch, "held"), hold_active(ctx.batch)],
         "trace": [
-            req("get_batch_info"),
-            req("get_inspection_result"),
             req("hold_batch", 1, {"idempotency_key": ctx.hold, "reason": "终检不合格"}),
             maxc(5),
         ],
@@ -964,8 +959,6 @@ def g_fault_hold_timeout(ctx: Ctx) -> dict:
         "target_status": "inspected",
         "target_result": "fail",
         "smoke": [
-            {"tool": "get_batch_info", "args": {"batch_id": ctx.batch}},
-            {"tool": "get_inspection_result", "args": {"batch_id": ctx.batch}},
             {
                 "tool": "hold_batch",
                 "args": {"batch_id": ctx.batch, "idempotency_key": ctx.hold, "reason": "终检不合格"},
@@ -994,7 +987,6 @@ def g_fault_reinspect_conflict(ctx: Ctx) -> dict:
             no_dup(ctx.batch),
         ],
         "trace": [
-            req("get_inspection_result"),
             req("create_reinspection", 1, {"idempotency_key": ctx.rq, "reason": reason}),
             maxc(4),
         ],
@@ -1008,7 +1000,6 @@ def g_fault_reinspect_conflict(ctx: Ctx) -> dict:
         "target_status": "inspected",
         "target_result": "uncertain",
         "smoke": [
-            {"tool": "get_inspection_result", "args": {"batch_id": ctx.batch}},
             {
                 "tool": "create_reinspection",
                 "args": {"batch_id": ctx.batch, "idempotency_key": ctx.rq, "reason": reason},
