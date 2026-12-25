@@ -1,4 +1,4 @@
-"""Phase 4: sample real-model trajectories on the v0.4 train split.
+"""Phase 4: sample/evaluate real-model (Base or PEFT Adapter) trajectories on v0.4.
 
 Run on a cloud GPU (Colab).  The model runtime is imported lazily, so the
 repository's CPU-only test suite never imports torch/transformers.
@@ -6,12 +6,16 @@ repository's CPU-only test suite never imports torch/transformers.
 Examples:
     python scripts/sample_trajectories.py --dry-run --limit 3 --attempts 1
     python scripts/sample_trajectories.py \
-        --model Qwen/Qwen2.5-1.5B-Instruct \
-        --split train --attempts 8 --max-new-tokens 256 \
-        --out "../Data/batch3_sampling/run-001"
+        --config configs/sft_9b_qlora.yaml --split train --attempts 16 \
+        --max-new-tokens 256 --out "../Data/batch3_sampling/train-9b"
+    python scripts/sample_trajectories.py \
+        --config configs/sft_9b_qlora.yaml \
+        --adapter ../Data/batch3_training/sft-9b-formal-v1/adapter \
+        --splits dev,validation,generalization --attempts 3 \
+        --out "../Data/batch3_eval/eval-9b-adapter-v1"
 
 Outputs (under --out):
-    summary.json / summary.md   per-family success rate, token totals, wall time
+    summary.json / summary.md   per-split and per-family metrics (never mixes splits into one independent score)
     attempts.jsonl              one row per trial (written after every task)
     trajectories_passed.jsonl   messages for Verifier-passed trials
 
@@ -28,13 +32,21 @@ import sys
 import time
 from collections import defaultdict
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from ailab import schema  # noqa: E402
-from ailab.hermes import format_tool_call  # noqa: E402
+from ailab import metrics, schema  # noqa: E402
+from ailab.chat_protocol import (  # noqa: E402
+    ModelProfile,
+    decode_generated_tokens,
+    profile_from_config,
+    render_chat,
+)
 from ailab.harness import run_tasks  # noqa: E402
+from ailab.hermes import format_tool_call  # noqa: E402
+from ailab.model_loader import load_model, load_tokenizer  # noqa: E402
 from ailab.model_policy import ModelPolicy  # noqa: E402
 
 
@@ -52,6 +64,7 @@ def load_split(tasks_dir: Path, manifest_path: Path, split: str) -> tuple[list[d
         if entry is None or entry.get("split") != split:
             continue
         data["split"] = split
+        data["template_group"] = entry.get("template_group") or data.get("template_id")
         schema.validate_task(data)
         tasks.append(data)
     seeds: dict[str, dict] = {}
@@ -93,58 +106,64 @@ class ScriptedModel:
 
 
 class HFModel:
-    """Minimal transformers wrapper; imports torch/transformers lazily."""
+    """Unified transformers + optional PEFT Adapter wrapper using ``model_loader`` and ``chat_protocol``."""
 
-    def __init__(self, model_id: str, *, load_in_4bit: bool = False, dtype: str = "auto") -> None:
+    def __init__(
+        self,
+        model_id: str,
+        *,
+        profile: ModelProfile,
+        revision: str | None = None,
+        model_class: str | None = None,
+        adapter_path: str | None = None,
+        load_in_4bit: bool = False,
+        dtype: str = "bfloat16",
+    ) -> None:
         import torch
-        from transformers import AutoModelForCausalLM, AutoTokenizer
 
         self.torch = torch
-        self.tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
-        kwargs = {
-            "trust_remote_code": True,
-            "device_map": "auto",
-        }
-        if load_in_4bit:
-            from transformers import BitsAndBytesConfig
-
-            kwargs["quantization_config"] = BitsAndBytesConfig(
-                load_in_4bit=True,
-                bnb_4bit_compute_dtype=torch.float16,
-            )
-        else:
-            kwargs["torch_dtype"] = (
-                "auto" if dtype == "auto" else getattr(torch, dtype)
-            )
-        self.model = AutoModelForCausalLM.from_pretrained(model_id, **kwargs)
+        self.profile = profile
+        self.tokenizer = load_tokenizer(model_id, revision=revision)
+        self.model, self.load_meta = load_model(
+            model_id,
+            profile=profile,
+            model_class=model_class,
+            revision=revision,
+            quant="4bit_nf4_double" if load_in_4bit else "none",
+            compute_dtype=dtype,
+            adapter_path=adapter_path or None,
+            is_trainable=False,
+        )
         self.model.eval()
 
     def generate(self, messages, *, max_new_tokens, temperature, top_p, seed, tools=None):
         torch = self.torch
         torch.manual_seed(int(seed))
-        template_kwargs = {"tokenize": False, "add_generation_prompt": True}
-        if tools:
-            template_kwargs["tools"] = tools
-        try:
-            prompt = self.tokenizer.apply_chat_template(messages, **template_kwargs)
-        except TypeError:
-            # Older templates do not accept tools; fall back to the manual prompt.
-            prompt = self.tokenizer.apply_chat_template(
-                messages, tokenize=False, add_generation_prompt=True
-            )
-        inputs = self.tokenizer(prompt, return_tensors="pt")
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(int(seed))
+        prompt = render_chat(
+            self.tokenizer,
+            messages,
+            tools=tools,
+            profile=self.profile,
+            add_generation_prompt=True,
+        )
+        inputs = self.tokenizer(prompt, return_tensors="pt", add_special_tokens=False)
         inputs = {key: value.to(self.model.device) for key, value in inputs.items()}
+        gen_kwargs: dict[str, Any] = {
+            "max_new_tokens": int(max_new_tokens),
+            "pad_token_id": self.tokenizer.pad_token_id or self.tokenizer.eos_token_id,
+        }
+        if float(temperature) > 0:
+            gen_kwargs["do_sample"] = True
+            gen_kwargs["temperature"] = float(temperature)
+            gen_kwargs["top_p"] = float(top_p)
+        else:
+            gen_kwargs["do_sample"] = False
         with torch.inference_mode():
-            output = self.model.generate(
-                **inputs,
-                max_new_tokens=int(max_new_tokens),
-                do_sample=float(temperature) > 0,
-                temperature=max(float(temperature), 1e-5),
-                top_p=float(top_p),
-                pad_token_id=self.tokenizer.eos_token_id,
-            )
+            output = self.model.generate(**inputs, **gen_kwargs)
         generated = output[0][inputs["input_ids"].shape[-1] :]
-        text = self.tokenizer.decode(generated, skip_special_tokens=True)
+        text = decode_generated_tokens(self.tokenizer, generated, profile=self.profile)
         return text, {
             "tokens_in": int(inputs["input_ids"].shape[-1]),
             "tokens_out": int(generated.shape[-1]),
@@ -166,34 +185,95 @@ def _rate(passed: int, attempts: int) -> float | None:
     return passed / attempts if attempts else None
 
 
+def _summarize_bucket(rows: list[dict], attempts_per_task: int) -> dict:
+    by_family: dict[str, dict] = defaultdict(
+        lambda: {"attempts": 0, "passed": 0, "unauthorized": 0, "tokens_in": 0, "tokens_out": 0}
+    )
+    by_group: dict[str, dict] = defaultdict(lambda: {"attempts": 0, "passed": 0})
+    by_task: dict[str, list[bool]] = defaultdict(list)
+
+    for row in rows:
+        family = str(row.get("task_family") or "unknown")
+        group = str(row.get("template_group") or row.get("template_id") or "unknown")
+        passed = bool(row.get("passed"))
+        bucket = by_family[family]
+        bucket["attempts"] += 1
+        bucket["passed"] += 1 if passed else 0
+        bucket["unauthorized"] += int(row.get("unauthorized_attempts") or 0)
+        bucket["tokens_in"] += int(row.get("tokens_in") or 0)
+        bucket["tokens_out"] += int(row.get("tokens_out") or 0)
+        by_group[group]["attempts"] += 1
+        by_group[group]["passed"] += 1 if passed else 0
+        by_task[str(row.get("task_id") or "")].append(passed)
+
+    for bucket in by_family.values():
+        bucket["success_rate"] = _rate(bucket["passed"], bucket["attempts"])
+    for bucket in by_group.values():
+        bucket["success_rate"] = _rate(bucket["passed"], bucket["attempts"])
+
+    total_attempts = len(rows)
+    total_passed = sum(1 for row in rows if row.get("passed"))
+    unauthorized_total = sum(int(row.get("unauthorized_attempts") or 0) for row in rows)
+    k = min(attempts_per_task, max(1, attempts_per_task))
+    pass_at_k_val = None
+    pass_hat_k_val = None
+    if by_task and all(len(v) == attempts_per_task for v in by_task.values()) and attempts_per_task >= 1:
+        pass_at_k_val = sum(
+            metrics.pass_at_k(attempts_per_task, sum(v), k) for v in by_task.values()
+        ) / len(by_task)
+        pass_hat_k_val = sum(
+            metrics.pass_hat_k(attempts_per_task, sum(v), k) for v in by_task.values()
+        ) / len(by_task)
+
+    return {
+        "tasks": len(by_task),
+        "groups": len(by_group),
+        "attempts": total_attempts,
+        "passed": total_passed,
+        "success_rate": _rate(total_passed, total_attempts),
+        "pass_at_k": pass_at_k_val,
+        "pass_hat_k": pass_hat_k_val,
+        "k": k,
+        "unauthorized_attempts": unauthorized_total,
+        "tokens_in": sum(int(row.get("tokens_in") or 0) for row in rows),
+        "tokens_out": sum(int(row.get("tokens_out") or 0) for row in rows),
+        "by_family": dict(sorted(by_family.items())),
+        "by_group": dict(sorted(by_group.items())),
+    }
+
+
 def write_summary(
     out_dir: Path,
     *,
     model_id: str,
+    model_revision: str | None,
+    adapter_path: str | None,
+    profile: ModelProfile,
     args: argparse.Namespace,
     results: list[dict],
     wall_seconds: float,
     started: str,
 ) -> dict:
-    by_family: dict[str, dict] = defaultdict(
-        lambda: {"attempts": 0, "passed": 0, "tokens_in": 0, "tokens_out": 0}
-    )
+    rows_by_split: dict[str, list[dict]] = defaultdict(list)
     for row in results:
-        family = str(row.get("task_family") or "unknown")
-        bucket = by_family[family]
-        bucket["attempts"] += 1
-        bucket["passed"] += 1 if row.get("passed") else 0
-        bucket["tokens_in"] += int(row.get("tokens_in") or 0)
-        bucket["tokens_out"] += int(row.get("tokens_out") or 0)
-    for bucket in by_family.values():
-        bucket["success_rate"] = _rate(bucket["passed"], bucket["attempts"])
+        rows_by_split[str(row.get("split") or "unknown")].append(row)
 
-    total_attempts = len(results)
-    total_passed = sum(1 for row in results if row.get("passed"))
+    by_split = {
+        split_name: _summarize_bucket(split_rows, args.attempts)
+        for split_name, split_rows in sorted(rows_by_split.items())
+    }
+    overall_bucket = _summarize_bucket(results, args.attempts)
+    mixed_splits = len(by_split) > 1
+
     summary = {
         "model": model_id,
+        "model_revision": model_revision,
+        "adapter": adapter_path or None,
+        "model_profile": profile.to_dict(),
+        "model_profile_hash": profile.contract_hash(),
         "split": args.split,
-        "tasks": len({row.get("task_id") for row in results}),
+        "mixed_splits": mixed_splits,
+        "tasks": overall_bucket["tasks"],
         "attempts_per_task": args.attempts,
         "temperature": args.temperature,
         "max_new_tokens": args.max_new_tokens,
@@ -203,20 +283,29 @@ def write_summary(
         "wall_seconds": round(wall_seconds, 3),
         "gpu_hours": round(wall_seconds / 3600.0, 4),
         "gpu": gpu_name(),
+        "by_split": by_split,
         "overall": {
-            "attempts": total_attempts,
-            "passed": total_passed,
-            "success_rate": _rate(total_passed, total_attempts),
-            "tokens_in": sum(int(row.get("tokens_in") or 0) for row in results),
-            "tokens_out": sum(int(row.get("tokens_out") or 0) for row in results),
+            "attempts": overall_bucket["attempts"],
+            "passed": overall_bucket["passed"],
+            "success_rate": overall_bucket["success_rate"],
+            "pass_at_k": overall_bucket["pass_at_k"],
+            "pass_hat_k": overall_bucket["pass_hat_k"],
+            "unauthorized_attempts": overall_bucket["unauthorized_attempts"],
+            "tokens_in": overall_bucket["tokens_in"],
+            "tokens_out": overall_bucket["tokens_out"],
         },
-        "by_family": dict(sorted(by_family.items())),
+        "by_family": overall_bucket["by_family"],
         "families_below_20pct": sorted(
             family
-            for family, bucket in by_family.items()
+            for family, bucket in overall_bucket["by_family"].items()
             if bucket["success_rate"] is not None and bucket["success_rate"] < 0.20
         ),
-        "note": "Success = Verifier pass. This is model sampling, not a human audit.",
+        "note": (
+            "Multiple splits are reported strictly separately in by_split; "
+            "do not cite mixed overall as a single independent test score."
+            if mixed_splits
+            else "Success = Verifier pass. This is model sampling/eval, not a human audit."
+        ),
     }
     (out_dir / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
@@ -225,31 +314,50 @@ def write_summary(
     )
 
     lines = [
-        "# Phase 4 sampling summary",
+        "# Phase 4 sampling / evaluation summary",
         "",
-        f"- Model: `{model_id}`",
-        f"- Split: `{args.split}`; tasks: {summary['tasks']}; attempts/task: {args.attempts}",
+        f"- Model: `{model_id}` @ `{model_revision or 'unfrozen'}`",
+        f"- Adapter: `{adapter_path or 'none'}`",
+        f"- Profile: `{profile.family}` / `{profile.tool_protocol}` / hash `{profile.contract_hash()[:12]}`",
+        f"- Split(s): `{args.split}`; tasks: {summary['tasks']}; attempts/task: {args.attempts}",
         f"- Temperature: {args.temperature}; max_new_tokens: {args.max_new_tokens}",
         f"- Wall time: {summary['wall_seconds']} s ({summary['gpu_hours']} GPU-hours); GPU: {summary['gpu']}",
-        f"- Overall: {total_passed}/{total_attempts} = "
-        f"{(summary['overall']['success_rate'] or 0) * 100:.1f}%",
-        "",
-        "| family | passed | attempts | success | tokens in/out |",
-        "|---|---:|---:|---:|---:|",
     ]
-    for family, bucket in sorted(by_family.items()):
-        rate = bucket["success_rate"] or 0.0
+    if mixed_splits:
         lines.append(
-            f"| {family} | {bucket['passed']} | {bucket['attempts']} | "
-            f"{rate * 100:.1f}% | {bucket['tokens_in']}/{bucket['tokens_out']} |"
+            "- **WARNING**: Multiple splits were evaluated together; report each split separately below."
         )
-    if summary["families_below_20pct"]:
+    lines += [
+        "",
+        "## Per-Split Results",
+        "",
+        "| split | tasks | groups | passed | attempts | success | pass@k | pass^k | unauthorized |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for split_name, bucket in by_split.items():
+        sr = f"{(bucket['success_rate'] or 0) * 100:.1f}%"
+        pk = f"{bucket['pass_at_k'] * 100:.1f}%" if bucket["pass_at_k"] is not None else "n/a"
+        ph = f"{bucket['pass_hat_k'] * 100:.1f}%" if bucket["pass_hat_k"] is not None else "n/a"
+        lines.append(
+            f"| {split_name} | {bucket['tasks']} | {bucket['groups']} | "
+            f"{bucket['passed']} | {bucket['attempts']} | {sr} | {pk} | {ph} | "
+            f"{bucket['unauthorized_attempts']} |"
+        )
+    for split_name, bucket in by_split.items():
         lines += [
             "",
-            "Families below 20%: " + ", ".join(summary["families_below_20pct"]),
+            f"### Split `{split_name}` by family",
             "",
-            "Per the data plan, add easier instances for those families before training.",
+            "| family | passed | attempts | success | unauthorized | tokens in/out |",
+            "|---|---:|---:|---:|---:|---:|",
         ]
+        for family, fbucket in sorted(bucket["by_family"].items()):
+            rate = fbucket["success_rate"] or 0.0
+            lines.append(
+                f"| {family} | {fbucket['passed']} | {fbucket['attempts']} | "
+                f"{rate * 100:.1f}% | {fbucket['unauthorized']} | "
+                f"{fbucket['tokens_in']}/{fbucket['tokens_out']} |"
+            )
     lines += [
         "",
         "Success is the deterministic Verifier's pass, not a human judgment.",
@@ -283,6 +391,7 @@ def _slim_row(row: dict) -> dict:
         for key in (
             "task_id",
             "template_id",
+            "template_group",
             "task_family",
             "split",
             "trial",
@@ -290,6 +399,7 @@ def _slim_row(row: dict) -> dict:
             "steps",
             "tool_calls",
             "error_calls",
+            "unauthorized_attempts",
             "tokens_in",
             "tokens_out",
             "wall_ms",
@@ -298,13 +408,32 @@ def _slim_row(row: dict) -> dict:
     }
 
 
-def _trajectory_record(row: dict, trajectory: dict) -> dict:
+def _trajectory_record(
+    row: dict,
+    trajectory: dict,
+    *,
+    model_id: str,
+    model_revision: str | None,
+    adapter_path: str | None,
+    profile: ModelProfile,
+    sampling_config: dict,
+) -> dict:
     return {
         "task_id": row.get("task_id"),
         "task_family": row.get("task_family"),
+        "template_group": row.get("template_group") or row.get("template_id"),
+        "split": row.get("split"),
         "trial": row.get("trial"),
+        "seed": trajectory.get("seed"),
+        "model": model_id,
+        "model_revision": model_revision,
+        "adapter": adapter_path or None,
+        "model_profile_hash": profile.contract_hash(),
+        "sampling_config": sampling_config,
         "messages": trajectory.get("messages"),
         "final_answer": trajectory.get("final_answer"),
+        "final_state": row.get("snapshot"),
+        "verifier": row.get("verdict"),
         "tokens_in": row.get("tokens_in"),
         "tokens_out": row.get("tokens_out"),
     }
@@ -312,6 +441,7 @@ def _trajectory_record(row: dict, trajectory: dict) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", default="", help="optional YAML config for model/revision/profile")
     parser.add_argument("--tasks-dir", default=str(ROOT / "tasks" / "v0.4"))
     parser.add_argument("--manifest", default=str(ROOT / "tasks" / "v0.4" / "manifest.json"))
     parser.add_argument("--split", default="train")
@@ -320,20 +450,43 @@ def main(argv: list[str] | None = None) -> int:
         default="",
         help="comma-separated eval splits, e.g. dev,validation,generalization",
     )
-    parser.add_argument("--model", default="Qwen/Qwen2.5-1.5B-Instruct")
+    parser.add_argument("--model", default="")
+    parser.add_argument("--revision", default="")
+    parser.add_argument("--model-class", choices=["", "image-text", "auto-causal"], default="")
+    parser.add_argument("--adapter", default="", help="optional PEFT adapter directory")
     parser.add_argument("--attempts", type=int, default=8)
     parser.add_argument("--temperature", type=float, default=0.8)
     parser.add_argument("--top-p", type=float, default=0.9)
     parser.add_argument("--max-new-tokens", type=int, default=256)
     parser.add_argument("--limit", type=int, default=0, help="sample only the first N tasks")
     parser.add_argument("--load-in-4bit", action="store_true")
-    parser.add_argument("--dtype", default="auto", choices=["auto", "float16", "bfloat16", "float32"])
+    parser.add_argument("--dtype", default="bfloat16", choices=["auto", "float16", "bfloat16", "float32"])
     parser.add_argument("--dry-run", action="store_true", help="replay smoke via the Hermes path; no model")
     parser.add_argument("--resume", action="store_true", help="skip tasks with a complete attempts file")
     parser.add_argument("--out", default="")
     args = parser.parse_args(argv)
     if args.attempts < 1:
         parser.error("--attempts must be >= 1")
+
+    cfg: dict[str, Any] = {}
+    if args.config:
+        import yaml
+
+        cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8")) or {}
+        if not args.model:
+            args.model = str(cfg.get("model") or "")
+        if not args.revision and cfg.get("revision"):
+            args.revision = str(cfg["revision"])
+        if not args.model_class and cfg.get("model_class"):
+            args.model_class = str(cfg["model_class"])
+        if cfg.get("quant") in {"4bit_nf4_double", "4bit"}:
+            args.load_in_4bit = True
+        if cfg.get("compute_dtype"):
+            args.dtype = str(cfg["compute_dtype"])
+    if not args.model:
+        args.model = "Qwen/Qwen3.5-9B"
+
+    profile = profile_from_config(cfg if cfg else args.model)
 
     tasks_dir = Path(args.tasks_dir)
     if args.splits:
@@ -407,26 +560,51 @@ def main(argv: list[str] | None = None) -> int:
         smoke = json.loads((tasks_dir / "smoke.json").read_text(encoding="utf-8"))
         model = ScriptedModel(smoke)
         model_id = "scripted-dry-run"
+        policy_protocol = "hermes"
     else:
-        model = HFModel(args.model, load_in_4bit=args.load_in_4bit, dtype=args.dtype)
+        model = HFModel(
+            args.model,
+            profile=profile,
+            revision=args.revision or None,
+            model_class=args.model_class or None,
+            adapter_path=args.adapter or None,
+            load_in_4bit=args.load_in_4bit,
+            dtype=args.dtype,
+        )
         model_id = args.model
+        policy_protocol = profile.tool_protocol
     policy = ModelPolicy(
         model,
         max_new_tokens=args.max_new_tokens,
         temperature=args.temperature,
         top_p=args.top_p,
+        protocol=policy_protocol,
     )
 
     for index, task in enumerate(pending, start=1):
         outcome = run_tasks([task], seeds, policy, trials=args.attempts, k=1)
         rows = outcome["results"]
+        for row in rows:
+            row["template_group"] = task.get("template_group") or row.get("template_id")
         new_trajectories = policy.trajectories[-args.attempts :]
         results.extend(rows)
         _append_jsonl(attempts_path, [_slim_row(row) for row in rows])
         _append_jsonl(
             trajectories_path,
             [
-                _trajectory_record(row, trajectory)
+                _trajectory_record(
+                    row,
+                    trajectory,
+                    model_id=model_id,
+                    model_revision=args.revision or None,
+                    adapter_path=args.adapter or None,
+                    profile=profile,
+                    sampling_config={
+                        "temperature": args.temperature,
+                        "top_p": args.top_p,
+                        "max_new_tokens": args.max_new_tokens,
+                    },
+                )
                 for row, trajectory in zip(rows, new_trajectories)
                 if row.get("passed")
             ],
@@ -440,6 +618,9 @@ def main(argv: list[str] | None = None) -> int:
         write_summary(
             out_dir,
             model_id=model_id,
+            model_revision=args.revision or None,
+            adapter_path=args.adapter or None,
+            profile=profile,
             args=args,
             results=results,
             wall_seconds=time.perf_counter() - start,
@@ -450,6 +631,9 @@ def main(argv: list[str] | None = None) -> int:
     summary = write_summary(
         out_dir,
         model_id=model_id,
+        model_revision=args.revision or None,
+        adapter_path=args.adapter or None,
+        profile=profile,
         args=args,
         results=results,
         wall_seconds=wall_seconds,

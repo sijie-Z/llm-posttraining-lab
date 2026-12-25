@@ -2,20 +2,24 @@
 
 The caller injects a ``model`` object with::
 
-    generate(messages, *, max_new_tokens, temperature, top_p, seed)
+    generate(messages, *, max_new_tokens, temperature, top_p, seed, tools=None)
         -> (text: str, usage: dict with tokens_in/tokens_out)
 
 This keeps the policy testable without torch/transformers.  The policy builds
-the Hermes prompt, adds tool-response history, parses one tool call per turn,
-and records a trajectory for SFT/inspection.
+the prompt according to the configured tool protocol (``qwen3_xml`` or
+``hermes``), keeps ``tool_calls[].function.arguments`` as a mapping so
+Qwen3.5/3.8 Jinja templates (``|items``) never crash, derives deterministic
+per-task ``(seed, trial_index, step)`` seeds for strict Base vs Adapter
+pairing, and records trajectories for SFT/inspection.
 """
 
 from __future__ import annotations
 
 import json
+from collections import defaultdict
 from typing import Any
 
-from .hermes import parse_tool_call, system_prompt
+from .hermes import parse_tool_call, strip_thinking, system_prompt
 from .interfaces import FinalAnswer, Observation, ToolCall
 
 
@@ -27,16 +31,19 @@ class ModelPolicy:
         max_new_tokens: int = 256,
         temperature: float = 0.8,
         top_p: float = 0.9,
+        protocol: str = "hermes",
     ) -> None:
         self.model = model
         self.max_new_tokens = int(max_new_tokens)
         self.temperature = float(temperature)
         self.top_p = float(top_p)
+        self.protocol = str(protocol or "hermes")
         self.trajectories: list[dict] = []
         self._task: dict = {}
         self._task_id = ""
         self._seed = 42
         self._trial_index = 0
+        self._per_task_trials: dict[str, int] = defaultdict(int)
         self._usage = {"tokens_in": 0, "tokens_out": 0}
         self._record: dict = {}
 
@@ -49,12 +56,16 @@ class ModelPolicy:
             return to_dict()
         raise TypeError(f"task must be a dict or expose to_dict(), got {type(task).__name__}")
 
-    def reset(self, task: Any, seed: int) -> None:
+    def reset(self, task: Any, seed: int, *, trial_index: int | None = None) -> None:
         self._task = self._task_dict(task)
         self._task_id = str(self._task.get("task_id", ""))
         self._seed = seed if isinstance(seed, int) and not isinstance(seed, bool) else 42
         self._usage = {"tokens_in": 0, "tokens_out": 0}
-        self._trial_index = len(self.trajectories)
+        if trial_index is not None:
+            self._trial_index = int(trial_index)
+        else:
+            self._trial_index = self._per_task_trials[self._task_id]
+        self._per_task_trials[self._task_id] = self._trial_index + 1
         self._record = {
             "task_id": self._task_id,
             "template_id": self._task.get("template_id"),
@@ -81,6 +92,7 @@ class ModelPolicy:
                     allowed_tools=list(observation.allowed_tools),
                     tool_schemas=observation.tool_schemas,
                     include_tools=False,
+                    protocol=self.protocol,
                 ),
             },
             {"role": "user", "content": observation.instruction},
@@ -100,10 +112,11 @@ class ModelPolicy:
                     "content": "",
                     "tool_calls": [
                         {
+                            "id": call_id,
                             "type": "function",
                             "function": {
                                 "name": tool,
-                                "arguments": json.dumps(args, ensure_ascii=False),
+                                "arguments": args,
                             },
                         }
                     ],
@@ -144,12 +157,13 @@ class ModelPolicy:
 
     def act(self, observation: Observation) -> ToolCall | FinalAnswer:
         messages = self._messages(observation)
+        step_seed = self._seed + 1000 * self._trial_index + observation.step
         text, usage = self.model.generate(
             messages,
             max_new_tokens=self.max_new_tokens,
             temperature=self.temperature,
             top_p=self.top_p,
-            seed=self._seed + 1000 * self._trial_index + observation.step,
+            seed=step_seed,
             tools=self._tool_specs(observation),
         )
         text = str(text or "")
@@ -165,7 +179,7 @@ class ModelPolicy:
             self._record["tool_calls"].append(call)
             return ToolCall(tool=call["name"], args=call["arguments"])
 
-        answer = text.strip() or "(empty answer)"
+        answer = strip_thinking(text) or "(empty answer)"
         self._record["final_answer"] = answer
         return FinalAnswer(answer)
 

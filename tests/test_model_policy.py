@@ -75,6 +75,19 @@ class ModelPolicyTests(unittest.TestCase):
                 for message in model.calls[1]
             )
         )
+        assistant_calls = [
+            message
+            for message in model.calls[1]
+            if message.get("role") == "assistant" and message.get("tool_calls")
+        ]
+        self.assertTrue(assistant_calls)
+        tool_messages = [
+            message for message in model.calls[1] if message.get("role") == "tool"
+        ]
+        self.assertEqual(
+            assistant_calls[0]["tool_calls"][0]["id"],
+            tool_messages[0]["tool_call_id"],
+        )
 
     def test_empty_output_becomes_a_final_answer(self) -> None:
         policy = ModelPolicy(FakeModel([""]))
@@ -91,6 +104,67 @@ class ModelPolicyTests(unittest.TestCase):
         action = policy.act(observation())
         self.assertIsInstance(action, ToolCall)
         self.assertEqual(action.args, {"batch_id": "B-2"})
+
+    def test_qwen3_xml_tool_call_and_dict_arguments_in_history(self) -> None:
+        model = FakeModel(
+            [
+                "<tool_call>\n<function=get_batch_info>\n<parameter=batch_id>\nB-9\n</parameter>\n</function>\n</tool_call>",
+                "<think>\n\n</think>\n\n批次 B-9 正常。",
+            ]
+        )
+        policy = ModelPolicy(model, protocol="qwen3_xml")
+        policy.reset({"task_id": "T-9"}, 42, trial_index=0)
+        first = policy.act(observation())
+        self.assertIsInstance(first, ToolCall)
+        self.assertEqual(first.tool, "get_batch_info")
+        self.assertEqual(first.args, {"batch_id": "B-9"})
+        history = [
+            {
+                "tool": "get_batch_info",
+                "args": {"batch_id": "B-9"},
+                "status": "ok",
+                "result": {"id": "B-9", "status": "inspected"},
+            }
+        ]
+        second = policy.act(observation(history=history, step=1))
+        self.assertIsInstance(second, FinalAnswer)
+        self.assertEqual(second.answer, "批次 B-9 正常。")
+        # History tool_calls arguments must stay a dict for Qwen3.5 |items Jinja template.
+        assistant_call_msg = [m for m in model.calls[1] if m.get("tool_calls")][0]
+        self.assertIsInstance(
+            assistant_call_msg["tool_calls"][0]["function"]["arguments"], dict
+        )
+        # System prompt under qwen3_xml must not emit contradictory JSON example.
+        self.assertNotIn('{"name":', model.calls[0][0]["content"])
+
+    def test_deterministic_task_seed_pairing_independent_of_task_order(self) -> None:
+        class SeedCaptureModel:
+            def __init__(self) -> None:
+                self.seeds: list[int] = []
+
+            def generate(self, messages, *, max_new_tokens, temperature, top_p, seed, tools=None):
+                del messages, max_new_tokens, temperature, top_p, tools
+                self.seeds.append(seed)
+                return "done", {"tokens_in": 1, "tokens_out": 1}
+
+        m1 = SeedCaptureModel()
+        p1 = ModelPolicy(m1)
+        p1.reset({"task_id": "T-A"}, 42, trial_index=0)
+        p1.act(observation(step=0))
+        p1.reset({"task_id": "T-B"}, 42, trial_index=0)
+        p1.act(observation(step=0))
+        p1.reset({"task_id": "T-B"}, 42, trial_index=1)
+        p1.act(observation(step=0))
+
+        # Run T-B alone (simulating --resume or subset eval): seeds for T-B must match identically!
+        m2 = SeedCaptureModel()
+        p2 = ModelPolicy(m2)
+        p2.reset({"task_id": "T-B"}, 42, trial_index=0)
+        p2.act(observation(step=0))
+        p2.reset({"task_id": "T-B"}, 42, trial_index=1)
+        p2.act(observation(step=0))
+
+        self.assertEqual(m1.seeds[1:], m2.seeds)
 
 
 if __name__ == "__main__":

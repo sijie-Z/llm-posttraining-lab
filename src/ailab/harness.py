@@ -105,7 +105,10 @@ def _run_trial(
         seed = task.get("seed", _DEFAULT_SEED)
         if isinstance(seed, bool) or not isinstance(seed, int):
             seed = _DEFAULT_SEED
-        policy.reset(task, seed)
+        try:
+            policy.reset(task, seed, trial_index=trial_index)
+        except TypeError:
+            policy.reset(task, seed)
 
         trace: list[TraceEntry] = []
         history: list[dict] = []
@@ -185,6 +188,7 @@ def _run_trial(
             "layers": verdict.get("layers"),
             "tokens_in": usage["tokens_in"],
             "tokens_out": usage["tokens_out"],
+            "snapshot": snapshot,
             "verdict": verdict,
         }
     finally:

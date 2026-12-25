@@ -465,3 +465,166 @@ def aggregate(
         "avg_tokens_out": _mean_of(tokens_out),
         "tokens_reported": tokens_reported,
     }
+
+
+# ---------------------------------------------------------------------------
+# Cluster-level statistics (template_group = independent unit)
+# ---------------------------------------------------------------------------
+
+
+def _group_lists(
+    groups: Any,
+    name: str,
+) -> tuple[list[str], list[list[float]]]:
+    if isinstance(groups, dict):
+        keys = sorted(groups)
+        lists: list[list[float]] = []
+        for key in keys:
+            values = list(groups[key])
+            if not values:
+                raise ValueError(f"{name}[{key!r}] must not be empty")
+            for value in values:
+                if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+                    raise ValueError(f"{name}[{key!r}] contains non-finite value {value!r}")
+            lists.append([float(value) for value in values])
+        if not lists:
+            raise ValueError(f"{name} must not be empty")
+        return keys, lists
+    if isinstance(groups, (list, tuple)):
+        lists = []
+        for index, values in enumerate(groups):
+            values = list(values)
+            if not values:
+                raise ValueError(f"{name}[{index}] must not be empty")
+            lists.append([float(value) for value in values])
+        if not lists:
+            raise ValueError(f"{name} must not be empty")
+        return [f"g{index}" for index in range(len(lists))], lists
+    raise TypeError(f"{name} must be a mapping or a sequence of groups")
+
+
+def _validate_paired_groups(
+    group_scores_a: Any,
+    group_scores_b: Any,
+) -> tuple[list[str], list[list[float]], list[list[float]]]:
+    keys_a, lists_a = _group_lists(group_scores_a, "group_scores_a")
+    keys_b, lists_b = _group_lists(group_scores_b, "group_scores_b")
+    if keys_a != keys_b:
+        raise ValueError(f"group keys differ: {keys_a} vs {keys_b}")
+    if len(lists_a) != len(lists_b):
+        raise ValueError("group_scores_a and group_scores_b must have the same number of groups")
+    for key, left, right in zip(keys_a, lists_a, lists_b):
+        if len(left) != len(right):
+            raise ValueError(f"group {key!r} has {len(left)} vs {len(right)} tasks")
+    return keys_a, lists_a, lists_b
+
+
+def cluster_bootstrap_paired_diff(
+    group_scores_a: Any,
+    group_scores_b: Any,
+    n_boot: int = 10000,
+    seed: int = 0,
+) -> dict:
+    """Paired cluster bootstrap for mean(b - a), resampling template groups.
+
+    ``group_scores_a`` / ``group_scores_b`` are either mappings
+    ``group_id -> per-task scores`` or aligned sequences of groups.  Resampling
+    keeps every task inside a selected group; the statistic is the task-weighted
+    mean over the resampled clusters.
+    """
+    keys, lists_a, lists_b = _validate_paired_groups(group_scores_a, group_scores_b)
+    if not isinstance(n_boot, int) or isinstance(n_boot, bool) or n_boot < 1:
+        raise ValueError(f"n_boot must be an integer >= 1, got {n_boot!r}")
+    n_clusters = len(keys)
+    sums_diff: list[float] = []
+    sizes: list[int] = []
+    per_group = []
+    for key, left, right in zip(keys, lists_a, lists_b):
+        sums_diff.append(sum(b - a for a, b in zip(left, right)))
+        sizes.append(len(left))
+        mean_a = sum(left) / len(left)
+        mean_b = sum(right) / len(right)
+        per_group.append(
+            {
+                "group": key,
+                "n": len(left),
+                "mean_a": mean_a,
+                "mean_b": mean_b,
+                "diff": mean_b - mean_a,
+            }
+        )
+    total_n = sum(sizes)
+    observed = sum(sums_diff) / total_n
+    rng = random.Random(seed)
+    resampled = [0.0] * n_boot
+    for index in range(n_boot):
+        total = 0.0
+        count = 0
+        for _ in range(n_clusters):
+            pick = rng.randrange(n_clusters)
+            total += sums_diff[pick]
+            count += sizes[pick]
+        resampled[index] = total / count
+    resampled.sort()
+    lower = percentile(resampled, 2.5)
+    upper = percentile(resampled, 97.5)
+    denominator = n_boot + 1
+    p_lower = (1 + sum(1 for value in resampled if value <= 0.0)) / denominator
+    p_upper = (1 + sum(1 for value in resampled if value >= 0.0)) / denominator
+    p_value = min(1.0, 2.0 * min(p_lower, p_upper))
+    warning = None
+    if n_clusters < 20:
+        warning = (
+            f"only {n_clusters} clusters; cluster-bootstrap CI can be unstable "
+            "and should not be treated as strong significance evidence"
+        )
+    return {
+        "n_clusters": n_clusters,
+        "n_tasks": total_n,
+        "mean_diff": observed,
+        "ci95": [float(lower), float(upper)],
+        "p_value": p_value,
+        "per_group": per_group,
+        "warning": warning,
+        "n_boot": n_boot,
+        "seed": seed,
+    }
+
+
+def leave_one_group_out(group_scores_a: Any, group_scores_b: Any) -> dict:
+    """Leave-one-template-group-out sensitivity for the paired difference."""
+    keys, lists_a, lists_b = _validate_paired_groups(group_scores_a, group_scores_b)
+    sums_diff = [
+        sum(b - a for a, b in zip(left, right))
+        for left, right in zip(lists_a, lists_b)
+    ]
+    sizes = [len(left) for left in lists_a]
+    total_sum = sum(sums_diff)
+    total_n = sum(sizes)
+    overall = total_sum / total_n
+    results = []
+    for index, key in enumerate(keys):
+        remaining_n = total_n - sizes[index]
+        if remaining_n == 0:
+            continue
+        diff = (total_sum - sums_diff[index]) / remaining_n
+        results.append({"excluded_group": key, "n_remaining": remaining_n, "mean_diff": diff})
+    if not results:
+        return {
+            "n_clusters": len(keys),
+            "overall_diff": overall,
+            "min_diff": None,
+            "max_diff": None,
+            "most_sensitive_group": None,
+            "results": [],
+        }
+    diffs = [item["mean_diff"] for item in results]
+    most_sensitive = max(results, key=lambda item: abs(item["mean_diff"] - overall))
+    return {
+        "n_clusters": len(keys),
+        "overall_diff": overall,
+        "min_diff": min(diffs),
+        "max_diff": max(diffs),
+        "most_sensitive_group": most_sensitive["excluded_group"],
+        "results": results,
+    }

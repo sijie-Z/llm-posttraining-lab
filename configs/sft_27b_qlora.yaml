@@ -1,0 +1,36 @@
+# Qwen3.5-27B QLoRA (A100 40GB, marginal; 80GB bf16 LoRA is safer).
+model: Qwen/Qwen3.5-27B
+revision: "81a287ca484a5e71148f5beb7f367bb5286d70f9"
+model_class: image-text
+model_profile:
+  family: qwen3_5
+  tool_protocol: qwen3_xml
+  enable_thinking: false
+  preserve_thinking: false
+  ignore_empty_think: true
+  freeze_vision: true
+quant: 4bit_nf4_double
+compute_dtype: bfloat16
+load_dtype: float16
+# Real Qwen3.5-9B tokenizer length on 60 train refs: p50=950, p95=1429, max=1429.
+# seq_len=1024 drops 15/60 (25%) multi-step trajectories; start pressure test at 1536 (fallback 1024 only if OOM).
+seq_len: 1536
+batch_size: 1
+grad_accum: 16
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj, in_proj_qkv, in_proj_z, in_proj_b, in_proj_a, out_proj]
+  target_regex: "^(?!mtp\\.)(?!.*(?:visual|vision|image_encoder|patch_embed|vision_tower|mm_projector)).*(?:layers|h)\\.\\d+\\.(?:self_attn\\.(?:q_proj|k_proj|v_proj|o_proj)|linear_attn\\.(?:in_proj_qkv|in_proj_z|in_proj_b|in_proj_a|out_proj)|mlp\\.(?:gate_proj|up_proj|down_proj))$"
+  exclude_modules: [visual]
+optimizer: paged_adamw_8bit
+trainer_backend: trl
+use_liger_kernel: false
+epochs: 1
+lr: 5.0e-5
+warmup_ratio: 0.03
+grad_clip: 1.0
+grad_checkpoint: true
+save_every_steps: 10
+requires_module_audit: true
