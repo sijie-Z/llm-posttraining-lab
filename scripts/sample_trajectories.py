@@ -564,6 +564,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dtype", default="bfloat16", choices=["auto", "float16", "bfloat16", "float32"])
     parser.add_argument("--prompt-mode", default="minimal", choices=list(PROMPT_MODES))
     parser.add_argument("--enable-thinking", default="config", choices=["config", "true", "false"])
+    parser.add_argument("--reasoning-effort", default="config", choices=["config", "low", "medium", "xhigh"])
     parser.add_argument("--dry-run", action="store_true", help="replay smoke via the Hermes path; no model")
     parser.add_argument("--resume", action="store_true", help="skip tasks with a complete attempts file")
     parser.add_argument("--out", default="")
@@ -592,6 +593,8 @@ def main(argv: list[str] | None = None) -> int:
     profile = profile_from_config(cfg if cfg else args.model)
     if args.enable_thinking != "config" and profile.family == "qwen3_5":
         profile = replace(profile, enable_thinking=(args.enable_thinking == "true")).validate()
+    if args.reasoning_effort != "config" and profile.family == "qwen3_8":
+        profile = replace(profile, reasoning_effort=args.reasoning_effort).validate()
 
     tasks_dir = Path(args.tasks_dir)
     if args.splits:
