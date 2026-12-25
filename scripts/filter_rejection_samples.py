@@ -35,7 +35,7 @@ from ailab.hermes import system_prompt  # noqa: E402
 from ailab.interfaces import TOOL_SCHEMAS  # noqa: E402
 from ailab.trace_schema import canonical_json  # noqa: E402
 
-SCHEMA_VERSION = "sft-v1"
+SCHEMA_VERSION = "sft-v2"
 _TASK_ID_RE = re.compile(r"T-[A-Z0-9]+")
 
 
@@ -156,7 +156,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-per-task", type=int, default=2)
     parser.add_argument("--rewrite-minimal", action="store_true", help="Context Distillation: replace teacher prompt with minimal student prompt")
     parser.add_argument("--protocol", default="qwen3_xml")
-    parser.add_argument("--source-type", default="teacher_rejection_sampled")
+    parser.add_argument("--source-type", default="model_generated")
     args = parser.parse_args(argv)
 
     task_map = _load_task_map([Path(p) for p in args.tasks_dirs])
@@ -190,12 +190,14 @@ def main(argv: list[str] | None = None) -> int:
             seen_hashes.add(dedup_hash)
             record = {
                 "schema_version": SCHEMA_VERSION,
+                "sample_id": f"sft-{tid}-{len(kept_by_task[tid]) + 1:02d}-{dedup_hash[:6]}",
                 "task_id": tid,
                 "task_family": row.get("task_family") or task.get("task_family"),
                 "template_group": row.get("template_group") or task.get("template_group"),
                 "split": "train",
                 "source_type": args.source_type,
                 "review_status": "not_sampled",
+                "trace_hash": dedup_hash,
                 "teacher_model": row.get("model"),
                 "teacher_revision": row.get("model_revision"),
                 "context_distilled": bool(args.rewrite_minimal),
@@ -208,7 +210,12 @@ def main(argv: list[str] | None = None) -> int:
             kept_by_task[tid].append(record)
 
     all_rows = [r for tid in sorted(kept_by_task) for r in kept_by_task[tid]]
-    content_hash = _sha256("".join(canonical_json(r) + "\n" for r in all_rows))
+    content_hash = _sha256(
+        "".join(
+            canonical_json({k: v for k, v in r.items() if k != "dataset_id"}) + "\n"
+            for r in all_rows
+        )
+    )
     dataset_id = f"{SCHEMA_VERSION}-{content_hash[:12]}"
     for r in all_rows:
         r["dataset_id"] = dataset_id
@@ -232,6 +239,14 @@ def main(argv: list[str] | None = None) -> int:
         "context_distilled": bool(args.rewrite_minimal),
         "source_type": args.source_type,
         "drops": dict(sorted(drops.items())),
+        "tasks": [
+            {
+                "task_id": tid,
+                "split": "train",
+                "template_group": kept_by_task[tid][0]["template_group"],
+            }
+            for tid in sorted(kept_by_task)
+        ],
     }
     (out_dir / "sft_filtered.manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
