@@ -543,8 +543,12 @@ def train_real(rows: list[dict], config: dict, out_dir: Path, args, report: dict
     use_bf16 = compute_dtype in {"bfloat16", "bf16"} and torch.cuda.is_available() and torch.cuda.is_bf16_supported()
     use_fp16 = (not use_bf16) and torch.cuda.is_available()
 
+    import inspect
+
     optim_name = str(config.get("optimizer") or "paged_adamw_8bit")
     save_every = int(config.get("save_every_steps") or 10)
+    warmup_val = float(config.get("warmup_ratio", 0.03))
+    ta_params = inspect.signature(TrainingArguments.__init__).parameters
     training_args_kwargs: dict[str, Any] = {
         "output_dir": str(out_dir / "checkpoints"),
         "per_device_train_batch_size": batch_size,
@@ -552,7 +556,6 @@ def train_real(rows: list[dict], config: dict, out_dir: Path, args, report: dict
         "num_train_epochs": epochs,
         "max_steps": max_steps,
         "learning_rate": float(config["lr"]),
-        "warmup_ratio": float(config.get("warmup_ratio", 0.03)),
         "lr_scheduler_type": "cosine",
         "max_grad_norm": float(config.get("grad_clip", 1.0)),
         "bf16": use_bf16,
@@ -569,6 +572,11 @@ def train_real(rows: list[dict], config: dict, out_dir: Path, args, report: dict
         "dataloader_drop_last": False,
         "report_to": [],
     }
+    # Transformers v4 uses warmup_ratio; v5 removed it and accepts a float ratio via warmup_steps.
+    if "warmup_ratio" in ta_params:
+        training_args_kwargs["warmup_ratio"] = warmup_val
+    else:
+        training_args_kwargs["warmup_steps"] = warmup_val
     if config.get("use_liger_kernel"):
         training_args_kwargs["use_liger_kernel"] = True
 
