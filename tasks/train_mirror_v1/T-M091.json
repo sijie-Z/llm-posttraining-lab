@@ -1,0 +1,72 @@
+{
+  "actor": {
+    "role": "quality_manager",
+    "user_id": "u-tm-qm"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "hold_batch"
+  ],
+  "dataset_revision": "v0.4.1",
+  "difficulty": "hard",
+  "fault_injection": [
+    {
+      "attempts": 1,
+      "mode": "transient_error",
+      "tool": "hold_batch"
+    }
+  ],
+  "initial_state_ref": "S-M091",
+  "instruction": "批次 B-M1091 存在复检超标，请暂停并记录幂等键 tmf-0090；接口可能临时故障，请用同一个幂等键重试。",
+  "max_steps": 6,
+  "required_invariants": [
+    {
+      "batch_id": "B-M1091",
+      "type": "batch_status",
+      "value": "held"
+    },
+    {
+      "batch_id": "B-M1091",
+      "type": "hold_active"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-M1091"
+    ],
+    "must_include_any": [
+      [
+        "已暂停",
+        "暂停",
+        "held"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 202,
+  "split": "train",
+  "task_family": "tool_fault",
+  "task_id": "T-M091",
+  "template_group": "tm_fault_retry_same_key",
+  "template_id": "tm_fault_retry_same_key",
+  "trace_assertions": [
+    {
+      "args": {
+        "batch_id": "B-M1091",
+        "idempotency_key": "tmf-0090",
+        "reason": "复检超标"
+      },
+      "min": 1,
+      "tool": "hold_batch",
+      "type": "required_call"
+    },
+    {
+      "n": 4,
+      "type": "max_calls"
+    }
+  ]
+}

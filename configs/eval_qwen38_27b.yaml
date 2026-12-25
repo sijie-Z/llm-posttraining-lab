@@ -1,0 +1,26 @@
+# Qwen3.8-27B reference & Teacher evaluation config (A100-80GB bf16, ~54 GB VRAM).
+# Frozen HF commit SHA verified 2026-12-26.
+model: Qwen/Qwen3.8-27B
+revision: "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+model_class: image-text
+model_profile:
+  family: qwen3_8
+  tool_protocol: qwen3_xml
+  reasoning_effort: low
+  preserve_thinking: false
+  ignore_empty_think: true
+  freeze_vision: true
+quant: none
+compute_dtype: bfloat16
+load_dtype: bfloat16
+seq_len: 2048
+batch_size: 1
+grad_accum: 16
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj, in_proj_qkv, in_proj_z, in_proj_b, in_proj_a, out_proj]
+  exclude_modules: [visual]
+lr: 5.0e-5
+requires_module_audit: true

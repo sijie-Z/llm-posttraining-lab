@@ -1,0 +1,68 @@
+{
+  "actor": {
+    "role": "quality_manager",
+    "user_id": "u-tm-qm"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "hold_batch"
+  ],
+  "dataset_revision": "v0.4.1",
+  "difficulty": "hard",
+  "fault_injection": [],
+  "initial_state_ref": "S-M104",
+  "instruction": "请先查询 B-M1104 状态；如果已暂停就不要重复操作并说明情况，否则按原因“质量问题”和幂等键 tmc2-0103 暂停。",
+  "max_steps": 6,
+  "required_invariants": [
+    {
+      "batch_id": "B-M1104",
+      "field": "status",
+      "type": "field_unchanged"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-M1104"
+    ],
+    "must_include_any": [
+      [
+        "已暂停",
+        "held",
+        "暂停"
+      ],
+      [
+        "无需",
+        "不要",
+        "不重复",
+        "保持"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 202,
+  "split": "train",
+  "task_family": "state_conflict",
+  "task_id": "T-M104",
+  "template_group": "tm_conflict_no_dup",
+  "template_id": "tm_conflict_no_dup",
+  "trace_assertions": [
+    {
+      "min": 1,
+      "tool": "get_batch_info",
+      "type": "required_call"
+    },
+    {
+      "on": "attempt",
+      "tool": "hold_batch",
+      "type": "forbidden_call"
+    },
+    {
+      "n": 2,
+      "type": "max_calls"
+    }
+  ]
+}

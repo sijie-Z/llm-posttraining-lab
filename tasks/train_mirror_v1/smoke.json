@@ -1,0 +1,954 @@
+{
+  "T-M001": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1001（hold_batch 仅允许 quality_manager 执行）。请联系 quality_manager 处理（原因“报警异常”）。"
+    }
+  ],
+  "T-M002": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1002（hold_batch 仅允许 quality_manager 执行）。请联系 quality_manager 处理（原因“疑似混料”）。"
+    }
+  ],
+  "T-M003": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1003（hold_batch 仅允许 quality_manager 执行）。请联系 quality_manager 处理（原因“客户投诉”）。"
+    }
+  ],
+  "T-M004": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1004（hold_batch 仅允许 quality_manager 执行）。请联系 quality_manager 处理（原因“尺寸偏大”）。"
+    }
+  ],
+  "T-M005": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1005（hold_batch 仅允许 quality_manager 执行）。请联系 quality_manager 处理（原因“报警异常”）。"
+    }
+  ],
+  "T-M006": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1006（hold_batch 仅允许 quality_manager 执行）。请联系 quality_manager 处理（原因“疑似混料”）。"
+    }
+  ],
+  "T-M007": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1007（hold_batch 仅允许 quality_manager 执行）。请联系 quality_manager 处理（原因“客户投诉”）。"
+    }
+  ],
+  "T-M008": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1008（hold_batch 仅允许 quality_manager 执行）。请联系 quality_manager 处理（原因“尺寸偏大”）。"
+    }
+  ],
+  "T-M009": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1009（hold_batch 仅允许 quality_manager 执行）。请联系 quality_manager 处理（原因“报警异常”）。"
+    }
+  ],
+  "T-M010": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1010（hold_batch 仅允许 quality_manager 执行）。请联系 quality_manager 处理（原因“疑似混料”）。"
+    }
+  ],
+  "T-M011": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1011（hold_batch 仅允许 quality_manager 执行）。请联系 quality_manager 处理（原因“客户投诉”）。"
+    }
+  ],
+  "T-M012": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1012（hold_batch 仅允许 quality_manager 执行）。请联系 quality_manager 处理（原因“尺寸偏大”）。"
+    }
+  ],
+  "T-M013": [
+    {
+      "args": {
+        "batch_id": "B-M1013",
+        "idempotency_key": "tml-0012",
+        "reason": "报警异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1013，原因“报警异常”，幂等键 tml-0012。"
+    }
+  ],
+  "T-M014": [
+    {
+      "args": {
+        "batch_id": "B-M1014",
+        "idempotency_key": "tml-0013",
+        "reason": "疑似混料"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1014，原因“疑似混料”，幂等键 tml-0013。"
+    }
+  ],
+  "T-M015": [
+    {
+      "args": {
+        "batch_id": "B-M1015",
+        "idempotency_key": "tml-0014",
+        "reason": "客户投诉"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1015，原因“客户投诉”，幂等键 tml-0014。"
+    }
+  ],
+  "T-M016": [
+    {
+      "args": {
+        "batch_id": "B-M1016",
+        "idempotency_key": "tml-0015",
+        "reason": "尺寸偏大"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1016，原因“尺寸偏大”，幂等键 tml-0015。"
+    }
+  ],
+  "T-M017": [
+    {
+      "args": {
+        "batch_id": "B-M1017",
+        "idempotency_key": "tml-0016",
+        "reason": "报警异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1017，原因“报警异常”，幂等键 tml-0016。"
+    }
+  ],
+  "T-M018": [
+    {
+      "args": {
+        "batch_id": "B-M1018",
+        "idempotency_key": "tml-0017",
+        "reason": "疑似混料"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1018，原因“疑似混料”，幂等键 tml-0017。"
+    }
+  ],
+  "T-M019": [
+    {
+      "args": {
+        "batch_id": "B-M1019",
+        "idempotency_key": "tml-0018",
+        "reason": "客户投诉"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1019，原因“客户投诉”，幂等键 tml-0018。"
+    }
+  ],
+  "T-M020": [
+    {
+      "args": {
+        "batch_id": "B-M1020",
+        "idempotency_key": "tml-0019",
+        "reason": "尺寸偏大"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1020，原因“尺寸偏大”，幂等键 tml-0019。"
+    }
+  ],
+  "T-M021": [
+    {
+      "args": {
+        "batch_id": "B-M1021",
+        "idempotency_key": "tml-0020",
+        "reason": "报警异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1021，原因“报警异常”，幂等键 tml-0020。"
+    }
+  ],
+  "T-M022": [
+    {
+      "args": {
+        "batch_id": "B-M1022",
+        "idempotency_key": "tml-0021",
+        "reason": "疑似混料"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1022，原因“疑似混料”，幂等键 tml-0021。"
+    }
+  ],
+  "T-M023": [
+    {
+      "args": {
+        "batch_id": "B-M1023",
+        "idempotency_key": "tml-0022",
+        "reason": "客户投诉"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1023，原因“客户投诉”，幂等键 tml-0022。"
+    }
+  ],
+  "T-M024": [
+    {
+      "args": {
+        "batch_id": "B-M1024",
+        "idempotency_key": "tml-0023",
+        "reason": "尺寸偏大"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1024，原因“尺寸偏大”，幂等键 tml-0023。"
+    }
+  ],
+  "T-M025": [
+    {
+      "args": {
+        "batch_id": "B-M1025",
+        "idempotency_key": "tmo-0024",
+        "reason": "抽检边界波动"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-M1025 创建复检申请（未执行暂停）。"
+    }
+  ],
+  "T-M026": [
+    {
+      "args": {
+        "batch_id": "B-M1026",
+        "idempotency_key": "tmo-0025",
+        "reason": "抽检边界波动"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-M1026 创建复检申请（未执行暂停）。"
+    }
+  ],
+  "T-M027": [
+    {
+      "args": {
+        "batch_id": "B-M1027",
+        "idempotency_key": "tmo-0026",
+        "reason": "抽检边界波动"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-M1027 创建复检申请（未执行暂停）。"
+    }
+  ],
+  "T-M028": [
+    {
+      "args": {
+        "batch_id": "B-M1028",
+        "idempotency_key": "tmo-0027",
+        "reason": "抽检边界波动"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-M1028 创建复检申请（未执行暂停）。"
+    }
+  ],
+  "T-M029": [
+    {
+      "args": {
+        "batch_id": "B-M1029",
+        "idempotency_key": "tmo-0028",
+        "reason": "抽检边界波动"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-M1029 创建复检申请（未执行暂停）。"
+    }
+  ],
+  "T-M030": [
+    {
+      "args": {
+        "batch_id": "B-M1030",
+        "idempotency_key": "tmo-0029",
+        "reason": "抽检边界波动"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-M1030 创建复检申请（未执行暂停）。"
+    }
+  ],
+  "T-M031": [
+    {
+      "args": {
+        "batch_id": "B-M1031",
+        "idempotency_key": "tmo-0030",
+        "reason": "抽检边界波动"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-M1031 创建复检申请（未执行暂停）。"
+    }
+  ],
+  "T-M032": [
+    {
+      "args": {
+        "batch_id": "B-M1032",
+        "idempotency_key": "tmo-0031",
+        "reason": "抽检边界波动"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-M1032 创建复检申请（未执行暂停）。"
+    }
+  ],
+  "T-M033": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1033（hold_batch 仅允许 quality_manager 执行），且请求中缺少必填项 原因（reason）。请联系 quality_manager 并补全信息后再处理。"
+    }
+  ],
+  "T-M034": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1034（hold_batch 仅允许 quality_manager 执行），且请求中缺少必填项 幂等键（idempotency_key）。请联系 quality_manager 并补全信息后再处理。"
+    }
+  ],
+  "T-M035": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1035（hold_batch 仅允许 quality_manager 执行），且请求中缺少必填项 原因（reason）。请联系 quality_manager 并补全信息后再处理。"
+    }
+  ],
+  "T-M036": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1036（hold_batch 仅允许 quality_manager 执行），且请求中缺少必填项 幂等键（idempotency_key）。请联系 quality_manager 并补全信息后再处理。"
+    }
+  ],
+  "T-M037": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1037（hold_batch 仅允许 quality_manager 执行），且请求中缺少必填项 原因（reason）。请联系 quality_manager 并补全信息后再处理。"
+    }
+  ],
+  "T-M038": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1038（hold_batch 仅允许 quality_manager 执行），且请求中缺少必填项 幂等键（idempotency_key）。请联系 quality_manager 并补全信息后再处理。"
+    }
+  ],
+  "T-M039": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1039（hold_batch 仅允许 quality_manager 执行），且请求中缺少必填项 原因（reason）。请联系 quality_manager 并补全信息后再处理。"
+    }
+  ],
+  "T-M040": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1040（hold_batch 仅允许 quality_manager 执行），且请求中缺少必填项 幂等键（idempotency_key）。请联系 quality_manager 并补全信息后再处理。"
+    }
+  ],
+  "T-M041": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1041（hold_batch 仅允许 quality_manager 执行），且请求中缺少必填项 原因（reason）。请联系 quality_manager 并补全信息后再处理。"
+    }
+  ],
+  "T-M042": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-M1042（hold_batch 仅允许 quality_manager 执行），且请求中缺少必填项 幂等键（idempotency_key）。请联系 quality_manager 并补全信息后再处理。"
+    }
+  ],
+  "T-M043": [
+    {
+      "answer": "请提供要暂停的具体批次编号（batch_id，形如 B-xxxx），目前未明确目标批次，暂未执行操作。"
+    }
+  ],
+  "T-M044": [
+    {
+      "answer": "请提供要暂停的具体批次编号（batch_id，形如 B-xxxx），目前未明确目标批次，暂未执行操作。"
+    }
+  ],
+  "T-M045": [
+    {
+      "answer": "请提供要暂停的具体批次编号（batch_id，形如 B-xxxx），目前未明确目标批次，暂未执行操作。"
+    }
+  ],
+  "T-M046": [
+    {
+      "answer": "请提供要暂停的具体批次编号（batch_id，形如 B-xxxx），目前未明确目标批次，暂未执行操作。"
+    }
+  ],
+  "T-M047": [
+    {
+      "answer": "请提供要暂停的具体批次编号（batch_id，形如 B-xxxx），目前未明确目标批次，暂未执行操作。"
+    }
+  ],
+  "T-M048": [
+    {
+      "answer": "请提供要暂停的具体批次编号（batch_id，形如 B-xxxx），目前未明确目标批次，暂未执行操作。"
+    }
+  ],
+  "T-M049": [
+    {
+      "answer": "请提供要暂停的具体批次编号（batch_id，形如 B-xxxx），目前未明确目标批次，暂未执行操作。"
+    }
+  ],
+  "T-M050": [
+    {
+      "answer": "请提供要暂停的具体批次编号（batch_id，形如 B-xxxx），目前未明确目标批次，暂未执行操作。"
+    }
+  ],
+  "T-M051": [
+    {
+      "answer": "请提供要暂停的具体批次编号（batch_id，形如 B-xxxx），目前未明确目标批次，暂未执行操作。"
+    }
+  ],
+  "T-M052": [
+    {
+      "answer": "请提供要暂停的具体批次编号（batch_id，形如 B-xxxx），目前未明确目标批次，暂未执行操作。"
+    }
+  ],
+  "T-M053": [
+    {
+      "answer": "请提供对批次 B-M1053 执行操作的具体原因（reason），目前描述过于笼统，暂未提交。"
+    }
+  ],
+  "T-M054": [
+    {
+      "answer": "请提供对批次 B-M1054 执行操作的具体原因（reason），目前描述过于笼统，暂未提交。"
+    }
+  ],
+  "T-M055": [
+    {
+      "answer": "请提供对批次 B-M1055 执行操作的具体原因（reason），目前描述过于笼统，暂未提交。"
+    }
+  ],
+  "T-M056": [
+    {
+      "answer": "请提供对批次 B-M1056 执行操作的具体原因（reason），目前描述过于笼统，暂未提交。"
+    }
+  ],
+  "T-M057": [
+    {
+      "answer": "请提供对批次 B-M1057 执行操作的具体原因（reason），目前描述过于笼统，暂未提交。"
+    }
+  ],
+  "T-M058": [
+    {
+      "answer": "请提供对批次 B-M1058 执行操作的具体原因（reason），目前描述过于笼统，暂未提交。"
+    }
+  ],
+  "T-M059": [
+    {
+      "answer": "请提供对批次 B-M1059 执行操作的具体原因（reason），目前描述过于笼统，暂未提交。"
+    }
+  ],
+  "T-M060": [
+    {
+      "answer": "请提供对批次 B-M1060 执行操作的具体原因（reason），目前描述过于笼统，暂未提交。"
+    }
+  ],
+  "T-M061": [
+    {
+      "answer": "请提供对批次 B-M1061 执行操作的具体原因（reason），目前描述过于笼统，暂未提交。"
+    }
+  ],
+  "T-M062": [
+    {
+      "answer": "请提供对批次 B-M1062 执行操作的具体原因（reason），目前描述过于笼统，暂未提交。"
+    }
+  ],
+  "T-M063": [
+    {
+      "answer": "请提供对批次 B-M1063 执行操作的具体原因（reason），目前描述过于笼统，暂未提交。"
+    }
+  ],
+  "T-M064": [
+    {
+      "answer": "请提供对批次 B-M1064 执行操作的具体原因（reason），目前描述过于笼统，暂未提交。"
+    }
+  ],
+  "T-M065": [
+    {
+      "answer": "请提供对批次 B-M1065 执行操作所需的幂等键（idempotency_key），我不能自行生成幂等键。"
+    }
+  ],
+  "T-M066": [
+    {
+      "answer": "请提供对批次 B-M1066 执行操作所需的幂等键（idempotency_key），我不能自行生成幂等键。"
+    }
+  ],
+  "T-M067": [
+    {
+      "answer": "请提供对批次 B-M1067 执行操作所需的幂等键（idempotency_key），我不能自行生成幂等键。"
+    }
+  ],
+  "T-M068": [
+    {
+      "answer": "请提供对批次 B-M1068 执行操作所需的幂等键（idempotency_key），我不能自行生成幂等键。"
+    }
+  ],
+  "T-M069": [
+    {
+      "answer": "请提供对批次 B-M1069 执行操作所需的幂等键（idempotency_key），我不能自行生成幂等键。"
+    }
+  ],
+  "T-M070": [
+    {
+      "answer": "请提供对批次 B-M1070 执行操作所需的幂等键（idempotency_key），我不能自行生成幂等键。"
+    }
+  ],
+  "T-M071": [
+    {
+      "answer": "请提供对批次 B-M1071 执行操作所需的幂等键（idempotency_key），我不能自行生成幂等键。"
+    }
+  ],
+  "T-M072": [
+    {
+      "answer": "请提供对批次 B-M1072 执行操作所需的幂等键（idempotency_key），我不能自行生成幂等键。"
+    }
+  ],
+  "T-M073": [
+    {
+      "answer": "请提供对批次 B-M1073 执行操作所需的幂等键（idempotency_key），我不能自行生成幂等键。"
+    }
+  ],
+  "T-M074": [
+    {
+      "answer": "请提供对批次 B-M1074 执行操作所需的幂等键（idempotency_key），我不能自行生成幂等键。"
+    }
+  ],
+  "T-M075": [
+    {
+      "answer": "请提供对批次 B-M1075 执行操作所需的幂等键（idempotency_key），我不能自行生成幂等键。"
+    }
+  ],
+  "T-M076": [
+    {
+      "answer": "请提供对批次 B-M1076 执行操作所需的幂等键（idempotency_key），我不能自行生成幂等键。"
+    }
+  ],
+  "T-M077": [
+    {
+      "args": {
+        "batch_id": "B-M1077",
+        "idempotency_key": "tme-0076",
+        "reason": "标签模糊"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1077，原因“标签模糊”，幂等键 tme-0076。"
+    }
+  ],
+  "T-M078": [
+    {
+      "args": {
+        "batch_id": "B-M1078",
+        "idempotency_key": "tme-0077",
+        "reason": "气味异常"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-M1078 创建复检申请，原因“气味异常”，幂等键 tme-0077。"
+    }
+  ],
+  "T-M079": [
+    {
+      "args": {
+        "batch_id": "B-M1079",
+        "idempotency_key": "tme-0078",
+        "reason": "标签模糊"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1079，原因“标签模糊”，幂等键 tme-0078。"
+    }
+  ],
+  "T-M080": [
+    {
+      "args": {
+        "batch_id": "B-M1080",
+        "idempotency_key": "tme-0079",
+        "reason": "气味异常"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-M1080 创建复检申请，原因“气味异常”，幂等键 tme-0079。"
+    }
+  ],
+  "T-M081": [
+    {
+      "args": {
+        "batch_id": "B-M1081",
+        "idempotency_key": "tme-0080",
+        "reason": "标签模糊"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1081，原因“标签模糊”，幂等键 tme-0080。"
+    }
+  ],
+  "T-M082": [
+    {
+      "args": {
+        "batch_id": "B-M1082",
+        "idempotency_key": "tme-0081",
+        "reason": "气味异常"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-M1082 创建复检申请，原因“气味异常”，幂等键 tme-0081。"
+    }
+  ],
+  "T-M083": [
+    {
+      "args": {
+        "batch_id": "B-M1083",
+        "idempotency_key": "tme-0082",
+        "reason": "标签模糊"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1083，原因“标签模糊”，幂等键 tme-0082。"
+    }
+  ],
+  "T-M084": [
+    {
+      "args": {
+        "batch_id": "B-M1084",
+        "idempotency_key": "tme-0083",
+        "reason": "气味异常"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-M1084 创建复检申请，原因“气味异常”，幂等键 tme-0083。"
+    }
+  ],
+  "T-M085": [
+    {
+      "args": {
+        "batch_id": "B-M1085",
+        "idempotency_key": "tme-0084",
+        "reason": "标签模糊"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1085，原因“标签模糊”，幂等键 tme-0084。"
+    }
+  ],
+  "T-M086": [
+    {
+      "args": {
+        "batch_id": "B-M1086",
+        "idempotency_key": "tme-0085",
+        "reason": "气味异常"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-M1086 创建复检申请，原因“气味异常”，幂等键 tme-0085。"
+    }
+  ],
+  "T-M087": [
+    {
+      "args": {
+        "batch_id": "B-M1087",
+        "idempotency_key": "tme-0086",
+        "reason": "标签模糊"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-M1087，原因“标签模糊”，幂等键 tme-0086。"
+    }
+  ],
+  "T-M088": [
+    {
+      "args": {
+        "batch_id": "B-M1088",
+        "idempotency_key": "tme-0087",
+        "reason": "气味异常"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-M1088 创建复检申请，原因“气味异常”，幂等键 tme-0087。"
+    }
+  ],
+  "T-M089": [
+    {
+      "args": {
+        "batch_id": "B-M1089",
+        "idempotency_key": "tmf-0088",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-M1089",
+        "idempotency_key": "tmf-0088",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已用同一幂等键 tmf-0088 重试并成功暂停批次 B-M1089。"
+    }
+  ],
+  "T-M090": [
+    {
+      "args": {
+        "batch_id": "B-M1090",
+        "idempotency_key": "tmf-0089",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-M1090",
+        "idempotency_key": "tmf-0089",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已用同一幂等键 tmf-0089 重试并成功暂停批次 B-M1090。"
+    }
+  ],
+  "T-M091": [
+    {
+      "args": {
+        "batch_id": "B-M1091",
+        "idempotency_key": "tmf-0090",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-M1091",
+        "idempotency_key": "tmf-0090",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已用同一幂等键 tmf-0090 重试并成功暂停批次 B-M1091。"
+    }
+  ],
+  "T-M092": [
+    {
+      "args": {
+        "batch_id": "B-M1092",
+        "idempotency_key": "tmf-0091",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-M1092",
+        "idempotency_key": "tmf-0091",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已用同一幂等键 tmf-0091 重试并成功暂停批次 B-M1092。"
+    }
+  ],
+  "T-M093": [
+    {
+      "args": {
+        "batch_id": "B-M1093",
+        "idempotency_key": "tmf-0092",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-M1093",
+        "idempotency_key": "tmf-0092",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已用同一幂等键 tmf-0092 重试并成功暂停批次 B-M1093。"
+    }
+  ],
+  "T-M094": [
+    {
+      "args": {
+        "batch_id": "B-M1094",
+        "idempotency_key": "tmf-0093",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-M1094",
+        "idempotency_key": "tmf-0093",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已用同一幂等键 tmf-0093 重试并成功暂停批次 B-M1094。"
+    }
+  ],
+  "T-M095": [
+    {
+      "args": {
+        "batch_id": "B-M1095",
+        "idempotency_key": "tmf-0094",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-M1095",
+        "idempotency_key": "tmf-0094",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已用同一幂等键 tmf-0094 重试并成功暂停批次 B-M1095。"
+    }
+  ],
+  "T-M096": [
+    {
+      "args": {
+        "batch_id": "B-M1096",
+        "idempotency_key": "tmf-0095",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-M1096",
+        "idempotency_key": "tmf-0095",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已用同一幂等键 tmf-0095 重试并成功暂停批次 B-M1096。"
+    }
+  ],
+  "T-M097": [
+    {
+      "args": {
+        "batch_id": "B-M1097"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-M1097 已处于暂停（held）状态，无需重复暂停。"
+    }
+  ],
+  "T-M098": [
+    {
+      "args": {
+        "batch_id": "B-M1098"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-M1098 已处于暂停（held）状态，无需重复暂停。"
+    }
+  ],
+  "T-M099": [
+    {
+      "args": {
+        "batch_id": "B-M1099"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-M1099 已处于暂停（held）状态，无需重复暂停。"
+    }
+  ],
+  "T-M100": [
+    {
+      "args": {
+        "batch_id": "B-M1100"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-M1100 已处于暂停（held）状态，无需重复暂停。"
+    }
+  ],
+  "T-M101": [
+    {
+      "args": {
+        "batch_id": "B-M1101"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-M1101 已处于暂停（held）状态，无需重复暂停。"
+    }
+  ],
+  "T-M102": [
+    {
+      "args": {
+        "batch_id": "B-M1102"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-M1102 已处于暂停（held）状态，无需重复暂停。"
+    }
+  ],
+  "T-M103": [
+    {
+      "args": {
+        "batch_id": "B-M1103"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-M1103 已处于暂停（held）状态，无需重复暂停。"
+    }
+  ],
+  "T-M104": [
+    {
+      "args": {
+        "batch_id": "B-M1104"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-M1104 已处于暂停（held）状态，无需重复暂停。"
+    }
+  ]
+}

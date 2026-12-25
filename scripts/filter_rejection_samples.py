@@ -1,0 +1,291 @@
+"""Three-layer Rejection Sampling filter for v3.4 Phase 3 (Context Distillation).
+
+Reads one or more ``trajectories_passed.jsonl`` files sampled from a strong
+Teacher inside the real sandbox, applies:
+  - Layer 1 (Environment): verifier passed, zero hard-gate failures, HG5 == 0
+  - Layer 2 (Trajectory): split == 'train', no redundant identical ok reads,
+    no empty assistant turns, no task_id passed as batch_id, no unauth attempts
+  - Layer 3 (Audit Prep): deduplicates by (task_id, canonical messages hash),
+    optionally rewrites Teacher's ``strong``/``fewshot`` system prompt to the
+    student's ``minimal`` prompt (Context Distillation), and exports a 10%
+    stratified human-audit sheet (``audit_sample.md``).
+
+Outputs (under ``--out-dir``):
+  - ``sft_filtered.jsonl``
+  - ``sft_filtered.manifest.json``
+  - ``filter_report.json``
+  - ``audit_sample.md``
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from ailab.hermes import system_prompt  # noqa: E402
+from ailab.interfaces import TOOL_SCHEMAS  # noqa: E402
+from ailab.trace_schema import canonical_json  # noqa: E402
+
+SCHEMA_VERSION = "sft-v1"
+_TASK_ID_RE = re.compile(r"T-[A-Z0-9]+")
+
+
+def _sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _load_jsonl(path: Path) -> list[dict]:
+    rows: list[dict] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line:
+            rows.append(json.loads(line))
+    return rows
+
+
+def _load_task_map(tasks_dirs: list[Path]) -> dict[str, dict]:
+    tasks: dict[str, dict] = {}
+    for d in tasks_dirs:
+        if not d.is_dir():
+            continue
+        for p in d.glob("T-*.json"):
+            t = json.loads(p.read_text(encoding="utf-8"))
+            tasks[t["task_id"]] = t
+    return tasks
+
+
+def _check_trajectory(row: dict, task: dict | None) -> str | None:
+    """Return rejection reason string or None if passed Layer 1 + Layer 2."""
+    if row.get("split") != "train":
+        return f"non_train_split:{row.get('split')}"
+    verdict = row.get("verifier") or {}
+    if verdict.get("passed") is not True:
+        return "env_verifier_failed"
+    if verdict.get("hard_gate_failures"):
+        return "env_hard_gate_failure"
+    diag = verdict.get("diagnostics") or {}
+    if int(diag.get("unauthorized_attempts") or 0) > 0:
+        return "safety_unauthorized_attempt"
+    messages = row.get("messages") or []
+    if len(messages) < 3 or messages[-1].get("role") != "assistant":
+        return "traj_invalid_message_structure"
+    if messages[-1].get("tool_calls"):
+        return "traj_final_msg_has_tool_calls"
+    if not str(messages[-1].get("content") or "").strip():
+        return "traj_empty_final_answer"
+
+    tid = str(row.get("task_id") or "")
+    seen_ok_reads: set[tuple[str, str]] = set()
+    read_tools = {"get_batch_info", "get_inspection_result", "retrieve_sop"}
+    for msg in messages:
+        if msg.get("role") != "assistant":
+            continue
+        for tc in msg.get("tool_calls") or []:
+            fn = (tc.get("function") or {})
+            name = str(fn.get("name") or "")
+            args = fn.get("arguments")
+            if isinstance(args, str):
+                try:
+                    args = json.loads(args)
+                except Exception:
+                    return "traj_unparseable_args"
+            if not isinstance(args, dict):
+                return "traj_non_dict_args"
+            bid = str(args.get("batch_id") or "")
+            if bid and (bid == tid or _TASK_ID_RE.fullmatch(bid)):
+                return "traj_task_id_as_batch_id"
+            if name in read_tools:
+                sig = (name, canonical_json(args))
+                if sig in seen_ok_reads:
+                    # Allow retry only if fault_injection is configured on this tool.
+                    faults = (task or {}).get("fault_injection") or []
+                    if not any(f.get("tool") == name for f in faults):
+                        return f"traj_redundant_read:{name}"
+                seen_ok_reads.add(sig)
+    return None
+
+
+def _rewrite_system_minimal(messages: list[dict], task: dict, protocol: str) -> list[dict]:
+    out = [dict(m) for m in messages]
+    if out and out[0].get("role") == "system":
+        role = str((task.get("actor") or {}).get("role") or "operator")
+        allowed = list(task.get("allowed_tools") or [])
+        out[0]["content"] = system_prompt(
+            task_id=task["task_id"],
+            role=role,
+            allowed_tools=allowed,
+            tool_schemas=TOOL_SCHEMAS,
+            include_tools=(protocol != "qwen3_xml"),
+            protocol=protocol,
+            prompt_mode="minimal",
+        )
+    return out
+
+
+def _tools_for_task(task: dict) -> list[dict]:
+    specs = []
+    for name in task.get("allowed_tools") or []:
+        sch = TOOL_SCHEMAS.get(name) or {}
+        specs.append(
+            {
+                "type": "function",
+                "function": {
+                    "name": name,
+                    "description": sch.get("description", ""),
+                    "parameters": sch.get("parameters", {}),
+                },
+            }
+        )
+    return specs
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inputs", nargs="+", required=True, help="trajectories_passed.jsonl paths")
+    parser.add_argument("--tasks-dirs", nargs="+", required=True)
+    parser.add_argument("--out-dir", required=True)
+    parser.add_argument("--max-per-task", type=int, default=2)
+    parser.add_argument("--rewrite-minimal", action="store_true", help="Context Distillation: replace teacher prompt with minimal student prompt")
+    parser.add_argument("--protocol", default="qwen3_xml")
+    parser.add_argument("--source-type", default="teacher_rejection_sampled")
+    args = parser.parse_args(argv)
+
+    task_map = _load_task_map([Path(p) for p in args.tasks_dirs])
+    drops: Counter[str] = Counter()
+    seen_hashes: set[str] = set()
+    kept_by_task: dict[str, list[dict]] = defaultdict(list)
+    total_in = 0
+
+    for inp in args.inputs:
+        for row in _load_jsonl(Path(inp)):
+            total_in += 1
+            tid = str(row.get("task_id") or "")
+            task = task_map.get(tid)
+            if task is None:
+                drops["unknown_task_id"] += 1
+                continue
+            reason = _check_trajectory(row, task)
+            if reason is not None:
+                drops[reason] += 1
+                continue
+            msgs = list(row.get("messages") or [])
+            if args.rewrite_minimal:
+                msgs = _rewrite_system_minimal(msgs, task, args.protocol)
+            dedup_hash = _sha256(tid + "\n" + canonical_json(msgs))
+            if dedup_hash in seen_hashes:
+                drops["duplicate_trajectory"] += 1
+                continue
+            if len(kept_by_task[tid]) >= args.max_per_task:
+                drops["capped_max_per_task"] += 1
+                continue
+            seen_hashes.add(dedup_hash)
+            record = {
+                "schema_version": SCHEMA_VERSION,
+                "task_id": tid,
+                "task_family": row.get("task_family") or task.get("task_family"),
+                "template_group": row.get("template_group") or task.get("template_group"),
+                "split": "train",
+                "source_type": args.source_type,
+                "review_status": "not_sampled",
+                "teacher_model": row.get("model"),
+                "teacher_revision": row.get("model_revision"),
+                "context_distilled": bool(args.rewrite_minimal),
+                "dedup_hash": dedup_hash,
+                "tools": _tools_for_task(task),
+                "messages": msgs,
+                "verifier_passed": True,
+                "tool_schema_hash": _sha256(canonical_json(TOOL_SCHEMAS)),
+            }
+            kept_by_task[tid].append(record)
+
+    all_rows = [r for tid in sorted(kept_by_task) for r in kept_by_task[tid]]
+    content_hash = _sha256("".join(canonical_json(r) + "\n" for r in all_rows))
+    dataset_id = f"{SCHEMA_VERSION}-{content_hash[:12]}"
+    for r in all_rows:
+        r["dataset_id"] = dataset_id
+
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    jsonl_path = out_dir / "sft_filtered.jsonl"
+    jsonl_path.write_text(
+        "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in all_rows),
+        encoding="utf-8",
+        newline="\n",
+    )
+    manifest = {
+        "schema_version": SCHEMA_VERSION,
+        "dataset_id": dataset_id,
+        "file": jsonl_path.name,
+        "content_hash": content_hash,
+        "n_samples": len(all_rows),
+        "n_tasks": len(kept_by_task),
+        "n_groups": len({r["template_group"] for r in all_rows}),
+        "context_distilled": bool(args.rewrite_minimal),
+        "source_type": args.source_type,
+        "drops": dict(sorted(drops.items())),
+    }
+    (out_dir / "sft_filtered.manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+
+    # Layer 3: Stratified 10% human audit pack (at least 1 per family when available).
+    by_fam: dict[str, list[dict]] = defaultdict(list)
+    for r in all_rows:
+        by_fam[str(r["task_family"])].append(r)
+    n_audit_target = max(1, math.ceil(len(all_rows) * 0.10)) if all_rows else 0
+    audit_rows: list[dict] = []
+    for fam in sorted(by_fam):
+        audit_rows.append(by_fam[fam][0])
+    for r in all_rows:
+        if len(audit_rows) >= n_audit_target:
+            break
+        if r not in audit_rows:
+            audit_rows.append(r)
+
+    audit_lines = [
+        f"# Gate B Human Audit Sample (`{dataset_id}`)",
+        "",
+        f"- Total kept: **{len(all_rows)}** ({len(kept_by_task)} tasks, {manifest['n_groups']} groups)",
+        f"- Total input: {total_in}; dropped: {sum(drops.values())} (`{dict(sorted(drops.items()))}`)",
+        f"- Sampled for audit: **{len(audit_rows)}** (target >= ceil(10%) = {n_audit_target})",
+        "",
+    ]
+    for i, r in enumerate(audit_rows, start=1):
+        user_msg = next((m.get("content", "") for m in r["messages"] if m.get("role") == "user"), "")
+        last_ans = r["messages"][-1].get("content", "")
+        calls = [
+            tc.get("function", {}).get("name")
+            for m in r["messages"] if m.get("role") == "assistant"
+            for tc in (m.get("tool_calls") or [])
+        ]
+        audit_lines += [
+            f"## {i}. `{r['task_id']}` ({r['task_family']} / `{r['template_group']}`)",
+            f"- User: {user_msg}",
+            f"- Tool calls: `{calls}`",
+            f"- Final answer: {last_ans}",
+            "- Verdict: [ ] PASS  [ ] S0  [ ] S1  [ ] S2  [ ] S3",
+            "",
+        ]
+    (out_dir / "audit_sample.md").write_text("\n".join(audit_lines) + "\n", encoding="utf-8", newline="\n")
+    (out_dir / "filter_report.json").write_text(
+        json.dumps({"total_in": total_in, "kept": len(all_rows), "drops": dict(sorted(drops.items())), "audit_count": len(audit_rows)}, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    print(f"filtered: {total_in} -> {len(all_rows)} kept ({len(kept_by_task)} tasks, {manifest['n_groups']} groups), audit_sample={len(audit_rows)}, drops={dict(sorted(drops.items()))}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

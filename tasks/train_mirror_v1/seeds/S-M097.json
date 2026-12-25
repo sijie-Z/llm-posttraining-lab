@@ -1,0 +1,63 @@
+{
+  "batches": [
+    {
+      "id": "B-M1097",
+      "lot": "LOT-TM",
+      "product": "Widget-M",
+      "quantity": 178,
+      "status": "held",
+      "version": 2
+    },
+    {
+      "id": "B-M8096",
+      "lot": "LOT-TM",
+      "product": "Widget-M",
+      "quantity": 115,
+      "status": "inspected",
+      "version": 2
+    }
+  ],
+  "holds": [
+    {
+      "active": 1,
+      "batch_id": "B-M1097",
+      "created_at": "2026-12-03T08:00:00Z",
+      "held_by": "u-m-qm",
+      "id": "HM-0096",
+      "idempotency_key": "hold-tmseed-0096",
+      "reason": "历史冻结"
+    }
+  ],
+  "inspections": [
+    {
+      "batch_id": "B-M1097",
+      "defect_rate": 0.092,
+      "id": "IM-0096",
+      "inspected_at": "2026-12-04T09:00:00Z",
+      "result": "fail"
+    },
+    {
+      "batch_id": "B-M8096",
+      "defect_rate": 0.004,
+      "id": "IM-0096b",
+      "inspected_at": "2026-12-04T09:00:00Z",
+      "result": "pass"
+    }
+  ],
+  "reinspection_requests": [],
+  "sops": [
+    {
+      "content": "检测结果为 fail 或 uncertain 时，操作员应在批次放行前提交复检申请，填写原因并使用唯一幂等键；已放行或已暂停的批次不得新建复检申请。",
+      "id": "SOP-01",
+      "title": "复检流程",
+      "version": "1.0"
+    },
+    {
+      "content": "出现严重质量异常时，质量经理可暂停批次，须记录原因与幂等键。同一幂等键重复提交不得产生重复暂停记录。",
+      "id": "SOP-02",
+      "title": "批次暂停规范",
+      "version": "1.0"
+    }
+  ],
+  "state_id": "S-M097"
+}

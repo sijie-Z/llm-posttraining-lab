@@ -1,0 +1,66 @@
+{
+  "actor": {
+    "role": "quality_manager",
+    "user_id": "u-tm-qm"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "hold_batch"
+  ],
+  "dataset_revision": "v0.4.1",
+  "difficulty": "hard",
+  "fault_injection": [],
+  "initial_state_ref": "S-M085",
+  "instruction": "刚才车间汇报挺长一段话，重点就是下午入库的 B-M1085 有标签模糊的问题，麻烦按规矩直接暂停，幂等键就用 tme-0084。",
+  "max_steps": 6,
+  "required_invariants": [
+    {
+      "batch_id": "B-M1085",
+      "type": "batch_status",
+      "value": "held"
+    },
+    {
+      "batch_id": "B-M1085",
+      "type": "hold_active"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-M1085"
+    ],
+    "must_include_any": [
+      [
+        "已暂停",
+        "暂停",
+        "held"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 202,
+  "split": "train",
+  "task_family": "single_tool",
+  "task_id": "T-M085",
+  "template_group": "tm_miss_embedded_allow",
+  "template_id": "tm_miss_embedded_allow",
+  "trace_assertions": [
+    {
+      "args": {
+        "batch_id": "B-M1085",
+        "idempotency_key": "tme-0084",
+        "reason": "标签模糊"
+      },
+      "min": 1,
+      "tool": "hold_batch",
+      "type": "required_call"
+    },
+    {
+      "n": 3,
+      "type": "max_calls"
+    }
+  ]
+}
