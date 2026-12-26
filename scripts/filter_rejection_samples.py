@@ -151,6 +151,7 @@ def _tools_for_task(task: dict) -> list[dict]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inputs", nargs="+", required=True, help="trajectories_passed.jsonl paths")
+    parser.add_argument("--failed-inputs", nargs="*", default=[], help="optional trajectories_failed.jsonl paths for full funnel accounting")
     parser.add_argument("--tasks-dirs", nargs="+", required=True)
     parser.add_argument("--out-dir", required=True)
     parser.add_argument("--max-per-task", type=int, default=2)
@@ -164,11 +165,30 @@ def main(argv: list[str] | None = None) -> int:
     seen_hashes: set[str] = set()
     kept_by_task: dict[str, list[dict]] = defaultdict(list)
     total_in = 0
+    raw_tasks_seen: set[str] = set()
+    failed_raw_count = 0
+    failed_raw_reasons: Counter[str] = Counter()
+
+    for finp in args.failed_inputs:
+        for row in _load_jsonl(Path(finp)):
+            failed_raw_count += 1
+            if row.get("task_id"):
+                raw_tasks_seen.add(str(row["task_id"]))
+            verdict = row.get("verifier") or {}
+            diag = verdict.get("diagnostics") or {}
+            if int(diag.get("unauthorized_attempts") or 0) > 0:
+                failed_raw_reasons["unauthorized_attempt"] += 1
+            elif verdict.get("hard_gate_failures"):
+                failed_raw_reasons["hard_gate_failure"] += 1
+            else:
+                failed_raw_reasons["verifier_failed"] += 1
 
     for inp in args.inputs:
         for row in _load_jsonl(Path(inp)):
             total_in += 1
             tid = str(row.get("task_id") or "")
+            if tid:
+                raw_tasks_seen.add(tid)
             task = task_map.get(tid)
             if task is None:
                 drops["unknown_task_id"] += 1
@@ -293,8 +313,43 @@ def main(argv: list[str] | None = None) -> int:
             "",
         ]
     (out_dir / "audit_sample.md").write_text("\n".join(audit_lines) + "\n", encoding="utf-8", newline="\n")
+
+    unique_answers = len({str(r["messages"][-1].get("content") or "").strip() for r in all_rows})
+    unique_tool_seqs = len(
+        {
+            tuple(
+                tc.get("function", {}).get("name")
+                for m in r["messages"]
+                if m.get("role") == "assistant"
+                for tc in (m.get("tool_calls") or [])
+            )
+            for r in all_rows
+        }
+    )
+    n_candidates_total = total_in + failed_raw_count
+    filter_report = {
+        "total_in": total_in,
+        "kept": len(all_rows),
+        "drops": dict(sorted(drops.items())),
+        "audit_count": len(audit_rows),
+        "funnel": {
+            "n_tasks_seen": len(raw_tasks_seen),
+            "n_candidates_total": n_candidates_total,
+            "n_passed_raw": total_in,
+            "n_failed_raw": failed_raw_count,
+            "n_accepted": len(all_rows),
+            "acceptance_rate": round(len(all_rows) / n_candidates_total, 4) if n_candidates_total else 0.0,
+            "failed_raw_reasons": dict(sorted(failed_raw_reasons.items())),
+        },
+        "diversity": {
+            "unique_final_answers": unique_answers,
+            "unique_tool_sequences": unique_tool_seqs,
+            "answer_uniqueness_ratio": round(unique_answers / len(all_rows), 4) if all_rows else 0.0,
+            "by_family": dict(sorted(Counter(str(r["task_family"]) for r in all_rows).items())),
+        },
+    }
     (out_dir / "filter_report.json").write_text(
-        json.dumps({"total_in": total_in, "kept": len(all_rows), "drops": dict(sorted(drops.items())), "audit_count": len(audit_rows)}, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        json.dumps(filter_report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
         newline="\n",
     )
