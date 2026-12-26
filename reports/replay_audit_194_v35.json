@@ -1,0 +1,13 @@
+{
+  "blind_turn1_write_rows": 74,
+  "dataset": "data_pilot\\sft_oracle_194\\sft_filtered.jsonl",
+  "env_version": "env-v0.4.2-atomic-state",
+  "error_code_counts": {
+    "FAULT_TRANSIENT": 18
+  },
+  "failed_new_env": 0,
+  "failed_samples": [],
+  "passed_new_env": 194,
+  "state_conflict_calls_in_replay": 0,
+  "total_rows": 194
+}

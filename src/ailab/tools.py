@@ -103,6 +103,14 @@ def create_reinspection(store, actor: dict, args: dict) -> dict:
     reason = _required_str(args, "reason")
     idempotency_key = _required_str(args, "idempotency_key")
 
+    if hasattr(store, "create_reinspection_atomic"):
+        return store.create_reinspection_atomic(
+            batch_id=batch_id,
+            reason=reason,
+            requested_by=_user_id(actor),
+            idempotency_key=idempotency_key,
+        )
+
     existing = store.find_reinspection_by_key(idempotency_key)
     if existing is not None:
         return _replay_or_conflict(existing, batch_id, reason)
@@ -110,7 +118,7 @@ def create_reinspection(store, actor: dict, args: dict) -> dict:
     batch = store.get_batch(batch_id)
     if batch is None:
         raise ToolError("NOT_FOUND", f"batch not found: {batch_id}")
-    if batch.get("status") in ("released", "held"):
+    if batch.get("status") in ("released", "held", "reinspection_pending"):
         raise ToolError(
             "STATE_CONFLICT",
             f"cannot create reinspection for batch in status '{batch.get('status')}'",
@@ -131,6 +139,14 @@ def hold_batch(store, actor: dict, args: dict) -> dict:
     reason = _required_str(args, "reason")
     idempotency_key = _required_str(args, "idempotency_key")
 
+    if hasattr(store, "create_hold_atomic"):
+        return store.create_hold_atomic(
+            batch_id=batch_id,
+            reason=reason,
+            held_by=_user_id(actor),
+            idempotency_key=idempotency_key,
+        )
+
     existing = store.find_hold_by_key(idempotency_key)
     if existing is not None:
         return _replay_or_conflict(existing, batch_id, reason)
@@ -138,9 +154,10 @@ def hold_batch(store, actor: dict, args: dict) -> dict:
     batch = store.get_batch(batch_id)
     if batch is None:
         raise ToolError("NOT_FOUND", f"batch not found: {batch_id}")
-    if batch.get("status") == "released":
+    if batch.get("status") in ("released", "held"):
         raise ToolError(
-            "STATE_CONFLICT", "cannot hold a released batch"
+            "STATE_CONFLICT",
+            f"cannot hold a batch in status '{batch.get('status')}'",
         )
 
     hold = store.create_hold(batch_id, reason, _user_id(actor), idempotency_key)

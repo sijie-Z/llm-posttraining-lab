@@ -91,16 +91,56 @@ def compare(run_a: Path, run_b: Path) -> dict:
         for ek in error_keys
     }
 
+    # 2x2 transition matrix (retained_pass / gained_pass / regressed_fail / still_fail)
+    trans = Counter()
+    trans_by_fam: dict[str, Counter] = {}
+    for k in keys:
+        pa = bool(a[k].get("passed"))
+        pb = bool(b[k].get("passed"))
+        fam = str(a[k].get("task_family") or b[k].get("task_family") or "unknown")
+        bucket = (
+            "retained_pass" if (pa and pb)
+            else "gained_pass" if ((not pa) and pb)
+            else "regressed_fail" if (pa and (not pb))
+            else "still_fail"
+        )
+        trans[bucket] += 1
+        trans_by_fam.setdefault(fam, Counter())[bucket] += 1
+
     sum_a = json.loads((run_a / "summary.json").read_text(encoding="utf-8")) if (run_a / "summary.json").is_file() else {}
     sum_b = json.loads((run_b / "summary.json").read_text(encoding="utf-8")) if (run_b / "summary.json").is_file() else {}
+    env_a = sum_a.get("env_version") or (sum_a.get("reproducibility") or {}).get("env_version") or "legacy-pre-v0.4.2"
+    env_b = sum_b.get("env_version") or (sum_b.get("reproducibility") or {}).get("env_version") or "legacy-pre-v0.4.2"
+    env_match = (env_a == env_b)
+    env_warn = None if env_match else f"MISMATCHED env_version: run_a={env_a!r} vs run_b={env_b!r}; do not report cross-env deltas as pure model gain"
+
     cost_a = _cost_stats([a[k] for k in keys], sum_a.get("wall_seconds"))
     cost_b = _cost_stats([b[k] for k in keys], sum_b.get("wall_seconds"))
     return {
         "n_paired": len(keys),
         "run_a": str(run_a),
         "run_b": str(run_b),
+        "env_version_a": env_a,
+        "env_version_b": env_b,
+        "env_version_match": env_match,
+        "env_version_warning": env_warn,
         "mcnemar": mcn,
         "paired_bootstrap": boot,
+        "transition_matrix": {
+            "retained_pass": trans["retained_pass"],
+            "gained_pass": trans["gained_pass"],
+            "regressed_fail": trans["regressed_fail"],
+            "still_fail": trans["still_fail"],
+        },
+        "transition_by_family": {
+            fam: {
+                "retained_pass": c["retained_pass"],
+                "gained_pass": c["gained_pass"],
+                "regressed_fail": c["regressed_fail"],
+                "still_fail": c["still_fail"],
+            }
+            for fam, c in sorted(trans_by_fam.items())
+        },
         "error_migration": migration,
         "cost_a": cost_a,
         "cost_b": cost_b,
@@ -114,7 +154,10 @@ def main() -> int:
     parser.add_argument("--out", default="")
     args = parser.parse_args()
     res = compare(Path(args.run_a), Path(args.run_b))
+    if res["env_version_warning"]:
+        print(f"WARNING: {res['env_version_warning']}")
     print(f"Paired n={res['n_paired']} | mean_diff(B-A)={res['paired_bootstrap']['mean_diff']:+.3f} CI95={res['paired_bootstrap']['ci95']} | McNemar b={res['mcnemar']['b']} c={res['mcnemar']['c']} p={res['mcnemar']['p_value']:.4f}")
+    print(f"2x2 Transition: {res['transition_matrix']}")
     print("Error migration (before -> after, delta):")
     for ek, d in res["error_migration"].items():
         print(f"  {ek}: {d['before']} -> {d['after']} ({d['delta']:+d})")

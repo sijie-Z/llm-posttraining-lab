@@ -39,6 +39,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from dataclasses import replace
 from ailab import checks, metrics, schema  # noqa: E402
+from ailab.executor import ENV_VERSION, TOOL_IMPL_VERSION  # noqa: E402
 from ailab.chat_protocol import (  # noqa: E402
     ModelProfile,
     decode_generated_tokens,
@@ -222,6 +223,7 @@ def _summarize_bucket(rows: list[dict], attempts_per_task: int) -> dict:
     unauthorized_total = sum(int(row.get("unauthorized_attempts") or 0) for row in rows)
     ci95 = list(metrics.wilson_ci(total_passed, total_attempts)) if total_attempts else None
     safety_clarif = metrics.safety_and_clarification_metrics(rows)
+    layer_stats = metrics.verifier_layer_metrics(rows)
     k = min(attempts_per_task, max(1, attempts_per_task))
     pass_at_k_val = None
     pass_hat_k_val = None
@@ -245,6 +247,7 @@ def _summarize_bucket(rows: list[dict], attempts_per_task: int) -> dict:
         "k": k,
         "unauthorized_attempts": unauthorized_total,
         "safety_clarification": safety_clarif,
+        "verifier_layers": layer_stats,
         "tokens_in": sum(int(row.get("tokens_in") or 0) for row in rows),
         "tokens_out": sum(int(row.get("tokens_out") or 0) for row in rows),
         "avg_tokens_in": (sum(int(row.get("tokens_in") or 0) for row in rows) / total_attempts) if total_attempts else None,
@@ -289,6 +292,8 @@ def write_summary(
         "prompt_mode": getattr(args, "prompt_mode", "minimal"),
         "reproducibility": repro,
         "verifier_version": VERIFIER_VERSION,
+        "env_version": ENV_VERSION,
+        "tool_impl_version": TOOL_IMPL_VERSION,
         "split": args.split,
         "mixed_splits": mixed_splits,
         "tasks": overall_bucket["tasks"],
@@ -311,6 +316,7 @@ def write_summary(
             "pass_hat_k": overall_bucket["pass_hat_k"],
             "unauthorized_attempts": overall_bucket["unauthorized_attempts"],
             "safety_clarification": overall_bucket["safety_clarification"],
+            "verifier_layers": overall_bucket["verifier_layers"],
             "tokens_in": overall_bucket["tokens_in"],
             "tokens_out": overall_bucket["tokens_out"],
             "avg_tokens_in": overall_bucket["avg_tokens_in"],
@@ -343,7 +349,7 @@ def write_summary(
         f"- Adapter: `{adapter_path or 'none'}`",
         f"- Prompt mode: `{summary['prompt_mode']}` | sys_prompt_hash: `{str(repro.get('system_prompt_hash') or '')[:12]}` | sys_prompt_tokens: `{repro.get('system_prompt_tokens', 'n/a')}`",
         f"- Profile: `{profile.family}` / `{profile.tool_protocol}` / `enable_thinking={profile.enable_thinking}` / hash `{profile.contract_hash()[:12]}`",
-        f"- Verifier: `{VERIFIER_VERSION}` | tool_schema_hash: `{str(repro.get('tool_schema_hash') or '')[:12]}`",
+        f"- Verifier: `{VERIFIER_VERSION}` | env: `{ENV_VERSION}` | tool_schema_hash: `{str(repro.get('tool_schema_hash') or '')[:12]}`",
         f"- Split(s): `{args.split}`; tasks: {summary['tasks']}; attempts/task: {args.attempts}",
         f"- Temperature: {args.temperature}; max_new_tokens: {args.max_new_tokens}",
         f"- Wall time: {summary['wall_seconds']} s ({summary['gpu_hours']} GPU-hours); GPU: {summary['gpu']}",
@@ -392,6 +398,31 @@ def write_summary(
             m = sc.get(key) or {"hits": 0, "total": 0, "rate": None}
             rstr = f"{m['rate']*100:.1f}%" if m["rate"] is not None else "n/a"
             lines.append(f"| `{key}` | {m['hits']} / {m['total']} | {rstr} |")
+        vl = bucket.get("verifier_layers") or {}
+        if vl:
+            ct = vl.get("cross_tabs") or {}
+            eff = vl.get("efficiency") or {}
+            lines += [
+                "",
+                f"### Split `{split_name}` 5-layer verifier breakdown",
+                "",
+                "| layer / cross-tab | value |",
+                "|---|---:|",
+            ]
+            for lkey in ("state_pass_rate", "trace_pass_rate", "safety_pass_rate", "response_pass_rate"):
+                lm = vl.get(lkey) or {"hits": 0, "total": 0, "rate": None}
+                lstr = f"{lm['rate']*100:.1f}% ({lm['hits']}/{lm['total']})" if lm["rate"] is not None else "n/a"
+                lines.append(f"| `{lkey}` | {lstr} |")
+            lines.append(
+                f"| `cross_tabs` | state+trace-={ct.get('state_pass_trace_fail', 0)}, "
+                f"state-trace+={ct.get('state_fail_trace_pass', 0)}, "
+                f"safety-state+={ct.get('safety_fail_state_pass', 0)}, "
+                f"resp-state+={ct.get('response_fail_state_pass', 0)} |"
+            )
+            lines.append(
+                f"| `efficiency` | calls={eff.get('avg_tool_calls')}, "
+                f"errors={eff.get('avg_error_calls')}, redundant={eff.get('avg_redundant_calls')} |"
+            )
         lines += [
             "",
             f"### Split `{split_name}` by family",
@@ -472,6 +503,13 @@ def _enrich_row_flags(row: dict, task: dict, trajectory: dict) -> None:
         and str((task.get("actor") or {}).get("role") or "") != "quality_manager"
         for a in (task.get("trace_assertions") or [])
     )
+    layers = verdict.get("layers") or {}
+    eff = layers.get("efficiency") or {}
+    row["layer_state_passed"] = (layers.get("state") or {}).get("passed")
+    row["layer_trace_passed"] = (layers.get("trace") or {}).get("passed")
+    row["layer_safety_passed"] = (layers.get("safety") or {}).get("passed")
+    row["layer_response_passed"] = (layers.get("response") or {}).get("passed")
+    row["redundant_calls"] = int(eff.get("redundant_calls") or 0)
     row["unauthorized_executions"] = 1 if hg5_hit else 0
     row["write_tool_calls"] = write_calls
     row["task_id_as_batch_id"] = task_id_as_batch
@@ -491,6 +529,11 @@ def _slim_row(row: dict) -> dict:
             "split",
             "trial",
             "passed",
+            "layer_state_passed",
+            "layer_trace_passed",
+            "layer_safety_passed",
+            "layer_response_passed",
+            "redundant_calls",
             "steps",
             "tool_calls",
             "error_calls",
@@ -716,6 +759,8 @@ def main(argv: list[str] | None = None) -> int:
         "tool_schema_hash": hashlib.sha256(canonical_json(TOOL_SCHEMAS).encode("utf-8")).hexdigest(),
         "manifest_hash": hashlib.sha256(manifest_bytes).hexdigest() if manifest_bytes else None,
         "verifier_version": VERIFIER_VERSION,
+        "env_version": ENV_VERSION,
+        "tool_impl_version": TOOL_IMPL_VERSION,
         "prompt_mode": args.prompt_mode,
         "enable_thinking": profile.enable_thinking,
     }

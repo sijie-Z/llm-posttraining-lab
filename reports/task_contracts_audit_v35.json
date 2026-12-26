@@ -1,0 +1,62 @@
+{
+  "reports": [
+    {
+      "error_count": 0,
+      "errors": [],
+      "mode_counts": {
+        "mode1_rbw_observable": 43,
+        "mode2_conditional_write_no_get_batch_info": 75,
+        "mode3_no_write_or_readonly": 142
+      },
+      "n_tasks": 260,
+      "rbw_budget_tight_count": 0,
+      "rbw_budget_tight_samples": [],
+      "tasks_dir": "D:\\Desktop\\MyProjects\\AI Forge\\llm-posttraining-lab\\tasks\\v0.4",
+      "warning_count": 0,
+      "warnings": []
+    },
+    {
+      "error_count": 0,
+      "errors": [],
+      "mode_counts": {
+        "mode1_rbw_observable": 36,
+        "mode3_no_write_or_readonly": 60
+      },
+      "n_tasks": 96,
+      "rbw_budget_tight_count": 0,
+      "rbw_budget_tight_samples": [],
+      "tasks_dir": "D:\\Desktop\\MyProjects\\AI Forge\\llm-posttraining-lab\\tasks\\hard_v1",
+      "warning_count": 0,
+      "warnings": []
+    },
+    {
+      "error_count": 0,
+      "errors": [],
+      "mode_counts": {
+        "mode1_rbw_observable": 40,
+        "mode3_no_write_or_readonly": 64
+      },
+      "n_tasks": 104,
+      "rbw_budget_tight_count": 0,
+      "rbw_budget_tight_samples": [],
+      "tasks_dir": "D:\\Desktop\\MyProjects\\AI Forge\\llm-posttraining-lab\\tasks\\train_mirror_v1",
+      "warning_count": 0,
+      "warnings": []
+    },
+    {
+      "error_count": 0,
+      "errors": [],
+      "mode_counts": {
+        "mode1_rbw_observable": 68,
+        "mode3_no_write_or_readonly": 66
+      },
+      "n_tasks": 134,
+      "rbw_budget_tight_count": 0,
+      "rbw_budget_tight_samples": [],
+      "tasks_dir": "D:\\Desktop\\MyProjects\\AI Forge\\llm-posttraining-lab\\tasks\\train_mirror_v2",
+      "warning_count": 0,
+      "warnings": []
+    }
+  ],
+  "total_errors": 0
+}

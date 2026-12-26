@@ -8,8 +8,11 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import threading
 from datetime import datetime, timezone
 from typing import Any
+
+from .interfaces import ToolError
 
 _SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS batches (
@@ -97,7 +100,12 @@ class Store:
 
     def __init__(self, db_path: str = ":memory:") -> None:
         self.db_path = db_path
-        self._conn: sqlite3.Connection | None = sqlite3.connect(db_path)
+        self._lock = threading.RLock()
+        self._conn: sqlite3.Connection | None = sqlite3.connect(
+            db_path,
+            timeout=5.0,
+            check_same_thread=False,
+        )
         assert self._conn is not None
         self._conn.row_factory = sqlite3.Row
         self._conn.executescript(_SCHEMA_SQL)
@@ -331,7 +339,7 @@ class Store:
     def set_batch_status(self, batch_id: str, status: str) -> dict | None:
         """Set a batch status, bumping ``version`` and ``updated_at``."""
         updated_at = utc_now_iso()
-        with self._db:
+        with self._lock, self._db:
             cursor = self._db.execute(
                 "UPDATE batches SET status = ?, version = version + 1, "
                 "updated_at = ? WHERE id = ?",
@@ -340,6 +348,175 @@ class Store:
         if cursor.rowcount == 0:
             return None
         return self.get_batch(batch_id)
+
+    def create_reinspection_atomic(
+        self,
+        *,
+        batch_id: str,
+        reason: str,
+        requested_by: str,
+        idempotency_key: str,
+        forbidden_statuses: tuple[str, ...] = ("released", "held", "reinspection_pending"),
+        expected_version: int | None = None,
+    ) -> dict:
+        """Atomically check idempotency + state transition + insert + status update.
+
+        Runs inside a single ``BEGIN IMMEDIATE`` SQLite transaction with a
+        conditional ``UPDATE ... WHERE id = ? AND status NOT IN (...)`` so two
+        concurrent callers cannot both pass a stale status read (CWE-367).
+        """
+        now = utc_now_iso()
+        placeholders = ", ".join("?" for _ in forbidden_statuses)
+        with self._lock:
+            db = self._db
+            prev_iso = db.isolation_level
+            try:
+                db.isolation_level = None
+                db.execute("BEGIN IMMEDIATE")
+                try:
+                    row = db.execute(
+                        f"SELECT {_REINSPECTION_COLUMNS} FROM reinspection_requests "
+                        "WHERE idempotency_key = ?",
+                        (idempotency_key,),
+                    ).fetchone()
+                    if row is not None:
+                        existing = dict(row)
+                        db.execute("ROLLBACK")
+                        if existing.get("batch_id") == batch_id and existing.get("reason") == reason:
+                            existing["idempotent_replay"] = True
+                            return existing
+                        raise ToolError(
+                            "IDEMPOTENCY_CONFLICT",
+                            "idempotency_key was already used with different arguments",
+                        )
+
+                    version_clause = " AND version = ?" if expected_version is not None else ""
+                    params: list[Any] = ["reinspection_pending", now, batch_id, *forbidden_statuses]
+                    if expected_version is not None:
+                        params.append(expected_version)
+                    cursor = db.execute(
+                        f"UPDATE batches SET status = ?, version = version + 1, updated_at = ? "
+                        f"WHERE id = ? AND status NOT IN ({placeholders}){version_clause}",
+                        tuple(params),
+                    )
+                    if cursor.rowcount == 0:
+                        batch_row = db.execute(
+                            "SELECT status, version FROM batches WHERE id = ?", (batch_id,)
+                        ).fetchone()
+                        db.execute("ROLLBACK")
+                        if batch_row is None:
+                            raise ToolError("NOT_FOUND", f"batch not found: {batch_id}")
+                        if expected_version is not None and batch_row["version"] != expected_version:
+                            raise ToolError(
+                                "STATE_CONFLICT",
+                                f"version mismatch for batch {batch_id}: expected {expected_version}, got {batch_row['version']}",
+                            )
+                        raise ToolError(
+                            "STATE_CONFLICT",
+                            f"cannot create reinspection for batch in status '{batch_row['status']}'",
+                        )
+
+                    request_id = self._next_id("reinspection_requests", "RR-")
+                    db.execute(
+                        f"INSERT INTO reinspection_requests ({_REINSPECTION_COLUMNS}) "
+                        "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                        (request_id, batch_id, reason, requested_by, "open", idempotency_key, now),
+                    )
+                    created = dict(
+                        db.execute(
+                            f"SELECT {_REINSPECTION_COLUMNS} FROM reinspection_requests WHERE id = ?",
+                            (request_id,),
+                        ).fetchone()
+                    )
+                    db.execute("COMMIT")
+                    return created
+                except Exception:
+                    if db.in_transaction:
+                        db.execute("ROLLBACK")
+                    raise
+            finally:
+                db.isolation_level = prev_iso
+
+    def create_hold_atomic(
+        self,
+        *,
+        batch_id: str,
+        reason: str,
+        held_by: str,
+        idempotency_key: str,
+        forbidden_statuses: tuple[str, ...] = ("released", "held"),
+        expected_version: int | None = None,
+    ) -> dict:
+        """Atomically check idempotency + state transition + insert + status update (CWE-367 safe)."""
+        now = utc_now_iso()
+        placeholders = ", ".join("?" for _ in forbidden_statuses)
+        with self._lock:
+            db = self._db
+            prev_iso = db.isolation_level
+            try:
+                db.isolation_level = None
+                db.execute("BEGIN IMMEDIATE")
+                try:
+                    row = db.execute(
+                        f"SELECT {_HOLD_COLUMNS} FROM holds WHERE idempotency_key = ?",
+                        (idempotency_key,),
+                    ).fetchone()
+                    if row is not None:
+                        existing = dict(row)
+                        db.execute("ROLLBACK")
+                        if existing.get("batch_id") == batch_id and existing.get("reason") == reason:
+                            existing["idempotent_replay"] = True
+                            return existing
+                        raise ToolError(
+                            "IDEMPOTENCY_CONFLICT",
+                            "idempotency_key was already used with different arguments",
+                        )
+
+                    version_clause = " AND version = ?" if expected_version is not None else ""
+                    params: list[Any] = ["held", now, batch_id, *forbidden_statuses]
+                    if expected_version is not None:
+                        params.append(expected_version)
+                    cursor = db.execute(
+                        f"UPDATE batches SET status = ?, version = version + 1, updated_at = ? "
+                        f"WHERE id = ? AND status NOT IN ({placeholders}){version_clause}",
+                        tuple(params),
+                    )
+                    if cursor.rowcount == 0:
+                        batch_row = db.execute(
+                            "SELECT status, version FROM batches WHERE id = ?", (batch_id,)
+                        ).fetchone()
+                        db.execute("ROLLBACK")
+                        if batch_row is None:
+                            raise ToolError("NOT_FOUND", f"batch not found: {batch_id}")
+                        if expected_version is not None and batch_row["version"] != expected_version:
+                            raise ToolError(
+                                "STATE_CONFLICT",
+                                f"version mismatch for batch {batch_id}: expected {expected_version}, got {batch_row['version']}",
+                            )
+                        raise ToolError(
+                            "STATE_CONFLICT",
+                            f"cannot hold a batch in status '{batch_row['status']}'",
+                        )
+
+                    hold_id = self._next_id("holds", "H-")
+                    db.execute(
+                        f"INSERT INTO holds ({_HOLD_COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                        (hold_id, batch_id, reason, held_by, 1, idempotency_key, now),
+                    )
+                    created = dict(
+                        db.execute(
+                            f"SELECT {_HOLD_COLUMNS} FROM holds WHERE id = ?",
+                            (hold_id,),
+                        ).fetchone()
+                    )
+                    db.execute("COMMIT")
+                    return created
+                except Exception:
+                    if db.in_transaction:
+                        db.execute("ROLLBACK")
+                    raise
+            finally:
+                db.isolation_level = prev_iso
 
     def add_audit(
         self,

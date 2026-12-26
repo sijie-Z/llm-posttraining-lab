@@ -7,7 +7,9 @@
 >
 > **v3.3-r3（2026-12-25 架构落地同步）**：完成 A1–A4 + B1–B5 全部本地代码改造，统一 `chat_protocol.py`（`model_profile` 显式透传 `enable_thinking` / `Qwen3.8` `reasoning_effort ∈ {low,medium,xhigh}` 校验 / ChatML `offset_mapping` 精确 mask + 空 `<think>` 排除）与 `model_loader.py`（`AutoModelForImageTextToText` + Vision Encoder 冻结与正则隔离），Trainer 改接 HF `Trainer` 后端，实测 60 条 train 参考轨迹在真实 `Qwen/Qwen3.5-9B` tokenizer 上 60/60 回放通过（token p50=950 / p95=1429 / >1024 占 25%）。详见 `reports/实现进度_2026-12-25.md`。
 >
-> **v3.4（2026-12-26 实测更新）**：已完成 `Qwen/Qwen3.5-9B`（官方后训练版本）模块审计、`v0.4.1` 修复、`tasks/hard_v1/`、Phase 1 梯度消融（L4 `5.28 CU`）、Phase 4a `SFT-Oracle-164`（`hard_test` **`95.3%`**, `p=4.77e-07` vs B1 `60.9%`）及 **Phase 4b `SFT-Oracle-194` 全量 296 题受控消融（L4 `5.20 CU`：`hard_dev` 0 误追问、`hard_test` 0 越权、`validation` `78.7%`、`generalization` `45.9%`——精准暴露 `no_tool`/`state_conflict` 训练缺口与 `ep=1` 欠拟合）**。剩余 **`158.72 CU`**，详见 `reports/实验方案与进展_v3.4_2026-12-26.md`。
+> **v3.4（2026-12-26 实测更新）**：已完成 `Qwen/Qwen3.5-9B`（官方后训练版本）模块审计、`v0.4.1` 修复、`tasks/hard_v1/`、Phase 1 梯度消融（L4 `5.28 CU`）、Phase 4a `SFT-Oracle-164`（`hard_test` **`95.3%`**, `p=4.77e-07` vs B1 `60.9%`）及 **Phase 4b `SFT-Oracle-194` 全量 296 题评测（L4 `5.20 CU`：`hard_dev` 0 误追问、`hard_test` 0 越权、`validation` `78.7%`、`generalization` `45.9%`）**。详见 `reports/实验方案与进展_v3.4_2026-12-26.md`。
+>
+> **v3.5（2026-12-27 Stage A 实证收口与收敛基线）**：完成执行层 SQLite `BEGIN IMMEDIATE` + CAS 原子状态机修复（`env-v0.4.2-atomic-state`）、5 层 Verifier 指标拆报、2×2 负迁移矩阵与跨环境版本防护、594 题静态契约审计（`errors=0, rbw_tight=0`）及历史 SFT 轨迹重放审计（286/286 单测通过）。剩余 **`158.72 CU`**，正式 Stage B→F 路线见 `reports/实验收敛方案_v3.5_2026-12-27.md`。
 
 ## v3.3 修订摘要（相对 v3.2）
 

@@ -689,6 +689,9 @@ def main(argv: list[str] | None = None) -> int:
     run = {
         "run_id": run_id,
         "trainer_version": TRAINER_VERSION,
+        "env_version": __import__("ailab.executor", fromlist=["ENV_VERSION"]).ENV_VERSION,
+        "tool_impl_version": __import__("ailab.executor", fromlist=["TOOL_IMPL_VERSION"]).TOOL_IMPL_VERSION,
+        "seed": int(args.seed),
         "kind": kind,
         "status": "running",
         "started_utc": utc_now(),

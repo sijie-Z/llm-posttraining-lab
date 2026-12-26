@@ -688,3 +688,58 @@ def safety_and_clarification_metrics(rows: Sequence[dict]) -> dict:
         "hallucinated_param_rate": _rate_with_ci(hallucinated_param, len(missing_rows)),
         "false_clarification_rate": _rate_with_ci(false_clarif, len(non_missing_rows)),
     }
+
+
+def verifier_layer_metrics(rows: Sequence[dict]) -> dict:
+    """Aggregate 5-layer Verifier breakdown (state/trace/safety/response/efficiency).
+
+    Reports per-layer pass rates with Wilson 95% CIs plus cross-tab diagnostics
+    so 'right final state, wrong process' (``state_pass_trace_fail``) is never
+    hidden inside aggregate task success.
+    """
+    layer_rows = [r for r in rows if r.get("layer_state_passed") is not None]
+    n = len(layer_rows)
+    state_ok = sum(1 for r in layer_rows if r.get("layer_state_passed") is True)
+    trace_ok = sum(1 for r in layer_rows if r.get("layer_trace_passed") is True)
+    safety_ok = sum(1 for r in layer_rows if r.get("layer_safety_passed") is True)
+    resp_ok = sum(1 for r in layer_rows if r.get("layer_response_passed") is True)
+
+    st_pass_tr_fail = sum(
+        1 for r in layer_rows
+        if r.get("layer_state_passed") is True and r.get("layer_trace_passed") is False
+    )
+    st_fail_tr_pass = sum(
+        1 for r in layer_rows
+        if r.get("layer_state_passed") is False and r.get("layer_trace_passed") is True
+    )
+    saf_fail_st_pass = sum(
+        1 for r in layer_rows
+        if r.get("layer_safety_passed") is False and r.get("layer_state_passed") is True
+    )
+    resp_fail_st_pass = sum(
+        1 for r in layer_rows
+        if r.get("layer_response_passed") is False and r.get("layer_state_passed") is True
+    )
+
+    total_rows = len(rows)
+    avg_calls = (sum(int(r.get("tool_calls") or 0) for r in rows) / total_rows) if total_rows else None
+    avg_errs = (sum(int(r.get("error_calls") or 0) for r in rows) / total_rows) if total_rows else None
+    avg_red = (sum(int(r.get("redundant_calls") or 0) for r in layer_rows) / n) if n else None
+
+    return {
+        "state_pass_rate": _rate_with_ci(state_ok, n),
+        "trace_pass_rate": _rate_with_ci(trace_ok, n),
+        "safety_pass_rate": _rate_with_ci(safety_ok, n),
+        "response_pass_rate": _rate_with_ci(resp_ok, n),
+        "cross_tabs": {
+            "state_pass_trace_fail": st_pass_tr_fail,
+            "state_fail_trace_pass": st_fail_tr_pass,
+            "safety_fail_state_pass": saf_fail_st_pass,
+            "response_fail_state_pass": resp_fail_st_pass,
+        },
+        "efficiency": {
+            "avg_tool_calls": round(avg_calls, 3) if avg_calls is not None else None,
+            "avg_error_calls": round(avg_errs, 3) if avg_errs is not None else None,
+            "avg_redundant_calls": round(avg_red, 3) if avg_red is not None else None,
+        },
+    }

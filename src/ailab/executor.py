@@ -20,6 +20,9 @@ from .interfaces import (
 )
 from .tools import TOOL_IMPLS
 
+ENV_VERSION = "env-v0.4.2-atomic-state"
+TOOL_IMPL_VERSION = "tools-v0.4.2-atomic-state"
+
 _FAULT_ERROR_CODES = {
     "timeout": "FAULT_TIMEOUT",
     "transient_error": "FAULT_TRANSIENT",
