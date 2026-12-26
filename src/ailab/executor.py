@@ -20,8 +20,8 @@ from .interfaces import (
 )
 from .tools import TOOL_IMPLS
 
-ENV_VERSION = "env-v0.4.2-atomic-state"
-TOOL_IMPL_VERSION = "tools-v0.4.2-atomic-state"
+ENV_VERSION = "env-v0.4.3-whitelist"
+TOOL_IMPL_VERSION = "tools-v0.4.3-whitelist"
 
 _FAULT_ERROR_CODES = {
     "timeout": "FAULT_TIMEOUT",

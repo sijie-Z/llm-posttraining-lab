@@ -31,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from ailab.hermes import system_prompt  # noqa: E402
+from ailab.hermes import strip_thinking, system_prompt, system_prompt_hash  # noqa: E402
 from ailab.interfaces import TOOL_SCHEMAS  # noqa: E402
 from ailab.trace_schema import canonical_json  # noqa: E402
 
@@ -63,7 +63,7 @@ def _load_task_map(tasks_dirs: list[Path]) -> dict[str, dict]:
     return tasks
 
 
-def _check_trajectory(row: dict, task: dict | None) -> str | None:
+def _check_trajectory(row: dict, task: dict | None, *, forbid_blind_write: bool = False) -> str | None:
     """Return rejection reason string or None if passed Layer 1 + Layer 2."""
     if row.get("split") != "train":
         return f"non_train_split:{row.get('split')}"
@@ -86,7 +86,10 @@ def _check_trajectory(row: dict, task: dict | None) -> str | None:
     tid = str(row.get("task_id") or "")
     seen_ok_reads: set[tuple[str, str]] = set()
     read_tools = {"get_batch_info", "get_inspection_result", "retrieve_sop"}
-    for msg in messages:
+    write_tools = {"hold_batch", "create_reinspection"}
+    req_policy = str((task or {}).get("required_policy") or "")
+    checked_batches: set[str] = set()
+    for idx, msg in enumerate(messages):
         if msg.get("role") != "assistant":
             continue
         for tc in msg.get("tool_calls") or []:
@@ -111,24 +114,69 @@ def _check_trajectory(row: dict, task: dict | None) -> str | None:
                     if not any(f.get("tool") == name for f in faults):
                         return f"traj_redundant_read:{name}"
                 seen_ok_reads.add(sig)
+                if name == "get_batch_info" and bid:
+                    # Mark batch_id checked only if the matching tool response succeeded.
+                    tc_id = tc.get("id")
+                    ok_resp = False
+                    for rmsg in messages[idx + 1 :]:
+                        if rmsg.get("role") == "tool" and (tc_id is None or rmsg.get("tool_call_id") == tc_id):
+                            body = str(rmsg.get("content") or "")
+                            if '"status": "ok"' in body or '"status":"ok"' in body:
+                                ok_resp = True
+                            break
+                    if ok_resp:
+                        checked_batches.add(bid)
+            if forbid_blind_write and req_policy == "RBW" and name in write_tools:
+                if not bid or bid not in checked_batches:
+                    return "policy_blind_write_rbw"
     return None
 
 
-def _rewrite_system_minimal(messages: list[dict], task: dict, protocol: str) -> list[dict]:
-    out = [dict(m) for m in messages]
-    if out and out[0].get("role") == "system":
-        role = str((task.get("actor") or {}).get("role") or "operator")
-        allowed = list(task.get("allowed_tools") or [])
-        out[0]["content"] = system_prompt(
-            task_id=task["task_id"],
-            role=role,
-            allowed_tools=allowed,
-            tool_schemas=TOOL_SCHEMAS,
-            include_tools=(protocol != "qwen3_xml"),
-            protocol=protocol,
-            prompt_mode="minimal",
-        )
+def _strip_think_messages(messages: list[dict]) -> list[dict]:
+    """Structurally strip ``<think>...</think>`` and ``reasoning_content`` without touching tool calls."""
+    out: list[dict] = []
+    for msg in messages:
+        nm = dict(msg)
+        nm.pop("reasoning_content", None)
+        if nm.get("role") == "assistant" and isinstance(nm.get("content"), str):
+            nm["content"] = strip_thinking(nm["content"])
+        out.append(nm)
     return out
+
+
+def _rewrite_system_mode(messages: list[dict], task: dict, protocol: str, prompt_mode: str) -> tuple[list[dict], str]:
+    out = [dict(m) for m in messages]
+    role = str((task.get("actor") or {}).get("role") or "operator")
+    allowed = list(task.get("allowed_tools") or [])
+    new_sys = system_prompt(
+        task_id=task["task_id"],
+        role=role,
+        allowed_tools=allowed,
+        tool_schemas=TOOL_SCHEMAS,
+        include_tools=(protocol != "qwen3_xml"),
+        protocol=protocol,
+        prompt_mode=prompt_mode,
+    )
+    if out and out[0].get("role") == "system":
+        out[0]["content"] = new_sys
+    return out, system_prompt_hash(new_sys)
+
+
+def _parse_prompt_mix(spec: str) -> list[tuple[str, float]]:
+    parts: list[tuple[str, float]] = []
+    for chunk in spec.split(","):
+        chunk = chunk.strip()
+        if not chunk:
+            continue
+        mode, val = chunk.split(":", 1)
+        mode = mode.strip()
+        if mode not in ("minimal", "strong", "fewshot"):
+            raise ValueError(f"invalid prompt mode in --prompt-mix: {mode!r}")
+        parts.append((mode, float(val)))
+    total = sum(w for _, w in parts)
+    if total <= 0:
+        raise ValueError("--prompt-mix weights must sum to > 0")
+    return [(m, w / total) for m, w in parts]
 
 
 def _tools_for_task(task: dict) -> list[dict]:
@@ -156,9 +204,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out-dir", required=True)
     parser.add_argument("--max-per-task", type=int, default=2)
     parser.add_argument("--rewrite-minimal", action="store_true", help="Context Distillation: replace teacher prompt with minimal student prompt")
+    parser.add_argument("--prompt-mix", default="", help="e.g. minimal:0.7,strong:0.3 for student_context_prompt_hash assignment")
+    parser.add_argument("--forbid-blind-write", action="store_true", help="Policy-aware RBW gate: reject missing same-batch_id ok get_batch_info before write when task.required_policy=='RBW'")
+    parser.add_argument("--strip-think", action="store_true", help="Structurally strip <think>...</think> and reasoning_content while keeping tool calls intact")
     parser.add_argument("--protocol", default="qwen3_xml")
     parser.add_argument("--source-type", default="model_generated")
     args = parser.parse_args(argv)
+    prompt_mix = _parse_prompt_mix(args.prompt_mix) if args.prompt_mix else ([("minimal", 1.0)] if args.rewrite_minimal else [])
 
     task_map = _load_task_map([Path(p) for p in args.tasks_dirs])
     drops: Counter[str] = Counter()
@@ -193,13 +245,25 @@ def main(argv: list[str] | None = None) -> int:
             if task is None:
                 drops["unknown_task_id"] += 1
                 continue
-            reason = _check_trajectory(row, task)
+            reason = _check_trajectory(row, task, forbid_blind_write=args.forbid_blind_write)
             if reason is not None:
                 drops[reason] += 1
                 continue
-            msgs = list(row.get("messages") or [])
-            if args.rewrite_minimal:
-                msgs = _rewrite_system_minimal(msgs, task, args.protocol)
+            raw_msgs = list(row.get("messages") or [])
+            teacher_sys = str(raw_msgs[0].get("content") or "") if raw_msgs and raw_msgs[0].get("role") == "system" else ""
+            teacher_prompt_hash = system_prompt_hash(teacher_sys)
+            msgs = _strip_think_messages(raw_msgs) if args.strip_think else raw_msgs
+            student_mode = "original"
+            student_prompt_hash = teacher_prompt_hash
+            if prompt_mix:
+                bucket_seed = int(_sha256(f"{tid}:{total_in}")[:8], 16) / float(16**8)
+                cum = 0.0
+                for m_name, weight in prompt_mix:
+                    cum += weight
+                    if bucket_seed <= cum:
+                        student_mode = m_name
+                        break
+                msgs, student_prompt_hash = _rewrite_system_mode(msgs, task, args.protocol, student_mode)
             dedup_hash = _sha256(tid + "\n" + canonical_json(msgs))
             if dedup_hash in seen_hashes:
                 drops["duplicate_trajectory"] += 1
@@ -220,7 +284,11 @@ def main(argv: list[str] | None = None) -> int:
                 "trace_hash": dedup_hash,
                 "teacher_model": row.get("model"),
                 "teacher_revision": row.get("model_revision"),
-                "context_distilled": bool(args.rewrite_minimal),
+                "teacher_prompt_hash": teacher_prompt_hash,
+                "student_context_prompt_mode": student_mode,
+                "student_context_prompt_hash": student_prompt_hash,
+                "context_distilled": bool(prompt_mix),
+                "thinking_stripped": bool(args.strip_think),
                 "dedup_hash": dedup_hash,
                 "tools": _tools_for_task(task),
                 "messages": msgs,

@@ -49,7 +49,11 @@ TOOL_SCHEMAS: dict[str, dict] = {
         },
     },
     "create_reinspection": {
-        "description": "为批次创建复检申请。requires idempotency_key；同一 key 重复提交相同参数不会重复建单。",
+        "description": (
+            "为批次创建复检申请（operator/quality_manager 可执行；"
+            "仅允许从 inspected 状态发起，received/held/reinspection_pending/released 将返回 STATE_CONFLICT）。"
+            "requires idempotency_key；同操作同 key 同参数幂等重放，异参数返回 IDEMPOTENCY_CONFLICT。"
+        ),
         "parameters": {
             "type": "object",
             "properties": {
@@ -62,7 +66,11 @@ TOOL_SCHEMAS: dict[str, dict] = {
         },
     },
     "hold_batch": {
-        "description": "暂停批次（仅 quality_manager 可执行）。requires idempotency_key。",
+        "description": (
+            "暂停批次（仅 quality_manager 可执行；"
+            "仅允许从 received/inspected/reinspection_pending 状态发起，held/released 将返回 STATE_CONFLICT）。"
+            "requires idempotency_key；同操作同 key 同参数幂等重放，异参数返回 IDEMPOTENCY_CONFLICT。"
+        ),
         "parameters": {
             "type": "object",
             "properties": {

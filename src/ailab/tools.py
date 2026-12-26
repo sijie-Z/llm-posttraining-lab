@@ -118,7 +118,7 @@ def create_reinspection(store, actor: dict, args: dict) -> dict:
     batch = store.get_batch(batch_id)
     if batch is None:
         raise ToolError("NOT_FOUND", f"batch not found: {batch_id}")
-    if batch.get("status") in ("released", "held", "reinspection_pending"):
+    if batch.get("status") not in ("inspected",):
         raise ToolError(
             "STATE_CONFLICT",
             f"cannot create reinspection for batch in status '{batch.get('status')}'",
@@ -154,7 +154,7 @@ def hold_batch(store, actor: dict, args: dict) -> dict:
     batch = store.get_batch(batch_id)
     if batch is None:
         raise ToolError("NOT_FOUND", f"batch not found: {batch_id}")
-    if batch.get("status") in ("released", "held"):
+    if batch.get("status") not in ("received", "inspected", "reinspection_pending"):
         raise ToolError(
             "STATE_CONFLICT",
             f"cannot hold a batch in status '{batch.get('status')}'",

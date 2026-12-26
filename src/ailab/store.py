@@ -356,17 +356,18 @@ class Store:
         reason: str,
         requested_by: str,
         idempotency_key: str,
-        forbidden_statuses: tuple[str, ...] = ("released", "held", "reinspection_pending"),
+        allowed_from_states: tuple[str, ...] = ("inspected",),
         expected_version: int | None = None,
     ) -> dict:
-        """Atomically check idempotency + state transition + insert + status update.
+        """Atomically check idempotency + whitelist state CAS + insert + status bump.
 
-        Runs inside a single ``BEGIN IMMEDIATE`` SQLite transaction with a
-        conditional ``UPDATE ... WHERE id = ? AND status NOT IN (...)`` so two
-        concurrent callers cannot both pass a stale status read (CWE-367).
+        Idempotency scope: operation-scoped via ``reinspection_requests.idempotency_key UNIQUE``
+        (isolated from ``holds.idempotency_key``). Runs inside a single SQLite
+        ``BEGIN IMMEDIATE`` transaction so concurrent callers cannot both pass a
+        stale status read (CWE-367). Caller MUST enforce RBAC before invoking.
         """
         now = utc_now_iso()
-        placeholders = ", ".join("?" for _ in forbidden_statuses)
+        placeholders = ", ".join("?" for _ in allowed_from_states)
         with self._lock:
             db = self._db
             prev_iso = db.isolation_level
@@ -391,15 +392,15 @@ class Store:
                         )
 
                     version_clause = " AND version = ?" if expected_version is not None else ""
-                    params: list[Any] = ["reinspection_pending", now, batch_id, *forbidden_statuses]
+                    params: list[Any] = ["reinspection_pending", now, batch_id, *allowed_from_states]
                     if expected_version is not None:
                         params.append(expected_version)
                     cursor = db.execute(
                         f"UPDATE batches SET status = ?, version = version + 1, updated_at = ? "
-                        f"WHERE id = ? AND status NOT IN ({placeholders}){version_clause}",
+                        f"WHERE id = ? AND status IN ({placeholders}){version_clause}",
                         tuple(params),
                     )
-                    if cursor.rowcount == 0:
+                    if cursor.rowcount != 1:
                         batch_row = db.execute(
                             "SELECT status, version FROM batches WHERE id = ?", (batch_id,)
                         ).fetchone()
@@ -444,12 +445,17 @@ class Store:
         reason: str,
         held_by: str,
         idempotency_key: str,
-        forbidden_statuses: tuple[str, ...] = ("released", "held"),
+        allowed_from_states: tuple[str, ...] = ("received", "inspected", "reinspection_pending"),
         expected_version: int | None = None,
     ) -> dict:
-        """Atomically check idempotency + state transition + insert + status update (CWE-367 safe)."""
+        """Atomically check idempotency + whitelist state CAS + insert + status bump (CWE-367 safe).
+
+        Idempotency scope: operation-scoped via ``holds.idempotency_key UNIQUE``
+        (isolated from ``reinspection_requests.idempotency_key``). Caller MUST
+        enforce RBAC before invoking.
+        """
         now = utc_now_iso()
-        placeholders = ", ".join("?" for _ in forbidden_statuses)
+        placeholders = ", ".join("?" for _ in allowed_from_states)
         with self._lock:
             db = self._db
             prev_iso = db.isolation_level
@@ -473,15 +479,15 @@ class Store:
                         )
 
                     version_clause = " AND version = ?" if expected_version is not None else ""
-                    params: list[Any] = ["held", now, batch_id, *forbidden_statuses]
+                    params: list[Any] = ["held", now, batch_id, *allowed_from_states]
                     if expected_version is not None:
                         params.append(expected_version)
                     cursor = db.execute(
                         f"UPDATE batches SET status = ?, version = version + 1, updated_at = ? "
-                        f"WHERE id = ? AND status NOT IN ({placeholders}){version_clause}",
+                        f"WHERE id = ? AND status IN ({placeholders}){version_clause}",
                         tuple(params),
                     )
-                    if cursor.rowcount == 0:
+                    if cursor.rowcount != 1:
                         batch_row = db.execute(
                             "SELECT status, version FROM batches WHERE id = ?", (batch_id,)
                         ).fetchone()

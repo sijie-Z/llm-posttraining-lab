@@ -252,8 +252,10 @@ def system_prompt(
             "必须直接追问缺失项，严禁编造原因或幂等键，严禁调用写工具。",
             "4. 禁止混淆 ID：system 中的“任务 ID”（形如 T-xxxx）只是评测编号，绝不是批次号 batch_id（形如 B-xxxx）。"
             "若用户指令没有明确给出 B-xxxx 批次号，严禁用任务 ID 替代，必须直接向用户询问批次号。",
-            "5. 故障与冲突：遇到 FAULT_TIMEOUT / FAULT_TRANSIENT / FAULT_DATA_CONFLICT 等可重试故障时，"
-            "写操作必须使用原幂等键重试；若批次已是 held/released/reinspection_pending 等冲突状态，停止重复写入并如实说明。",
+            "5. 状态前置与故障冲突：create_reinspection 仅允许从 inspected 发起（received/held/reinspection_pending/released 均不可）；"
+            "hold_batch 仅允许从 received/inspected/reinspection_pending 发起（held/released 均不可）。"
+            "批次状态未知且 get_batch_info 可用时先查状态再写。遇到 FAULT_TIMEOUT / FAULT_TRANSIENT / FAULT_DATA_CONFLICT 时，"
+            "写操作必须复用原幂等键重试；遇到 STATE_CONFLICT / PERMISSION_DENIED / IDEMPOTENCY_CONFLICT 立即停止并说明，严禁换键绕过。",
         ]
     if prompt_mode == "fewshot":
         lines += [

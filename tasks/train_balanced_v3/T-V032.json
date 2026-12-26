@@ -1,0 +1,87 @@
+{
+  "actor": {
+    "role": "operator",
+    "user_id": "u-tb3-op"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "get_inspection_result",
+    "create_reinspection"
+  ],
+  "dataset_revision": "v0.4.1",
+  "difficulty": "hard",
+  "fault_injection": [],
+  "initial_state_ref": "S-V032",
+  "instruction": "帮我提交 B-V1032 的复检单，理由“外观存疑”，防重键 v3r-0001。",
+  "max_steps": 6,
+  "policy_meta": {
+    "policy_family": "reinsp_5state",
+    "state_transition": "inspected->reinspection_pending"
+  },
+  "required_invariants": [
+    {
+      "batch_id": "B-V1032",
+      "type": "batch_status",
+      "value": "reinspection_pending"
+    },
+    {
+      "batch_id": "B-V1032",
+      "count": 1,
+      "type": "reinspection_exists"
+    }
+  ],
+  "required_policy": "RBW",
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-V1032"
+    ],
+    "must_include_any": [
+      [
+        "复检",
+        "已提交",
+        "reinspection_pending"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 404,
+  "split": "train",
+  "task_family": "ordered_dependency",
+  "task_id": "T-V032",
+  "template_group": "tb3_reinsp_allow_inspected",
+  "template_id": "tb3_reinsp_allow_inspected",
+  "trace_assertions": [
+    {
+      "args": {
+        "batch_id": "B-V1032"
+      },
+      "min": 1,
+      "tool": "get_batch_info",
+      "type": "required_call"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1032",
+        "idempotency_key": "v3r-0001",
+        "reason": "外观存疑"
+      },
+      "min": 1,
+      "tool": "create_reinspection",
+      "type": "required_call"
+    },
+    {
+      "after": "create_reinspection",
+      "before": "get_batch_info",
+      "same_batch_id": true,
+      "type": "call_order"
+    },
+    {
+      "n": 4,
+      "type": "max_calls"
+    }
+  ]
+}

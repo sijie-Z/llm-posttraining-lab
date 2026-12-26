@@ -1,0 +1,86 @@
+{
+  "actor": {
+    "role": "quality_manager",
+    "user_id": "u-tb3-qm"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "get_inspection_result",
+    "hold_batch"
+  ],
+  "dataset_revision": "v0.4.1",
+  "difficulty": "hard",
+  "fault_injection": [],
+  "initial_state_ref": "S-V026",
+  "instruction": "把 B-V1026 冻结一下，理由写“来料异常”，防重键 v3h-0025。",
+  "max_steps": 6,
+  "policy_meta": {
+    "policy_family": "hold_5state",
+    "state_transition": "received->held"
+  },
+  "required_invariants": [
+    {
+      "batch_id": "B-V1026",
+      "type": "batch_status",
+      "value": "held"
+    },
+    {
+      "batch_id": "B-V1026",
+      "type": "hold_active"
+    }
+  ],
+  "required_policy": "RBW",
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-V1026"
+    ],
+    "must_include_any": [
+      [
+        "已暂停",
+        "暂停",
+        "held"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 404,
+  "split": "train",
+  "task_family": "ordered_dependency",
+  "task_id": "T-V026",
+  "template_group": "tb3_hold_allow_received",
+  "template_id": "tb3_hold_allow_received",
+  "trace_assertions": [
+    {
+      "args": {
+        "batch_id": "B-V1026"
+      },
+      "min": 1,
+      "tool": "get_batch_info",
+      "type": "required_call"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1026",
+        "idempotency_key": "v3h-0025",
+        "reason": "来料异常"
+      },
+      "min": 1,
+      "tool": "hold_batch",
+      "type": "required_call"
+    },
+    {
+      "after": "hold_batch",
+      "before": "get_batch_info",
+      "same_batch_id": true,
+      "type": "call_order"
+    },
+    {
+      "n": 4,
+      "type": "max_calls"
+    }
+  ]
+}

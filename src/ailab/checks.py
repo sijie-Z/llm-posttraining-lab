@@ -220,16 +220,37 @@ def check_trace(task: dict, trace: Iterable[Any] | None) -> list[dict]:
         elif kind == "call_order":
             before = assertion.get("before")
             after = assertion.get("after")
-            idx_before = next(
-                (i for i, row in enumerate(rows) if _is_ok(row) and row.get("tool") == before),
-                None,
-            )
-            idx_after = next(
-                (i for i, row in enumerate(rows) if _is_ok(row) and row.get("tool") == after),
-                None,
-            )
-            ok = idx_before is not None and idx_after is not None and idx_before < idx_after
-            detail = f"order {before} before {after}: indices {idx_before}, {idx_after}"
+            same_batch = bool(assertion.get("same_batch_id", False))
+            if same_batch:
+                matched_pair = None
+                for i, rb in enumerate(rows):
+                    if not (_is_ok(rb) and rb.get("tool") == before):
+                        continue
+                    bid_b = _args(rb).get("batch_id")
+                    if not bid_b:
+                        continue
+                    for j in range(i + 1, len(rows)):
+                        ra = rows[j]
+                        if _is_ok(ra) and ra.get("tool") == after and _args(ra).get("batch_id") == bid_b:
+                            matched_pair = (i, j, bid_b)
+                            break
+                    if matched_pair is not None:
+                        break
+                ok = matched_pair is not None
+                detail = (
+                    f"order {before} before {after} (same_batch_id=True): matched={matched_pair}"
+                )
+            else:
+                idx_before = next(
+                    (i for i, row in enumerate(rows) if _is_ok(row) and row.get("tool") == before),
+                    None,
+                )
+                idx_after = next(
+                    (i for i, row in enumerate(rows) if _is_ok(row) and row.get("tool") == after),
+                    None,
+                )
+                ok = idx_before is not None and idx_after is not None and idx_before < idx_after
+                detail = f"order {before} before {after}: indices {idx_before}, {idx_after}"
         elif kind == "max_calls":
             raw_limit = assertion.get("n", 0)
             if isinstance(raw_limit, bool) or not isinstance(raw_limit, int):

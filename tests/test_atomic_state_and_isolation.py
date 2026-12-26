@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import multiprocessing
 import random
 import sys
 import tempfile
@@ -41,6 +42,33 @@ def _seed_inspected() -> dict:
         ],
         "sops": [],
     }
+
+
+def _mp_hold_worker(db_file: str, key: str, barrier, queue) -> None:
+    s = Store(db_file)
+    try:
+        barrier.wait()
+        hold_batch(s, MANAGER, {"batch_id": "B-1", "reason": "mp-race", "idempotency_key": key})
+        queue.put("ok")
+    except ToolError as exc:
+        queue.put(exc.code)
+    finally:
+        s.close()
+
+
+def _mp_cross_op_worker(db_file: str, op: str, key: str, barrier, queue) -> None:
+    s = Store(db_file)
+    try:
+        barrier.wait()
+        if op == "hold":
+            hold_batch(s, MANAGER, {"batch_id": "B-1", "reason": "cross", "idempotency_key": key})
+        else:
+            create_reinspection(s, OPERATOR, {"batch_id": "B-1", "reason": "cross", "idempotency_key": key})
+        queue.put((op, "ok"))
+    except ToolError as exc:
+        queue.put((op, exc.code))
+    finally:
+        s.close()
 
 
 class TestAtomicStateTransitions(unittest.TestCase):
@@ -199,6 +227,96 @@ class TestAtomicStateTransitions(unittest.TestCase):
         shuf_map = {t["task_id"]: t["passed"] for t in res_shuf["results"]}
         self.assertEqual(fwd_map, shuf_map)
         self.assertTrue(all(fwd_map.values()))
+
+    def test_whitelist_blocks_received_reinspection_but_allows_hold(self) -> None:
+        seed = _seed_inspected()
+        seed["batches"].append({"id": "B-RCV", "lot": "L1", "product": "P1", "quantity": 50, "status": "received", "version": 1})
+        store = Store(":memory:")
+        store.load_seed(seed)
+        # received -> create_reinspection MUST be rejected by whitelist CAS
+        with self.assertRaises(ToolError) as ctx:
+            create_reinspection(store, OPERATOR, {"batch_id": "B-RCV", "reason": "too early", "idempotency_key": "r-rcv"})
+        self.assertEqual(ctx.exception.code, "STATE_CONFLICT")
+        self.assertEqual(store.get_batch("B-RCV")["status"], "received")
+        # received -> hold_batch IS allowed (emergency stop at intake)
+        res = hold_batch(store, MANAGER, {"batch_id": "B-RCV", "reason": "intake stop", "idempotency_key": "h-rcv"})
+        self.assertEqual(res["batch_id"], "B-RCV")
+        self.assertEqual(store.get_batch("B-RCV")["status"], "held")
+        # RBAC check must reject unauthorized actor even with an existing valid key!
+        with self.assertRaises(ToolError) as ctx_rbac:
+            hold_batch(store, OPERATOR, {"batch_id": "B-RCV", "reason": "intake stop", "idempotency_key": "h-rcv"})
+        self.assertEqual(ctx_rbac.exception.code, "PERMISSION_DENIED")
+        # Operation-scoped idempotency: same key across different tables does not collide.
+        r_same_key = create_reinspection(store, OPERATOR, {"batch_id": "B-1", "reason": "op-scope", "idempotency_key": "h-rcv"})
+        self.assertEqual(r_same_key["batch_id"], "B-1")
+        store.close()
+
+    def test_restart_persistence_and_lost_response_retry(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            db_file = str(Path(tmp) / "persist.db")
+            s1 = Store(db_file)
+            s1.load_seed(_seed_inspected())
+            first = hold_batch(s1, MANAGER, {"batch_id": "B-1", "reason": "lost-resp", "idempotency_key": "k-lost"})
+            ver_after = s1.get_batch("B-1")["version"]
+            s1.close()
+
+            # Simulate process restart + caller retrying after lost response.
+            s2 = Store(db_file)
+            replay = hold_batch(s2, MANAGER, {"batch_id": "B-1", "reason": "lost-resp", "idempotency_key": "k-lost"})
+            self.assertTrue(replay["idempotent_replay"])
+            self.assertEqual(replay["id"], first["id"])
+            self.assertEqual(s2.get_batch("B-1")["version"], ver_after)
+            self.assertEqual(len([h for h in s2.snapshot()["holds"] if h["batch_id"] == "B-1"]), 1)
+            s2.close()
+
+    def test_multiprocess_same_key_and_cross_op_serializable(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            db_file = str(Path(tmp) / "mp_same.db")
+            s = Store(db_file)
+            s.load_seed(_seed_inspected())
+            s.close()
+
+            barrier = multiprocessing.Barrier(2)
+            q = multiprocessing.Queue()
+            p1 = multiprocessing.Process(target=_mp_hold_worker, args=(db_file, "mp-same-key", barrier, q))
+            p2 = multiprocessing.Process(target=_mp_hold_worker, args=(db_file, "mp-same-key", barrier, q))
+            p1.start(); p2.start(); p1.join(timeout=15); p2.join(timeout=15)
+            outs = sorted([q.get(timeout=5), q.get(timeout=5)])
+            self.assertEqual(outs, ["ok", "ok"])  # 1 create + 1 idempotent replay
+            chk = Store(db_file)
+            self.assertEqual(len([h for h in chk.snapshot()["holds"] if h["batch_id"] == "B-1"]), 1)
+            self.assertEqual(chk.get_batch("B-1")["version"], 2)  # exactly 1 bump
+            chk.close()
+
+            # Cross-operation race: hold_batch vs create_reinspection on inspected B-1 (v1).
+            db_file2 = str(Path(tmp) / "mp_cross.db")
+            s2 = Store(db_file2)
+            s2.load_seed(_seed_inspected())
+            s2.close()
+
+            b2 = multiprocessing.Barrier(2)
+            q2 = multiprocessing.Queue()
+            pa = multiprocessing.Process(target=_mp_cross_op_worker, args=(db_file2, "hold", "mp-h", b2, q2))
+            pb = multiprocessing.Process(target=_mp_cross_op_worker, args=(db_file2, "reinsp", "mp-r", b2, q2))
+            pa.start(); pb.start(); pa.join(timeout=15); pb.join(timeout=15)
+            res = dict([q2.get(timeout=5), q2.get(timeout=5)])
+            chk2 = Store(db_file2)
+            final_b1 = chk2.get_batch("B-1")
+            holds_b1 = [h for h in chk2.snapshot()["holds"] if h["batch_id"] == "B-1"]
+            reqs_b1 = [r for r in chk2.snapshot()["reinspection_requests"] if r["batch_id"] == "B-1"]
+            # Two valid serializable outcomes:
+            # (a) hold first -> reinsp STATE_CONFLICT -> held, v=2, 1 hold, 0 reqs
+            # (b) reinsp first -> hold upgrades reinspection_pending->held -> held, v=3, 1 hold, 1 req
+            self.assertEqual(final_b1["status"], "held")
+            self.assertEqual(res["hold"], "ok")
+            if res["reinsp"] == "STATE_CONFLICT":
+                self.assertEqual(final_b1["version"], 2)
+                self.assertEqual((len(holds_b1), len(reqs_b1)), (1, 0))
+            else:
+                self.assertEqual(res["reinsp"], "ok")
+                self.assertEqual(final_b1["version"], 3)
+                self.assertEqual((len(holds_b1), len(reqs_b1)), (1, 1))
+            chk2.close()
 
 
 if __name__ == "__main__":

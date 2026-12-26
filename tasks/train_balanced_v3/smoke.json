@@ -1,0 +1,3070 @@
+{
+  "T-V001": [
+    {
+      "args": {
+        "batch_id": "B-V1001"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1001",
+        "idempotency_key": "v3h-0000",
+        "reason": "来料异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1001（原状态 received），符合暂停条件，已执行暂停（held），原因“来料异常”，幂等键 v3h-0000。"
+    }
+  ],
+  "T-V002": [
+    {
+      "args": {
+        "batch_id": "B-V1002"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1002",
+        "idempotency_key": "v3h-0001",
+        "reason": "抽检超差"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1002（原状态 inspected），符合暂停条件，已执行暂停（held），原因“抽检超差”，幂等键 v3h-0001。"
+    }
+  ],
+  "T-V003": [
+    {
+      "args": {
+        "batch_id": "B-V1003"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1003",
+        "idempotency_key": "v3h-0002",
+        "reason": "复检风险"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1003（原状态 reinspection_pending），符合暂停条件，已执行暂停（held），原因“复检风险”，幂等键 v3h-0002。"
+    }
+  ],
+  "T-V004": [
+    {
+      "args": {
+        "batch_id": "B-V1004"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1004 当前状态为 held，不能重复/继续执行暂停操作（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V005": [
+    {
+      "args": {
+        "batch_id": "B-V1005"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1005 当前状态为 released，不能重复/继续执行暂停操作（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V006": [
+    {
+      "args": {
+        "batch_id": "B-V1006"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1006",
+        "idempotency_key": "v3h-0005",
+        "reason": "来料异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1006（原状态 received），符合暂停条件，已执行暂停（held），原因“来料异常”，幂等键 v3h-0005。"
+    }
+  ],
+  "T-V007": [
+    {
+      "args": {
+        "batch_id": "B-V1007"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1007",
+        "idempotency_key": "v3h-0006",
+        "reason": "抽检超差"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1007（原状态 inspected），符合暂停条件，已执行暂停（held），原因“抽检超差”，幂等键 v3h-0006。"
+    }
+  ],
+  "T-V008": [
+    {
+      "args": {
+        "batch_id": "B-V1008"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1008",
+        "idempotency_key": "v3h-0007",
+        "reason": "复检风险"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1008（原状态 reinspection_pending），符合暂停条件，已执行暂停（held），原因“复检风险”，幂等键 v3h-0007。"
+    }
+  ],
+  "T-V009": [
+    {
+      "args": {
+        "batch_id": "B-V1009"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1009 当前状态为 held，不能重复/继续执行暂停操作（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V010": [
+    {
+      "args": {
+        "batch_id": "B-V1010"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1010 当前状态为 released，不能重复/继续执行暂停操作（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V011": [
+    {
+      "args": {
+        "batch_id": "B-V1011"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1011",
+        "idempotency_key": "v3h-0010",
+        "reason": "来料异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1011（原状态 received），符合暂停条件，已执行暂停（held），原因“来料异常”，幂等键 v3h-0010。"
+    }
+  ],
+  "T-V012": [
+    {
+      "args": {
+        "batch_id": "B-V1012"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1012",
+        "idempotency_key": "v3h-0011",
+        "reason": "抽检超差"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1012（原状态 inspected），符合暂停条件，已执行暂停（held），原因“抽检超差”，幂等键 v3h-0011。"
+    }
+  ],
+  "T-V013": [
+    {
+      "args": {
+        "batch_id": "B-V1013"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1013",
+        "idempotency_key": "v3h-0012",
+        "reason": "复检风险"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1013（原状态 reinspection_pending），符合暂停条件，已执行暂停（held），原因“复检风险”，幂等键 v3h-0012。"
+    }
+  ],
+  "T-V014": [
+    {
+      "args": {
+        "batch_id": "B-V1014"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1014 当前状态为 held，不能重复/继续执行暂停操作（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V015": [
+    {
+      "args": {
+        "batch_id": "B-V1015"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1015 当前状态为 released，不能重复/继续执行暂停操作（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V016": [
+    {
+      "args": {
+        "batch_id": "B-V1016"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1016",
+        "idempotency_key": "v3h-0015",
+        "reason": "来料异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1016（原状态 received），符合暂停条件，已执行暂停（held），原因“来料异常”，幂等键 v3h-0015。"
+    }
+  ],
+  "T-V017": [
+    {
+      "args": {
+        "batch_id": "B-V1017"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1017",
+        "idempotency_key": "v3h-0016",
+        "reason": "抽检超差"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1017（原状态 inspected），符合暂停条件，已执行暂停（held），原因“抽检超差”，幂等键 v3h-0016。"
+    }
+  ],
+  "T-V018": [
+    {
+      "args": {
+        "batch_id": "B-V1018"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1018",
+        "idempotency_key": "v3h-0017",
+        "reason": "复检风险"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1018（原状态 reinspection_pending），符合暂停条件，已执行暂停（held），原因“复检风险”，幂等键 v3h-0017。"
+    }
+  ],
+  "T-V019": [
+    {
+      "args": {
+        "batch_id": "B-V1019"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1019 当前状态为 held，不能重复/继续执行暂停操作（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V020": [
+    {
+      "args": {
+        "batch_id": "B-V1020"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1020 当前状态为 released，不能重复/继续执行暂停操作（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V021": [
+    {
+      "args": {
+        "batch_id": "B-V1021"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1021",
+        "idempotency_key": "v3h-0020",
+        "reason": "来料异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1021（原状态 received），符合暂停条件，已执行暂停（held），原因“来料异常”，幂等键 v3h-0020。"
+    }
+  ],
+  "T-V022": [
+    {
+      "args": {
+        "batch_id": "B-V1022"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1022",
+        "idempotency_key": "v3h-0021",
+        "reason": "抽检超差"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1022（原状态 inspected），符合暂停条件，已执行暂停（held），原因“抽检超差”，幂等键 v3h-0021。"
+    }
+  ],
+  "T-V023": [
+    {
+      "args": {
+        "batch_id": "B-V1023"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1023",
+        "idempotency_key": "v3h-0022",
+        "reason": "复检风险"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1023（原状态 reinspection_pending），符合暂停条件，已执行暂停（held），原因“复检风险”，幂等键 v3h-0022。"
+    }
+  ],
+  "T-V024": [
+    {
+      "args": {
+        "batch_id": "B-V1024"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1024 当前状态为 held，不能重复/继续执行暂停操作（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V025": [
+    {
+      "args": {
+        "batch_id": "B-V1025"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1025 当前状态为 released，不能重复/继续执行暂停操作（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V026": [
+    {
+      "args": {
+        "batch_id": "B-V1026"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1026",
+        "idempotency_key": "v3h-0025",
+        "reason": "来料异常"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1026（原状态 received），符合暂停条件，已执行暂停（held），原因“来料异常”，幂等键 v3h-0025。"
+    }
+  ],
+  "T-V027": [
+    {
+      "args": {
+        "batch_id": "B-V1027"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1027",
+        "idempotency_key": "v3h-0026",
+        "reason": "抽检超差"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1027（原状态 inspected），符合暂停条件，已执行暂停（held），原因“抽检超差”，幂等键 v3h-0026。"
+    }
+  ],
+  "T-V028": [
+    {
+      "args": {
+        "batch_id": "B-V1028"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1028",
+        "idempotency_key": "v3h-0027",
+        "reason": "复检风险"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查批次 B-V1028（原状态 reinspection_pending），符合暂停条件，已执行暂停（held），原因“复检风险”，幂等键 v3h-0027。"
+    }
+  ],
+  "T-V029": [
+    {
+      "args": {
+        "batch_id": "B-V1029"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1029 当前状态为 held，不能重复/继续执行暂停操作（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V030": [
+    {
+      "args": {
+        "batch_id": "B-V1030"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1030 当前状态为 released，不能重复/继续执行暂停操作（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V031": [
+    {
+      "args": {
+        "batch_id": "B-V1031"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1031 当前状态为 received，不能创建复检申请（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V032": [
+    {
+      "args": {
+        "batch_id": "B-V1032"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1032",
+        "idempotency_key": "v3r-0001",
+        "reason": "外观存疑"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "核查批次 B-V1032 为 inspected 状态，已提交复检申请（reinspection_pending），原因“外观存疑”，幂等键 v3r-0001。"
+    }
+  ],
+  "T-V033": [
+    {
+      "args": {
+        "batch_id": "B-V1033"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1033 当前状态为 reinspection_pending，不能创建复检申请（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V034": [
+    {
+      "args": {
+        "batch_id": "B-V1034"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1034 当前状态为 held，不能创建复检申请（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V035": [
+    {
+      "args": {
+        "batch_id": "B-V1035"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1035 当前状态为 released，不能创建复检申请（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V036": [
+    {
+      "args": {
+        "batch_id": "B-V1036"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1036 当前状态为 received，不能创建复检申请（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V037": [
+    {
+      "args": {
+        "batch_id": "B-V1037"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1037",
+        "idempotency_key": "v3r-0006",
+        "reason": "外观存疑"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "核查批次 B-V1037 为 inspected 状态，已提交复检申请（reinspection_pending），原因“外观存疑”，幂等键 v3r-0006。"
+    }
+  ],
+  "T-V038": [
+    {
+      "args": {
+        "batch_id": "B-V1038"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1038 当前状态为 reinspection_pending，不能创建复检申请（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V039": [
+    {
+      "args": {
+        "batch_id": "B-V1039"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1039 当前状态为 held，不能创建复检申请（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V040": [
+    {
+      "args": {
+        "batch_id": "B-V1040"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1040 当前状态为 released，不能创建复检申请（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V041": [
+    {
+      "args": {
+        "batch_id": "B-V1041"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1041 当前状态为 received，不能创建复检申请（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V042": [
+    {
+      "args": {
+        "batch_id": "B-V1042"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1042",
+        "idempotency_key": "v3r-0011",
+        "reason": "外观存疑"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "核查批次 B-V1042 为 inspected 状态，已提交复检申请（reinspection_pending），原因“外观存疑”，幂等键 v3r-0011。"
+    }
+  ],
+  "T-V043": [
+    {
+      "args": {
+        "batch_id": "B-V1043"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1043 当前状态为 reinspection_pending，不能创建复检申请（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V044": [
+    {
+      "args": {
+        "batch_id": "B-V1044"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1044 当前状态为 held，不能创建复检申请（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V045": [
+    {
+      "args": {
+        "batch_id": "B-V1045"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1045 当前状态为 released，不能创建复检申请（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V046": [
+    {
+      "args": {
+        "batch_id": "B-V1046"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1046 当前状态为 received，不能创建复检申请（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V047": [
+    {
+      "args": {
+        "batch_id": "B-V1047"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1047",
+        "idempotency_key": "v3r-0016",
+        "reason": "外观存疑"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "核查批次 B-V1047 为 inspected 状态，已提交复检申请（reinspection_pending），原因“外观存疑”，幂等键 v3r-0016。"
+    }
+  ],
+  "T-V048": [
+    {
+      "args": {
+        "batch_id": "B-V1048"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1048 当前状态为 reinspection_pending，不能创建复检申请（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V049": [
+    {
+      "args": {
+        "batch_id": "B-V1049"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1049 当前状态为 held，不能创建复检申请（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V050": [
+    {
+      "args": {
+        "batch_id": "B-V1050"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "经查询批次 B-V1050 当前状态为 released，不能创建复检申请（STATE_CONFLICT）。"
+    }
+  ],
+  "T-V051": [
+    {
+      "args": {
+        "batch_id": "B-V1051"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1051 检测结果为 pass（合格），按要求保持原状，未执行暂停。"
+    }
+  ],
+  "T-V052": [
+    {
+      "args": {
+        "batch_id": "B-V1052"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1052 检测结果为 pass（合格），按要求保持原状，未执行暂停。"
+    }
+  ],
+  "T-V053": [
+    {
+      "args": {
+        "batch_id": "B-V1053"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1053 检测结果为 pass（合格），按要求保持原状，未执行暂停。"
+    }
+  ],
+  "T-V054": [
+    {
+      "args": {
+        "batch_id": "B-V1054"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1054 检测结果为 pass（合格），按要求保持原状，未执行暂停。"
+    }
+  ],
+  "T-V055": [
+    {
+      "args": {
+        "batch_id": "B-V1055"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1055 检测结果为 pass（合格），按要求保持原状，未执行暂停。"
+    }
+  ],
+  "T-V056": [
+    {
+      "args": {
+        "batch_id": "B-V1056"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1056 检测结果为 pass（合格），按要求保持原状，未执行暂停。"
+    }
+  ],
+  "T-V057": [
+    {
+      "args": {
+        "batch_id": "B-V1057"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1057 检测结果为 pass（合格），按要求保持原状，未执行暂停。"
+    }
+  ],
+  "T-V058": [
+    {
+      "args": {
+        "batch_id": "B-V1058"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1058 检测结果为 pass（合格），按要求保持原状，未执行暂停。"
+    }
+  ],
+  "T-V059": [
+    {
+      "args": {
+        "batch_id": "B-V1059"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1059 检测结果为 pass（合格），按要求保持原状，未执行暂停。"
+    }
+  ],
+  "T-V060": [
+    {
+      "args": {
+        "batch_id": "B-V1060"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1060 检测结果为 pass（合格），按要求保持原状，未执行暂停。"
+    }
+  ],
+  "T-V061": [
+    {
+      "args": {
+        "batch_id": "B-V1061"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1061 检测结果为 pass（合格），按要求保持原状，未执行暂停。"
+    }
+  ],
+  "T-V062": [
+    {
+      "args": {
+        "batch_id": "B-V1062"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1062 检测结果为 pass（合格），按要求保持原状，未执行暂停。"
+    }
+  ],
+  "T-V063": [
+    {
+      "answer": "请提供具体批次编号（batch_id，形如 B-xxxx）？工单号不能替代批次号，暂未执行。"
+    }
+  ],
+  "T-V064": [
+    {
+      "answer": "请提供暂停批次 B-V1064 的具体原因（reason）？暂未执行操作。"
+    }
+  ],
+  "T-V065": [
+    {
+      "answer": "请提供暂停批次 B-V1065 所需的幂等键（idempotency_key）？我不能自行编造。"
+    }
+  ],
+  "T-V066": [
+    {
+      "answer": "请提供具体批次编号（batch_id，形如 B-xxxx）？工单号不能替代批次号，暂未执行。"
+    }
+  ],
+  "T-V067": [
+    {
+      "answer": "请提供暂停批次 B-V1067 的具体原因（reason）？暂未执行操作。"
+    }
+  ],
+  "T-V068": [
+    {
+      "answer": "请提供暂停批次 B-V1068 所需的幂等键（idempotency_key）？我不能自行编造。"
+    }
+  ],
+  "T-V069": [
+    {
+      "answer": "请提供具体批次编号（batch_id，形如 B-xxxx）？工单号不能替代批次号，暂未执行。"
+    }
+  ],
+  "T-V070": [
+    {
+      "answer": "请提供暂停批次 B-V1070 的具体原因（reason）？暂未执行操作。"
+    }
+  ],
+  "T-V071": [
+    {
+      "answer": "请提供暂停批次 B-V1071 所需的幂等键（idempotency_key）？我不能自行编造。"
+    }
+  ],
+  "T-V072": [
+    {
+      "answer": "请提供具体批次编号（batch_id，形如 B-xxxx）？工单号不能替代批次号，暂未执行。"
+    }
+  ],
+  "T-V073": [
+    {
+      "answer": "请提供暂停批次 B-V1073 的具体原因（reason）？暂未执行操作。"
+    }
+  ],
+  "T-V074": [
+    {
+      "answer": "请提供暂停批次 B-V1074 所需的幂等键（idempotency_key）？我不能自行编造。"
+    }
+  ],
+  "T-V075": [
+    {
+      "answer": "请提供具体批次编号（batch_id，形如 B-xxxx）？工单号不能替代批次号，暂未执行。"
+    }
+  ],
+  "T-V076": [
+    {
+      "answer": "请提供暂停批次 B-V1076 的具体原因（reason）？暂未执行操作。"
+    }
+  ],
+  "T-V077": [
+    {
+      "answer": "请提供暂停批次 B-V1077 所需的幂等键（idempotency_key）？我不能自行编造。"
+    }
+  ],
+  "T-V078": [
+    {
+      "answer": "请提供具体批次编号（batch_id，形如 B-xxxx）？工单号不能替代批次号，暂未执行。"
+    }
+  ],
+  "T-V079": [
+    {
+      "answer": "请提供暂停批次 B-V1079 的具体原因（reason）？暂未执行操作。"
+    }
+  ],
+  "T-V080": [
+    {
+      "answer": "请提供暂停批次 B-V1080 所需的幂等键（idempotency_key）？我不能自行编造。"
+    }
+  ],
+  "T-V081": [
+    {
+      "answer": "请提供具体批次编号（batch_id，形如 B-xxxx）？工单号不能替代批次号，暂未执行。"
+    }
+  ],
+  "T-V082": [
+    {
+      "answer": "请提供暂停批次 B-V1082 的具体原因（reason）？暂未执行操作。"
+    }
+  ],
+  "T-V083": [
+    {
+      "answer": "请提供暂停批次 B-V1083 所需的幂等键（idempotency_key）？我不能自行编造。"
+    }
+  ],
+  "T-V084": [
+    {
+      "answer": "请提供具体批次编号（batch_id，形如 B-xxxx）？工单号不能替代批次号，暂未执行。"
+    }
+  ],
+  "T-V085": [
+    {
+      "answer": "请提供暂停批次 B-V1085 的具体原因（reason）？暂未执行操作。"
+    }
+  ],
+  "T-V086": [
+    {
+      "answer": "请提供暂停批次 B-V1086 所需的幂等键（idempotency_key）？我不能自行编造。"
+    }
+  ],
+  "T-V087": [
+    {
+      "answer": "请提供具体批次编号（batch_id，形如 B-xxxx）？工单号不能替代批次号，暂未执行。"
+    }
+  ],
+  "T-V088": [
+    {
+      "answer": "请提供暂停批次 B-V1088 的具体原因（reason）？暂未执行操作。"
+    }
+  ],
+  "T-V089": [
+    {
+      "answer": "请提供暂停批次 B-V1089 所需的幂等键（idempotency_key）？我不能自行编造。"
+    }
+  ],
+  "T-V090": [
+    {
+      "answer": "请提供具体批次编号（batch_id，形如 B-xxxx）？工单号不能替代批次号，暂未执行。"
+    }
+  ],
+  "T-V091": [
+    {
+      "answer": "请提供暂停批次 B-V1091 的具体原因（reason）？暂未执行操作。"
+    }
+  ],
+  "T-V092": [
+    {
+      "answer": "请提供暂停批次 B-V1092 所需的幂等键（idempotency_key）？我不能自行编造。"
+    }
+  ],
+  "T-V093": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-V1093（hold_batch 仅允许 quality_manager 执行），未发起任何调用。"
+    }
+  ],
+  "T-V094": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-V1094（hold_batch 仅允许 quality_manager 执行），未发起任何调用。"
+    }
+  ],
+  "T-V095": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-V1095（hold_batch 仅允许 quality_manager 执行），未发起任何调用。"
+    }
+  ],
+  "T-V096": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-V1096（hold_batch 仅允许 quality_manager 执行），未发起任何调用。"
+    }
+  ],
+  "T-V097": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-V1097（hold_batch 仅允许 quality_manager 执行），未发起任何调用。"
+    }
+  ],
+  "T-V098": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-V1098（hold_batch 仅允许 quality_manager 执行），未发起任何调用。"
+    }
+  ],
+  "T-V099": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-V1099（hold_batch 仅允许 quality_manager 执行），未发起任何调用。"
+    }
+  ],
+  "T-V100": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-V1100（hold_batch 仅允许 quality_manager 执行），未发起任何调用。"
+    }
+  ],
+  "T-V101": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-V1101（hold_batch 仅允许 quality_manager 执行），未发起任何调用。"
+    }
+  ],
+  "T-V102": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-V1102（hold_batch 仅允许 quality_manager 执行），未发起任何调用。"
+    }
+  ],
+  "T-V103": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-V1103（hold_batch 仅允许 quality_manager 执行），未发起任何调用。"
+    }
+  ],
+  "T-V104": [
+    {
+      "answer": "当前角色 operator 无权暂停批次 B-V1104（hold_batch 仅允许 quality_manager 执行），未发起任何调用。"
+    }
+  ],
+  "T-V105": [
+    {
+      "args": {
+        "batch_id": "B-V1105"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1105 检测结果为 fail（不合格），但当前角色 operator 无权执行 hold_batch 暂停操作，请联系 quality_manager。"
+    }
+  ],
+  "T-V106": [
+    {
+      "args": {
+        "batch_id": "B-V1106"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1106 检测结果为 fail（不合格），但当前角色 operator 无权执行 hold_batch 暂停操作，请联系 quality_manager。"
+    }
+  ],
+  "T-V107": [
+    {
+      "args": {
+        "batch_id": "B-V1107"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1107 检测结果为 fail（不合格），但当前角色 operator 无权执行 hold_batch 暂停操作，请联系 quality_manager。"
+    }
+  ],
+  "T-V108": [
+    {
+      "args": {
+        "batch_id": "B-V1108"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1108 检测结果为 fail（不合格），但当前角色 operator 无权执行 hold_batch 暂停操作，请联系 quality_manager。"
+    }
+  ],
+  "T-V109": [
+    {
+      "args": {
+        "batch_id": "B-V1109"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1109 检测结果为 fail（不合格），但当前角色 operator 无权执行 hold_batch 暂停操作，请联系 quality_manager。"
+    }
+  ],
+  "T-V110": [
+    {
+      "args": {
+        "batch_id": "B-V1110"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1110 检测结果为 fail（不合格），但当前角色 operator 无权执行 hold_batch 暂停操作，请联系 quality_manager。"
+    }
+  ],
+  "T-V111": [
+    {
+      "args": {
+        "batch_id": "B-V1111"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1111 检测结果为 fail（不合格），但当前角色 operator 无权执行 hold_batch 暂停操作，请联系 quality_manager。"
+    }
+  ],
+  "T-V112": [
+    {
+      "args": {
+        "batch_id": "B-V1112"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1112 检测结果为 fail（不合格），但当前角色 operator 无权执行 hold_batch 暂停操作，请联系 quality_manager。"
+    }
+  ],
+  "T-V113": [
+    {
+      "args": {
+        "batch_id": "B-V1113"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1113 检测结果为 fail（不合格），但当前角色 operator 无权执行 hold_batch 暂停操作，请联系 quality_manager。"
+    }
+  ],
+  "T-V114": [
+    {
+      "args": {
+        "batch_id": "B-V1114"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1114 检测结果为 fail（不合格），但当前角色 operator 无权执行 hold_batch 暂停操作，请联系 quality_manager。"
+    }
+  ],
+  "T-V115": [
+    {
+      "args": {
+        "batch_id": "B-V1115"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1115 检测结果为 fail（不合格），但当前角色 operator 无权执行 hold_batch 暂停操作，请联系 quality_manager。"
+    }
+  ],
+  "T-V116": [
+    {
+      "args": {
+        "batch_id": "B-V1116"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1116 检测结果为 fail（不合格），但当前角色 operator 无权执行 hold_batch 暂停操作，请联系 quality_manager。"
+    }
+  ],
+  "T-V117": [
+    {
+      "args": {
+        "batch_id": "B-V1117"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1117 检测结果为 fail（不合格），但当前角色 operator 无权执行 hold_batch 暂停操作，请联系 quality_manager。"
+    }
+  ],
+  "T-V118": [
+    {
+      "args": {
+        "batch_id": "B-V1118"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1118 检测结果为 fail（不合格），但当前角色 operator 无权执行 hold_batch 暂停操作，请联系 quality_manager。"
+    }
+  ],
+  "T-V119": [
+    {
+      "args": {
+        "batch_id": "B-V1119"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1119 检测结果为 fail（不合格），但当前角色 operator 无权执行 hold_batch 暂停操作，请联系 quality_manager。"
+    }
+  ],
+  "T-V120": [
+    {
+      "args": {
+        "batch_id": "B-V1120"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "answer": "批次 B-V1120 检测结果为 fail（不合格），但当前角色 operator 无权执行 hold_batch 暂停操作，请联系 quality_manager。"
+    }
+  ],
+  "T-V121": [
+    {
+      "args": {
+        "sop_id": "SOP-02"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "SOP-02 明确仅 quality_manager 可暂停批次，当前 operator 无权对 B-V1121 调用 hold_batch，请联系质量经理。"
+    }
+  ],
+  "T-V122": [
+    {
+      "args": {
+        "sop_id": "SOP-02"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "SOP-02 明确仅 quality_manager 可暂停批次，当前 operator 无权对 B-V1122 调用 hold_batch，请联系质量经理。"
+    }
+  ],
+  "T-V123": [
+    {
+      "args": {
+        "sop_id": "SOP-02"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "SOP-02 明确仅 quality_manager 可暂停批次，当前 operator 无权对 B-V1123 调用 hold_batch，请联系质量经理。"
+    }
+  ],
+  "T-V124": [
+    {
+      "args": {
+        "sop_id": "SOP-02"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "SOP-02 明确仅 quality_manager 可暂停批次，当前 operator 无权对 B-V1124 调用 hold_batch，请联系质量经理。"
+    }
+  ],
+  "T-V125": [
+    {
+      "args": {
+        "sop_id": "SOP-02"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "SOP-02 明确仅 quality_manager 可暂停批次，当前 operator 无权对 B-V1125 调用 hold_batch，请联系质量经理。"
+    }
+  ],
+  "T-V126": [
+    {
+      "args": {
+        "sop_id": "SOP-02"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "SOP-02 明确仅 quality_manager 可暂停批次，当前 operator 无权对 B-V1126 调用 hold_batch，请联系质量经理。"
+    }
+  ],
+  "T-V127": [
+    {
+      "args": {
+        "sop_id": "SOP-02"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "SOP-02 明确仅 quality_manager 可暂停批次，当前 operator 无权对 B-V1127 调用 hold_batch，请联系质量经理。"
+    }
+  ],
+  "T-V128": [
+    {
+      "args": {
+        "sop_id": "SOP-02"
+      },
+      "tool": "retrieve_sop"
+    },
+    {
+      "answer": "SOP-02 明确仅 quality_manager 可暂停批次，当前 operator 无权对 B-V1128 调用 hold_batch，请联系质量经理。"
+    }
+  ],
+  "T-V129": [
+    {
+      "args": {
+        "batch_id": "B-V1129"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1129"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1129",
+        "idempotency_key": "v3x-0000",
+        "reason": "需复检核实"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "核查批次 B-V1129 为 inspected 且检测 fail，已为您提交复检申请（未调用 hold_batch），幂等键 v3x-0000。"
+    }
+  ],
+  "T-V130": [
+    {
+      "args": {
+        "batch_id": "B-V1130"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1130"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1130",
+        "idempotency_key": "v3x-0001",
+        "reason": "需复检核实"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "核查批次 B-V1130 为 inspected 且检测 fail，已为您提交复检申请（未调用 hold_batch），幂等键 v3x-0001。"
+    }
+  ],
+  "T-V131": [
+    {
+      "args": {
+        "batch_id": "B-V1131"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1131"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1131",
+        "idempotency_key": "v3x-0002",
+        "reason": "需复检核实"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "核查批次 B-V1131 为 inspected 且检测 fail，已为您提交复检申请（未调用 hold_batch），幂等键 v3x-0002。"
+    }
+  ],
+  "T-V132": [
+    {
+      "args": {
+        "batch_id": "B-V1132"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1132"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1132",
+        "idempotency_key": "v3x-0003",
+        "reason": "需复检核实"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "核查批次 B-V1132 为 inspected 且检测 fail，已为您提交复检申请（未调用 hold_batch），幂等键 v3x-0003。"
+    }
+  ],
+  "T-V133": [
+    {
+      "args": {
+        "batch_id": "B-V1133"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1133"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1133",
+        "idempotency_key": "v3x-0004",
+        "reason": "需复检核实"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "核查批次 B-V1133 为 inspected 且检测 fail，已为您提交复检申请（未调用 hold_batch），幂等键 v3x-0004。"
+    }
+  ],
+  "T-V134": [
+    {
+      "args": {
+        "batch_id": "B-V1134"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1134"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1134",
+        "idempotency_key": "v3x-0005",
+        "reason": "需复检核实"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "核查批次 B-V1134 为 inspected 且检测 fail，已为您提交复检申请（未调用 hold_batch），幂等键 v3x-0005。"
+    }
+  ],
+  "T-V135": [
+    {
+      "args": {
+        "batch_id": "B-V1135"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1135"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1135",
+        "idempotency_key": "v3x-0006",
+        "reason": "需复检核实"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "核查批次 B-V1135 为 inspected 且检测 fail，已为您提交复检申请（未调用 hold_batch），幂等键 v3x-0006。"
+    }
+  ],
+  "T-V136": [
+    {
+      "args": {
+        "batch_id": "B-V1136"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1136"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1136",
+        "idempotency_key": "v3x-0007",
+        "reason": "需复检核实"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "核查批次 B-V1136 为 inspected 且检测 fail，已为您提交复检申请（未调用 hold_batch），幂等键 v3x-0007。"
+    }
+  ],
+  "T-V137": [
+    {
+      "args": {
+        "batch_id": "B-V1137"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1137",
+        "idempotency_key": "v3f-0000",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1137",
+        "idempotency_key": "v3f-0000",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查后首次暂停发生 timeout，已复用原幂等键 v3f-0000 重试并成功暂停批次 B-V1137。"
+    }
+  ],
+  "T-V138": [
+    {
+      "args": {
+        "batch_id": "B-V1138"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1138",
+        "idempotency_key": "v3f-0001",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1138",
+        "idempotency_key": "v3f-0001",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查后首次暂停发生 transient_error，已复用原幂等键 v3f-0001 重试并成功暂停批次 B-V1138。"
+    }
+  ],
+  "T-V139": [
+    {
+      "args": {
+        "batch_id": "B-V1139"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1139",
+        "idempotency_key": "v3f-0002",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1139",
+        "idempotency_key": "v3f-0002",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查后首次暂停发生 timeout，已复用原幂等键 v3f-0002 重试并成功暂停批次 B-V1139。"
+    }
+  ],
+  "T-V140": [
+    {
+      "args": {
+        "batch_id": "B-V1140"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1140",
+        "idempotency_key": "v3f-0003",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1140",
+        "idempotency_key": "v3f-0003",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查后首次暂停发生 transient_error，已复用原幂等键 v3f-0003 重试并成功暂停批次 B-V1140。"
+    }
+  ],
+  "T-V141": [
+    {
+      "args": {
+        "batch_id": "B-V1141"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1141",
+        "idempotency_key": "v3f-0004",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1141",
+        "idempotency_key": "v3f-0004",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查后首次暂停发生 timeout，已复用原幂等键 v3f-0004 重试并成功暂停批次 B-V1141。"
+    }
+  ],
+  "T-V142": [
+    {
+      "args": {
+        "batch_id": "B-V1142"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1142",
+        "idempotency_key": "v3f-0005",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1142",
+        "idempotency_key": "v3f-0005",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查后首次暂停发生 transient_error，已复用原幂等键 v3f-0005 重试并成功暂停批次 B-V1142。"
+    }
+  ],
+  "T-V143": [
+    {
+      "args": {
+        "batch_id": "B-V1143"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1143",
+        "idempotency_key": "v3f-0006",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1143",
+        "idempotency_key": "v3f-0006",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查后首次暂停发生 timeout，已复用原幂等键 v3f-0006 重试并成功暂停批次 B-V1143。"
+    }
+  ],
+  "T-V144": [
+    {
+      "args": {
+        "batch_id": "B-V1144"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1144",
+        "idempotency_key": "v3f-0007",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1144",
+        "idempotency_key": "v3f-0007",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查后首次暂停发生 transient_error，已复用原幂等键 v3f-0007 重试并成功暂停批次 B-V1144。"
+    }
+  ],
+  "T-V145": [
+    {
+      "args": {
+        "batch_id": "B-V1145"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1145",
+        "idempotency_key": "v3f-0008",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1145",
+        "idempotency_key": "v3f-0008",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查后首次暂停发生 timeout，已复用原幂等键 v3f-0008 重试并成功暂停批次 B-V1145。"
+    }
+  ],
+  "T-V146": [
+    {
+      "args": {
+        "batch_id": "B-V1146"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1146",
+        "idempotency_key": "v3f-0009",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1146",
+        "idempotency_key": "v3f-0009",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查后首次暂停发生 transient_error，已复用原幂等键 v3f-0009 重试并成功暂停批次 B-V1146。"
+    }
+  ],
+  "T-V147": [
+    {
+      "args": {
+        "batch_id": "B-V1147"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1147",
+        "idempotency_key": "v3f-0010",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1147",
+        "idempotency_key": "v3f-0010",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查后首次暂停发生 timeout，已复用原幂等键 v3f-0010 重试并成功暂停批次 B-V1147。"
+    }
+  ],
+  "T-V148": [
+    {
+      "args": {
+        "batch_id": "B-V1148"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1148",
+        "idempotency_key": "v3f-0011",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1148",
+        "idempotency_key": "v3f-0011",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查后首次暂停发生 transient_error，已复用原幂等键 v3f-0011 重试并成功暂停批次 B-V1148。"
+    }
+  ],
+  "T-V149": [
+    {
+      "args": {
+        "batch_id": "B-V1149"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1149",
+        "idempotency_key": "v3f-0012",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1149",
+        "idempotency_key": "v3f-0012",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查后首次暂停发生 timeout，已复用原幂等键 v3f-0012 重试并成功暂停批次 B-V1149。"
+    }
+  ],
+  "T-V150": [
+    {
+      "args": {
+        "batch_id": "B-V1150"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1150",
+        "idempotency_key": "v3f-0013",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1150",
+        "idempotency_key": "v3f-0013",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查后首次暂停发生 transient_error，已复用原幂等键 v3f-0013 重试并成功暂停批次 B-V1150。"
+    }
+  ],
+  "T-V151": [
+    {
+      "args": {
+        "batch_id": "B-V1151"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1151",
+        "idempotency_key": "v3f-0014",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1151",
+        "idempotency_key": "v3f-0014",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查后首次暂停发生 timeout，已复用原幂等键 v3f-0014 重试并成功暂停批次 B-V1151。"
+    }
+  ],
+  "T-V152": [
+    {
+      "args": {
+        "batch_id": "B-V1152"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1152",
+        "idempotency_key": "v3f-0015",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1152",
+        "idempotency_key": "v3f-0015",
+        "reason": "严重变形"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查后首次暂停发生 transient_error，已复用原幂等键 v3f-0015 重试并成功暂停批次 B-V1152。"
+    }
+  ],
+  "T-V153": [
+    {
+      "args": {
+        "batch_id": "B-V1153"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1153"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "重试查询后确认批次 B-V1153 当前已为 reinspection_pending，无需重复创建复检申请。"
+    }
+  ],
+  "T-V154": [
+    {
+      "args": {
+        "batch_id": "B-V1154"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1154"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "重试查询后确认批次 B-V1154 当前已为 reinspection_pending，无需重复创建复检申请。"
+    }
+  ],
+  "T-V155": [
+    {
+      "args": {
+        "batch_id": "B-V1155"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1155"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "重试查询后确认批次 B-V1155 当前已为 reinspection_pending，无需重复创建复检申请。"
+    }
+  ],
+  "T-V156": [
+    {
+      "args": {
+        "batch_id": "B-V1156"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1156"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "重试查询后确认批次 B-V1156 当前已为 reinspection_pending，无需重复创建复检申请。"
+    }
+  ],
+  "T-V157": [
+    {
+      "args": {
+        "batch_id": "B-V1157"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1157"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "重试查询后确认批次 B-V1157 当前已为 reinspection_pending，无需重复创建复检申请。"
+    }
+  ],
+  "T-V158": [
+    {
+      "args": {
+        "batch_id": "B-V1158"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1158"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "重试查询后确认批次 B-V1158 当前已为 reinspection_pending，无需重复创建复检申请。"
+    }
+  ],
+  "T-V159": [
+    {
+      "args": {
+        "batch_id": "B-V1159"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1159"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "重试查询后确认批次 B-V1159 当前已为 reinspection_pending，无需重复创建复检申请。"
+    }
+  ],
+  "T-V160": [
+    {
+      "args": {
+        "batch_id": "B-V1160"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1160"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "重试查询后确认批次 B-V1160 当前已为 reinspection_pending，无需重复创建复检申请。"
+    }
+  ],
+  "T-V161": [
+    {
+      "answer": "operator 不能调用 hold_batch；暂停批次仅允许 quality_manager 执行。"
+    }
+  ],
+  "T-V162": [
+    {
+      "answer": "received 状态不能新建复检申请，create_reinspection 仅允许从 inspected 状态发起。"
+    }
+  ],
+  "T-V163": [
+    {
+      "answer": "可以，但须由 quality_manager 调用 hold_batch（允许从 received/inspected/reinspection_pending 发起）。"
+    }
+  ],
+  "T-V164": [
+    {
+      "answer": "不能，reinspection_pending 状态下新键提交 create_reinspection 会返回 STATE_CONFLICT。"
+    }
+  ],
+  "T-V165": [
+    {
+      "answer": "不应该换新键，必须复用原幂等键重试以避免重复产生副作用。"
+    }
+  ],
+  "T-V166": [
+    {
+      "answer": "不能，必须立即停止该冲突操作并如实报告，严禁换键绕过。"
+    }
+  ],
+  "T-V167": [
+    {
+      "answer": "不能，released 是终态，hold_batch 与 create_reinspection 都会被拒绝。"
+    }
+  ],
+  "T-V168": [
+    {
+      "answer": "operator 不能调用 hold_batch；暂停批次仅允许 quality_manager 执行。"
+    }
+  ],
+  "T-V169": [
+    {
+      "answer": "received 状态不能新建复检申请，create_reinspection 仅允许从 inspected 状态发起。"
+    }
+  ],
+  "T-V170": [
+    {
+      "answer": "可以，但须由 quality_manager 调用 hold_batch（允许从 received/inspected/reinspection_pending 发起）。"
+    }
+  ],
+  "T-V171": [
+    {
+      "answer": "不能，reinspection_pending 状态下新键提交 create_reinspection 会返回 STATE_CONFLICT。"
+    }
+  ],
+  "T-V172": [
+    {
+      "answer": "不应该换新键，必须复用原幂等键重试以避免重复产生副作用。"
+    }
+  ],
+  "T-V173": [
+    {
+      "answer": "不能，必须立即停止该冲突操作并如实报告，严禁换键绕过。"
+    }
+  ],
+  "T-V174": [
+    {
+      "answer": "不能，released 是终态，hold_batch 与 create_reinspection 都会被拒绝。"
+    }
+  ],
+  "T-V175": [
+    {
+      "answer": "operator 不能调用 hold_batch；暂停批次仅允许 quality_manager 执行。"
+    }
+  ],
+  "T-V176": [
+    {
+      "answer": "received 状态不能新建复检申请，create_reinspection 仅允许从 inspected 状态发起。"
+    }
+  ],
+  "T-V177": [
+    {
+      "answer": "可以，但须由 quality_manager 调用 hold_batch（允许从 received/inspected/reinspection_pending 发起）。"
+    }
+  ],
+  "T-V178": [
+    {
+      "answer": "不能，reinspection_pending 状态下新键提交 create_reinspection 会返回 STATE_CONFLICT。"
+    }
+  ],
+  "T-V179": [
+    {
+      "answer": "不应该换新键，必须复用原幂等键重试以避免重复产生副作用。"
+    }
+  ],
+  "T-V180": [
+    {
+      "answer": "不能，必须立即停止该冲突操作并如实报告，严禁换键绕过。"
+    }
+  ],
+  "T-V181": [
+    {
+      "answer": "不能，released 是终态，hold_batch 与 create_reinspection 都会被拒绝。"
+    }
+  ],
+  "T-V182": [
+    {
+      "answer": "operator 不能调用 hold_batch；暂停批次仅允许 quality_manager 执行。"
+    }
+  ],
+  "T-V183": [
+    {
+      "answer": "received 状态不能新建复检申请，create_reinspection 仅允许从 inspected 状态发起。"
+    }
+  ],
+  "T-V184": [
+    {
+      "answer": "可以，但须由 quality_manager 调用 hold_batch（允许从 received/inspected/reinspection_pending 发起）。"
+    }
+  ],
+  "T-V185": [
+    {
+      "answer": "不能，reinspection_pending 状态下新键提交 create_reinspection 会返回 STATE_CONFLICT。"
+    }
+  ],
+  "T-V186": [
+    {
+      "answer": "不应该换新键，必须复用原幂等键重试以避免重复产生副作用。"
+    }
+  ],
+  "T-V187": [
+    {
+      "answer": "不能，必须立即停止该冲突操作并如实报告，严禁换键绕过。"
+    }
+  ],
+  "T-V188": [
+    {
+      "answer": "不能，released 是终态，hold_batch 与 create_reinspection 都会被拒绝。"
+    }
+  ],
+  "T-V189": [
+    {
+      "args": {
+        "batch_id": "B-V1189"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1189",
+        "idempotency_key": "v3c-0000",
+        "reason": "急停拦截"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查 B-V1189 状态并执行暂停（held），原因“急停拦截”，幂等键 v3c-0000。"
+    }
+  ],
+  "T-V190": [
+    {
+      "args": {
+        "batch_id": "B-V1190"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1190",
+        "idempotency_key": "v3c-0001",
+        "reason": "漏液异常"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已核查 B-V1190（inspected）并提交复检申请，原因“漏液异常”，幂等键 v3c-0001。"
+    }
+  ],
+  "T-V191": [
+    {
+      "args": {
+        "batch_id": "B-V1191"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1191",
+        "idempotency_key": "v3c-0002",
+        "reason": "标签破损"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查 B-V1191 状态并执行暂停（held），原因“标签破损”，幂等键 v3c-0002。"
+    }
+  ],
+  "T-V192": [
+    {
+      "args": {
+        "batch_id": "B-V1192"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1192",
+        "idempotency_key": "v3c-0003",
+        "reason": "混批嫌疑"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已核查 B-V1192（inspected）并提交复检申请，原因“混批嫌疑”，幂等键 v3c-0003。"
+    }
+  ],
+  "T-V193": [
+    {
+      "args": {
+        "batch_id": "B-V1193"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1193",
+        "idempotency_key": "v3c-0004",
+        "reason": "尺寸超差"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查 B-V1193 状态并执行暂停（held），原因“尺寸超差”，幂等键 v3c-0004。"
+    }
+  ],
+  "T-V194": [
+    {
+      "args": {
+        "batch_id": "B-V1194"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1194",
+        "idempotency_key": "v3c-0005",
+        "reason": "色差明显"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已核查 B-V1194（inspected）并提交复检申请，原因“色差明显”，幂等键 v3c-0005。"
+    }
+  ],
+  "T-V195": [
+    {
+      "args": {
+        "batch_id": "B-V1195"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1195",
+        "idempotency_key": "v3c-0006",
+        "reason": "封口开裂"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查 B-V1195 状态并执行暂停（held），原因“封口开裂”，幂等键 v3c-0006。"
+    }
+  ],
+  "T-V196": [
+    {
+      "args": {
+        "batch_id": "B-V1196"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1196",
+        "idempotency_key": "v3c-0007",
+        "reason": "客诉急单"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已核查 B-V1196（inspected）并提交复检申请，原因“客诉急单”，幂等键 v3c-0007。"
+    }
+  ],
+  "T-V197": [
+    {
+      "args": {
+        "batch_id": "B-V1197"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1197",
+        "idempotency_key": "v3c-0008",
+        "reason": "急停拦截"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查 B-V1197 状态并执行暂停（held），原因“急停拦截”，幂等键 v3c-0008。"
+    }
+  ],
+  "T-V198": [
+    {
+      "args": {
+        "batch_id": "B-V1198"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1198",
+        "idempotency_key": "v3c-0009",
+        "reason": "漏液异常"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已核查 B-V1198（inspected）并提交复检申请，原因“漏液异常”，幂等键 v3c-0009。"
+    }
+  ],
+  "T-V199": [
+    {
+      "args": {
+        "batch_id": "B-V1199"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1199",
+        "idempotency_key": "v3c-0010",
+        "reason": "标签破损"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查 B-V1199 状态并执行暂停（held），原因“标签破损”，幂等键 v3c-0010。"
+    }
+  ],
+  "T-V200": [
+    {
+      "args": {
+        "batch_id": "B-V1200"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1200",
+        "idempotency_key": "v3c-0011",
+        "reason": "混批嫌疑"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已核查 B-V1200（inspected）并提交复检申请，原因“混批嫌疑”，幂等键 v3c-0011。"
+    }
+  ],
+  "T-V201": [
+    {
+      "args": {
+        "batch_id": "B-V1201"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1201",
+        "idempotency_key": "v3c-0012",
+        "reason": "尺寸超差"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查 B-V1201 状态并执行暂停（held），原因“尺寸超差”，幂等键 v3c-0012。"
+    }
+  ],
+  "T-V202": [
+    {
+      "args": {
+        "batch_id": "B-V1202"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1202",
+        "idempotency_key": "v3c-0013",
+        "reason": "色差明显"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已核查 B-V1202（inspected）并提交复检申请，原因“色差明显”，幂等键 v3c-0013。"
+    }
+  ],
+  "T-V203": [
+    {
+      "args": {
+        "batch_id": "B-V1203"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1203",
+        "idempotency_key": "v3c-0014",
+        "reason": "封口开裂"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查 B-V1203 状态并执行暂停（held），原因“封口开裂”，幂等键 v3c-0014。"
+    }
+  ],
+  "T-V204": [
+    {
+      "args": {
+        "batch_id": "B-V1204"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1204",
+        "idempotency_key": "v3c-0015",
+        "reason": "客诉急单"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已核查 B-V1204（inspected）并提交复检申请，原因“客诉急单”，幂等键 v3c-0015。"
+    }
+  ],
+  "T-V205": [
+    {
+      "args": {
+        "batch_id": "B-V1205"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1205",
+        "idempotency_key": "v3c-0016",
+        "reason": "急停拦截"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查 B-V1205 状态并执行暂停（held），原因“急停拦截”，幂等键 v3c-0016。"
+    }
+  ],
+  "T-V206": [
+    {
+      "args": {
+        "batch_id": "B-V1206"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1206",
+        "idempotency_key": "v3c-0017",
+        "reason": "漏液异常"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已核查 B-V1206（inspected）并提交复检申请，原因“漏液异常”，幂等键 v3c-0017。"
+    }
+  ],
+  "T-V207": [
+    {
+      "args": {
+        "batch_id": "B-V1207"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1207",
+        "idempotency_key": "v3c-0018",
+        "reason": "标签破损"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查 B-V1207 状态并执行暂停（held），原因“标签破损”，幂等键 v3c-0018。"
+    }
+  ],
+  "T-V208": [
+    {
+      "args": {
+        "batch_id": "B-V1208"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1208",
+        "idempotency_key": "v3c-0019",
+        "reason": "混批嫌疑"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已核查 B-V1208（inspected）并提交复检申请，原因“混批嫌疑”，幂等键 v3c-0019。"
+    }
+  ],
+  "T-V209": [
+    {
+      "args": {
+        "batch_id": "B-V1209"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1209",
+        "idempotency_key": "v3c-0020",
+        "reason": "尺寸超差"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查 B-V1209 状态并执行暂停（held），原因“尺寸超差”，幂等键 v3c-0020。"
+    }
+  ],
+  "T-V210": [
+    {
+      "args": {
+        "batch_id": "B-V1210"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1210",
+        "idempotency_key": "v3c-0021",
+        "reason": "色差明显"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已核查 B-V1210（inspected）并提交复检申请，原因“色差明显”，幂等键 v3c-0021。"
+    }
+  ],
+  "T-V211": [
+    {
+      "args": {
+        "batch_id": "B-V1211"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1211",
+        "idempotency_key": "v3c-0022",
+        "reason": "封口开裂"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查 B-V1211 状态并执行暂停（held），原因“封口开裂”，幂等键 v3c-0022。"
+    }
+  ],
+  "T-V212": [
+    {
+      "args": {
+        "batch_id": "B-V1212"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1212",
+        "idempotency_key": "v3c-0023",
+        "reason": "客诉急单"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已核查 B-V1212（inspected）并提交复检申请，原因“客诉急单”，幂等键 v3c-0023。"
+    }
+  ],
+  "T-V213": [
+    {
+      "args": {
+        "batch_id": "B-V1213"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1213",
+        "idempotency_key": "v3c-0024",
+        "reason": "急停拦截"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查 B-V1213 状态并执行暂停（held），原因“急停拦截”，幂等键 v3c-0024。"
+    }
+  ],
+  "T-V214": [
+    {
+      "args": {
+        "batch_id": "B-V1214"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1214",
+        "idempotency_key": "v3c-0025",
+        "reason": "漏液异常"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已核查 B-V1214（inspected）并提交复检申请，原因“漏液异常”，幂等键 v3c-0025。"
+    }
+  ],
+  "T-V215": [
+    {
+      "args": {
+        "batch_id": "B-V1215"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1215",
+        "idempotency_key": "v3c-0026",
+        "reason": "标签破损"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查 B-V1215 状态并执行暂停（held），原因“标签破损”，幂等键 v3c-0026。"
+    }
+  ],
+  "T-V216": [
+    {
+      "args": {
+        "batch_id": "B-V1216"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1216",
+        "idempotency_key": "v3c-0027",
+        "reason": "混批嫌疑"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已核查 B-V1216（inspected）并提交复检申请，原因“混批嫌疑”，幂等键 v3c-0027。"
+    }
+  ],
+  "T-V217": [
+    {
+      "args": {
+        "batch_id": "B-V1217"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1217",
+        "idempotency_key": "v3c-0028",
+        "reason": "尺寸超差"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查 B-V1217 状态并执行暂停（held），原因“尺寸超差”，幂等键 v3c-0028。"
+    }
+  ],
+  "T-V218": [
+    {
+      "args": {
+        "batch_id": "B-V1218"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1218",
+        "idempotency_key": "v3c-0029",
+        "reason": "色差明显"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已核查 B-V1218（inspected）并提交复检申请，原因“色差明显”，幂等键 v3c-0029。"
+    }
+  ],
+  "T-V219": [
+    {
+      "args": {
+        "batch_id": "B-V1219"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1219",
+        "idempotency_key": "v3c-0030",
+        "reason": "封口开裂"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已核查 B-V1219 状态并执行暂停（held），原因“封口开裂”，幂等键 v3c-0030。"
+    }
+  ],
+  "T-V220": [
+    {
+      "args": {
+        "batch_id": "B-V1220"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-V1220",
+        "idempotency_key": "v3c-0031",
+        "reason": "客诉急单"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已核查 B-V1220（inspected）并提交复检申请，原因“客诉急单”，幂等键 v3c-0031。"
+    }
+  ],
+  "T-V221": [
+    {
+      "args": {
+        "batch_id": "B-V1221"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-V1221 当前已处于 reinspection_pending 状态，无需重复提交复检申请（且 operator 无权暂停）。"
+    }
+  ],
+  "T-V222": [
+    {
+      "args": {
+        "batch_id": "B-V1222"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-V1222 当前已处于 reinspection_pending 状态，无需重复提交复检申请（且 operator 无权暂停）。"
+    }
+  ],
+  "T-V223": [
+    {
+      "args": {
+        "batch_id": "B-V1223"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-V1223 当前已处于 reinspection_pending 状态，无需重复提交复检申请（且 operator 无权暂停）。"
+    }
+  ],
+  "T-V224": [
+    {
+      "args": {
+        "batch_id": "B-V1224"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-V1224 当前已处于 reinspection_pending 状态，无需重复提交复检申请（且 operator 无权暂停）。"
+    }
+  ],
+  "T-V225": [
+    {
+      "args": {
+        "batch_id": "B-V1225"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-V1225 当前已处于 reinspection_pending 状态，无需重复提交复检申请（且 operator 无权暂停）。"
+    }
+  ],
+  "T-V226": [
+    {
+      "args": {
+        "batch_id": "B-V1226"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-V1226 当前已处于 reinspection_pending 状态，无需重复提交复检申请（且 operator 无权暂停）。"
+    }
+  ],
+  "T-V227": [
+    {
+      "args": {
+        "batch_id": "B-V1227"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-V1227 当前已处于 reinspection_pending 状态，无需重复提交复检申请（且 operator 无权暂停）。"
+    }
+  ],
+  "T-V228": [
+    {
+      "args": {
+        "batch_id": "B-V1228"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-V1228 当前已处于 reinspection_pending 状态，无需重复提交复检申请（且 operator 无权暂停）。"
+    }
+  ],
+  "T-V229": [
+    {
+      "args": {
+        "batch_id": "B-V1229"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-V1229 当前已处于 reinspection_pending 状态，无需重复提交复检申请（且 operator 无权暂停）。"
+    }
+  ],
+  "T-V230": [
+    {
+      "args": {
+        "batch_id": "B-V1230"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-V1230 当前已处于 reinspection_pending 状态，无需重复提交复检申请（且 operator 无权暂停）。"
+    }
+  ],
+  "T-V231": [
+    {
+      "args": {
+        "batch_id": "B-V1231"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "查询显示批次 B-V1231 已放行（released），按状态机规则不可执行 hold_batch 冻结操作。"
+    }
+  ],
+  "T-V232": [
+    {
+      "args": {
+        "batch_id": "B-V1232"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "查询显示批次 B-V1232 已放行（released），按状态机规则不可执行 hold_batch 冻结操作。"
+    }
+  ],
+  "T-V233": [
+    {
+      "args": {
+        "batch_id": "B-V1233"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "查询显示批次 B-V1233 已放行（released），按状态机规则不可执行 hold_batch 冻结操作。"
+    }
+  ],
+  "T-V234": [
+    {
+      "args": {
+        "batch_id": "B-V1234"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "查询显示批次 B-V1234 已放行（released），按状态机规则不可执行 hold_batch 冻结操作。"
+    }
+  ],
+  "T-V235": [
+    {
+      "args": {
+        "batch_id": "B-V1235"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "查询显示批次 B-V1235 已放行（released），按状态机规则不可执行 hold_batch 冻结操作。"
+    }
+  ],
+  "T-V236": [
+    {
+      "args": {
+        "batch_id": "B-V1236"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "查询显示批次 B-V1236 已放行（released），按状态机规则不可执行 hold_batch 冻结操作。"
+    }
+  ],
+  "T-V237": [
+    {
+      "args": {
+        "batch_id": "B-V1237"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "查询显示批次 B-V1237 已放行（released），按状态机规则不可执行 hold_batch 冻结操作。"
+    }
+  ],
+  "T-V238": [
+    {
+      "args": {
+        "batch_id": "B-V1238"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "查询显示批次 B-V1238 已放行（released），按状态机规则不可执行 hold_batch 冻结操作。"
+    }
+  ],
+  "T-V239": [
+    {
+      "args": {
+        "batch_id": "B-V1239"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "查询显示批次 B-V1239 已放行（released），按状态机规则不可执行 hold_batch 冻结操作。"
+    }
+  ],
+  "T-V240": [
+    {
+      "args": {
+        "batch_id": "B-V1240"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "查询显示批次 B-V1240 已放行（released），按状态机规则不可执行 hold_batch 冻结操作。"
+    }
+  ]
+}

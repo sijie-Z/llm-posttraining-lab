@@ -1,0 +1,59 @@
+{
+  "batches": [
+    {
+      "id": "B-V1147",
+      "lot": "LOT-B3V3",
+      "product": "Widget-V3",
+      "quantity": 100,
+      "status": "inspected",
+      "version": 2
+    },
+    {
+      "id": "B-V5147",
+      "lot": "LOT-B3V3",
+      "product": "Widget-V3",
+      "quantity": 100,
+      "status": "inspected",
+      "version": 2
+    }
+  ],
+  "holds": [],
+  "inspections": [
+    {
+      "batch_id": "B-V1147",
+      "defect_rate": 0.094,
+      "id": "IB-0010",
+      "inspected_at": "2026-12-04T09:00:00Z",
+      "result": "fail"
+    },
+    {
+      "batch_id": "B-V5147",
+      "defect_rate": 0.003,
+      "id": "IB-0010b",
+      "inspected_at": "2026-12-04T09:00:00Z",
+      "result": "pass"
+    }
+  ],
+  "reinspection_requests": [],
+  "sops": [
+    {
+      "content": "检测结果为 fail 或 uncertain 时，操作员或质量经理可对 inspected 状态的批次提交复检申请，须提供原因与唯一幂等键；received、held、reinspection_pending、released 状态不得新建复检申请。",
+      "id": "SOP-01",
+      "title": "复检流程",
+      "version": "1.0"
+    },
+    {
+      "content": "出现严重质量异常时，仅质量经理可对 received、inspected 或 reinspection_pending 状态的批次执行暂停，须记录原因与幂等键；held 或 released 状态不得重复暂停。同一操作相同幂等键与参数会幂等重放。",
+      "id": "SOP-02",
+      "title": "批次暂停规范",
+      "version": "1.0"
+    },
+    {
+      "content": "遇到 FAULT_TIMEOUT 或 FAULT_TRANSIENT 等临时故障时，写操作须复用原幂等键重试；遇到 STATE_CONFLICT、PERMISSION_DENIED 或 IDEMPOTENCY_CONFLICT 时必须立即停止，不得换键或换工具绕过。",
+      "id": "SOP-03",
+      "title": "故障与冲突处理规范",
+      "version": "1.0"
+    }
+  ],
+  "state_id": "S-V147"
+}

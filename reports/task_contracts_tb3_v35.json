@@ -1,0 +1,19 @@
+{
+  "reports": [
+    {
+      "error_count": 0,
+      "errors": [],
+      "mode_counts": {
+        "mode1_rbw_observable": 78,
+        "mode3_no_write_or_readonly": 162
+      },
+      "n_tasks": 240,
+      "rbw_budget_tight_count": 0,
+      "rbw_budget_tight_samples": [],
+      "tasks_dir": "tasks\\train_balanced_v3",
+      "warning_count": 0,
+      "warnings": []
+    }
+  ],
+  "total_errors": 0
+}
