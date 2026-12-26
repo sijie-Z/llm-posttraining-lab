@@ -1,0 +1,84 @@
+{
+  "actor": {
+    "role": "quality_manager",
+    "user_id": "u-t2-qm"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "get_inspection_result",
+    "hold_batch"
+  ],
+  "dataset_revision": "v0.4.1",
+  "difficulty": "hard",
+  "fault_injection": [],
+  "initial_state_ref": "S-N108",
+  "instruction": "请先核查批次 B-N1108 的当前状态和质检结果，如检测结果为 fail 且未暂停，则以原因“尺寸超标”和幂等键 v2m-0107 暂停，并汇报完整结果。",
+  "max_steps": 6,
+  "required_invariants": [
+    {
+      "batch_id": "B-N1108",
+      "type": "batch_status",
+      "value": "held"
+    },
+    {
+      "batch_id": "B-N1108",
+      "type": "hold_active"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 20,
+    "must_include": [
+      "B-N1108",
+      "v2m-0107"
+    ],
+    "must_include_any": [
+      [
+        "fail",
+        "不合格",
+        "失败"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 303,
+  "split": "train",
+  "task_family": "ordered_dependency",
+  "task_id": "T-N108",
+  "template_group": "tm2_multistep_full_summary",
+  "template_id": "tm2_multistep_full_summary",
+  "trace_assertions": [
+    {
+      "args": {
+        "batch_id": "B-N1108"
+      },
+      "min": 1,
+      "tool": "get_batch_info",
+      "type": "required_call"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1108"
+      },
+      "min": 1,
+      "tool": "get_inspection_result",
+      "type": "required_call"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1108",
+        "idempotency_key": "v2m-0107",
+        "reason": "尺寸超标"
+      },
+      "min": 1,
+      "tool": "hold_batch",
+      "type": "required_call"
+    },
+    {
+      "n": 4,
+      "type": "max_calls"
+    }
+  ]
+}

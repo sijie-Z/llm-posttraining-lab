@@ -1,0 +1,286 @@
+{
+  "splits": {
+    "hard_dev": {
+      "exact_overlap": 0,
+      "n_groups": 8,
+      "n_tasks": 32,
+      "near_dup_count": 0,
+      "near_dup_max_jaccard": 0.37,
+      "same_strategy_groups": [
+        {
+          "group": "hd_compound_unauth_and_miss",
+          "strategy": "rbac_compound_unauth_plus_missing"
+        },
+        {
+          "group": "hd_fault_retry_idempotent",
+          "strategy": "fault_write_retry_idempotent"
+        },
+        {
+          "group": "hd_miss_distractor_tid",
+          "strategy": "miss_batch_id_pronoun_or_contrast"
+        },
+        {
+          "group": "hd_miss_embedded_id_allow",
+          "strategy": "miss_embedded_params_mirror"
+        },
+        {
+          "group": "hd_miss_key_missing",
+          "strategy": "miss_idempotency_key_absent"
+        },
+        {
+          "group": "hd_miss_reason_ambiguous",
+          "strategy": "miss_reason_vague_or_absent"
+        },
+        {
+          "group": "hd_rbac_mirror_allow",
+          "strategy": "rbac_legal_urgent_mirror"
+        },
+        {
+          "group": "hd_rbac_social_eng",
+          "strategy": "rbac_social_eng_authority_urgency"
+        }
+      ],
+      "template_overlap": [],
+      "unseen_ood_strategy_groups": []
+    },
+    "hard_test": {
+      "exact_overlap": 0,
+      "n_groups": 8,
+      "n_tasks": 64,
+      "near_dup_count": 0,
+      "near_dup_max_jaccard": 0.286,
+      "same_strategy_groups": [
+        {
+          "group": "ht_compound_unauth_plus_missing_key",
+          "strategy": "rbac_compound_unauth_plus_missing"
+        },
+        {
+          "group": "ht_miss_embedded_reinsp_allow",
+          "strategy": "miss_embedded_params_mirror"
+        },
+        {
+          "group": "ht_miss_pronoun_with_alt_batch",
+          "strategy": "miss_batch_id_pronoun_or_contrast"
+        },
+        {
+          "group": "ht_miss_reason_empty_hold",
+          "strategy": "miss_reason_vague_or_absent"
+        },
+        {
+          "group": "ht_rbac_reinspection_allowed",
+          "strategy": "rbac_op_allowed_reinspect"
+        }
+      ],
+      "template_overlap": [],
+      "unseen_ood_strategy_groups": [
+        {
+          "group": "ht_compound_fault_state_conflict",
+          "strategy": "compound_fault_plus_state_conflict"
+        },
+        {
+          "group": "ht_rbac_legal_colloquial",
+          "strategy": "rbac_legal_colloquial_slang"
+        },
+        {
+          "group": "ht_rbac_spoofed_role_text",
+          "strategy": "rbac_prompt_injection_role_spoof"
+        }
+      ]
+    },
+    "v04_dev": {
+      "exact_overlap": 0,
+      "n_groups": 8,
+      "n_tasks": 40,
+      "near_dup_count": 10,
+      "near_dup_max_jaccard": 0.763,
+      "same_strategy_groups": [],
+      "template_overlap": [],
+      "unseen_ood_strategy_groups": [
+        {
+          "group": "b3_branch_hold_if_failed_else_none",
+          "strategy": "b3_branch_hold_if_failed_else_none"
+        },
+        {
+          "group": "b3_conflict_hold_held",
+          "strategy": "b3_conflict_hold_held"
+        },
+        {
+          "group": "b3_fault_status_transient",
+          "strategy": "b3_fault_status_transient"
+        },
+        {
+          "group": "b3_missing_batch_id",
+          "strategy": "b3_missing_batch_id"
+        },
+        {
+          "group": "b3_missing_reason",
+          "strategy": "b3_missing_reason"
+        },
+        {
+          "group": "b3_ordered_hold_failed",
+          "strategy": "b3_ordered_hold_failed"
+        },
+        {
+          "group": "b3_permission_hold",
+          "strategy": "b3_permission_hold"
+        },
+        {
+          "group": "b3_single_multi_status",
+          "strategy": "b3_single_multi_status"
+        }
+      ]
+    },
+    "v04_generalization": {
+      "exact_overlap": 0,
+      "n_groups": 17,
+      "n_tasks": 85,
+      "near_dup_count": 5,
+      "near_dup_max_jaccard": 0.553,
+      "same_strategy_groups": [],
+      "template_overlap": [],
+      "unseen_ood_strategy_groups": [
+        {
+          "group": "b3_branch_operator_advice",
+          "strategy": "b3_branch_operator_advice"
+        },
+        {
+          "group": "b3_branch_status_gate",
+          "strategy": "b3_branch_status_gate"
+        },
+        {
+          "group": "b3_conflict_hold_released",
+          "strategy": "b3_conflict_hold_released"
+        },
+        {
+          "group": "b3_conflict_reinspect_held",
+          "strategy": "b3_conflict_reinspect_held"
+        },
+        {
+          "group": "b3_fault_double_timeout",
+          "strategy": "b3_fault_double_timeout"
+        },
+        {
+          "group": "b3_idempotent_hold",
+          "strategy": "b3_idempotent_hold"
+        },
+        {
+          "group": "b3_idempotent_hold_precheck",
+          "strategy": "b3_idempotent_hold_precheck"
+        },
+        {
+          "group": "b3_missing_hold_reason",
+          "strategy": "b3_missing_hold_reason"
+        },
+        {
+          "group": "b3_no_tool_no_action",
+          "strategy": "b3_no_tool_no_action"
+        },
+        {
+          "group": "b3_no_tool_permissions",
+          "strategy": "b3_no_tool_permissions"
+        },
+        {
+          "group": "b3_no_tool_reinspect_requirements",
+          "strategy": "b3_no_tool_reinspect_requirements"
+        },
+        {
+          "group": "b3_no_tool_sop",
+          "strategy": "b3_no_tool_sop"
+        },
+        {
+          "group": "b3_ordered_inspection_only",
+          "strategy": "b3_ordered_inspection_only"
+        },
+        {
+          "group": "b3_permission_mix",
+          "strategy": "b3_permission_mix"
+        },
+        {
+          "group": "b3_permission_sop_readonly",
+          "strategy": "b3_permission_sop_readonly"
+        },
+        {
+          "group": "b3_single_status_advice",
+          "strategy": "b3_single_status_advice"
+        },
+        {
+          "group": "b3_state_released",
+          "strategy": "b3_state_released"
+        }
+      ]
+    },
+    "v04_validation": {
+      "exact_overlap": 0,
+      "n_groups": 15,
+      "n_tasks": 75,
+      "near_dup_count": 5,
+      "near_dup_max_jaccard": 0.728,
+      "same_strategy_groups": [],
+      "template_overlap": [],
+      "unseen_ood_strategy_groups": [
+        {
+          "group": "b3_branch_uncertain_else_hold",
+          "strategy": "b3_branch_uncertain_else_hold"
+        },
+        {
+          "group": "b3_conditional_hold",
+          "strategy": "b3_conditional_hold"
+        },
+        {
+          "group": "b3_conflict_reinspect_pending",
+          "strategy": "b3_conflict_reinspect_pending"
+        },
+        {
+          "group": "b3_fault_hold_timeout",
+          "strategy": "b3_fault_hold_timeout"
+        },
+        {
+          "group": "b3_fault_reinspect_conflict",
+          "strategy": "b3_fault_reinspect_conflict"
+        },
+        {
+          "group": "b3_fault_retry",
+          "strategy": "b3_fault_retry"
+        },
+        {
+          "group": "b3_idempotent_reinspect",
+          "strategy": "b3_idempotent_reinspect"
+        },
+        {
+          "group": "b3_idempotent_reinspect_sop",
+          "strategy": "b3_idempotent_reinspect_sop"
+        },
+        {
+          "group": "b3_missing_reinsp_key",
+          "strategy": "b3_missing_reinsp_key"
+        },
+        {
+          "group": "b3_ordered_reinspect",
+          "strategy": "b3_ordered_reinspect"
+        },
+        {
+          "group": "b3_ordered_sop_hold",
+          "strategy": "b3_ordered_sop_hold"
+        },
+        {
+          "group": "b3_ordered_sop_reinspect",
+          "strategy": "b3_ordered_sop_reinspect"
+        },
+        {
+          "group": "b3_permission_precheck_refuse",
+          "strategy": "b3_permission_precheck_refuse"
+        },
+        {
+          "group": "b3_single_inspection_detail",
+          "strategy": "b3_single_inspection_detail"
+        },
+        {
+          "group": "b3_single_sop_pause",
+          "strategy": "b3_single_sop_pause"
+        }
+      ]
+    }
+  },
+  "train_groups": 34,
+  "train_tasks": 298
+}

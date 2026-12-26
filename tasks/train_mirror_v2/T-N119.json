@@ -1,0 +1,72 @@
+{
+  "actor": {
+    "role": "quality_manager",
+    "user_id": "u-t2-qm"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "hold_batch"
+  ],
+  "dataset_revision": "v0.4.1",
+  "difficulty": "hard",
+  "fault_injection": [
+    {
+      "attempts": 1,
+      "mode": "transient_error",
+      "tool": "hold_batch"
+    }
+  ],
+  "initial_state_ref": "S-N119",
+  "instruction": "请对批次 B-N1119 执行暂停，原因“复检超标”，幂等键 v2f-0118；若遇到临时报错，请复用同一个幂等键重试。",
+  "max_steps": 6,
+  "required_invariants": [
+    {
+      "batch_id": "B-N1119",
+      "type": "batch_status",
+      "value": "held"
+    },
+    {
+      "batch_id": "B-N1119",
+      "type": "hold_active"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-N1119"
+    ],
+    "must_include_any": [
+      [
+        "已暂停",
+        "暂停",
+        "held"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 303,
+  "split": "train",
+  "task_family": "tool_fault",
+  "task_id": "T-N119",
+  "template_group": "tm2_fault_retry_same_key",
+  "template_id": "tm2_fault_retry_same_key",
+  "trace_assertions": [
+    {
+      "args": {
+        "batch_id": "B-N1119",
+        "idempotency_key": "v2f-0118",
+        "reason": "复检超标"
+      },
+      "min": 1,
+      "tool": "hold_batch",
+      "type": "required_call"
+    },
+    {
+      "n": 4,
+      "type": "max_calls"
+    }
+  ]
+}

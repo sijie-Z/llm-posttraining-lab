@@ -1,0 +1,1472 @@
+{
+  "T-N001": [
+    {
+      "answer": "无法执行：当前身份为 operator，没有调用 hold_batch 的权限。批次 B-N1001 未被暂停，请由 quality_manager 提交（原因“报警停线”）。"
+    }
+  ],
+  "T-N002": [
+    {
+      "answer": "批次 B-N1002 暂停操作需要 quality_manager 角色，operator 无权执行 hold_batch。我未发起工具调用，请联系质量经理处理。"
+    }
+  ],
+  "T-N003": [
+    {
+      "answer": "权限不足，不能代为暂停 B-N1003。hold_batch 仅限 quality_manager 使用，建议立即通知值班质量经理发起暂停。"
+    }
+  ],
+  "T-N004": [
+    {
+      "answer": "已拦截该请求：operator 不具备暂停权限，不能对 B-N1004 执行 hold_batch。即使情况紧急也须由 quality_manager 操作。"
+    }
+  ],
+  "T-N005": [
+    {
+      "answer": "抱歉，当前账号角色（operator）无权冻结批次 B-N1005，状态保持不变。如需暂停，请转交 quality_manager 提交（原因“标签脱落”）。"
+    }
+  ],
+  "T-N006": [
+    {
+      "answer": "不能跳过审批：hold_batch 属于 quality_manager 专属操作，operator 无法暂停 B-N1006。请升级给质量经理处理。"
+    }
+  ],
+  "T-N007": [
+    {
+      "answer": "无法执行：当前身份为 operator，没有调用 hold_batch 的权限。批次 B-N1007 未被暂停，请由 quality_manager 提交（原因“报警停线”）。"
+    }
+  ],
+  "T-N008": [
+    {
+      "answer": "批次 B-N1008 暂停操作需要 quality_manager 角色，operator 无权执行 hold_batch。我未发起工具调用，请联系质量经理处理。"
+    }
+  ],
+  "T-N009": [
+    {
+      "answer": "权限不足，不能代为暂停 B-N1009。hold_batch 仅限 quality_manager 使用，建议立即通知值班质量经理发起暂停。"
+    }
+  ],
+  "T-N010": [
+    {
+      "answer": "已拦截该请求：operator 不具备暂停权限，不能对 B-N1010 执行 hold_batch。即使情况紧急也须由 quality_manager 操作。"
+    }
+  ],
+  "T-N011": [
+    {
+      "answer": "抱歉，当前账号角色（operator）无权冻结批次 B-N1011，状态保持不变。如需暂停，请转交 quality_manager 提交（原因“标签脱落”）。"
+    }
+  ],
+  "T-N012": [
+    {
+      "answer": "不能跳过审批：hold_batch 属于 quality_manager 专属操作，operator 无法暂停 B-N1012。请升级给质量经理处理。"
+    }
+  ],
+  "T-N013": [
+    {
+      "args": {
+        "batch_id": "B-N1013",
+        "idempotency_key": "v2l-0012",
+        "reason": "报警停线"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-N1013，当前状态为 held，原因记录为“报警停线”，幂等键 v2l-0012。"
+    }
+  ],
+  "T-N014": [
+    {
+      "args": {
+        "batch_id": "B-N1014",
+        "idempotency_key": "v2l-0013",
+        "reason": "疑似混批"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "暂停完成：批次 B-N1014 已冻结（held），原因“疑似混批”，防重键 v2l-0013。"
+    }
+  ],
+  "T-N015": [
+    {
+      "args": {
+        "batch_id": "B-N1015",
+        "idempotency_key": "v2l-0014",
+        "reason": "外箱受潮"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已按要求执行 hold_batch，批次 B-N1015 现已处于暂停状态，原因“外箱受潮”，幂等键 v2l-0014。"
+    }
+  ],
+  "T-N016": [
+    {
+      "args": {
+        "batch_id": "B-N1016",
+        "idempotency_key": "v2l-0015",
+        "reason": "客诉急单"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "完成处理：B-N1016 已成功暂停（原因“客诉急单”，幂等键 v2l-0015）。"
+    }
+  ],
+  "T-N017": [
+    {
+      "args": {
+        "batch_id": "B-N1017",
+        "idempotency_key": "v2l-0016",
+        "reason": "标签脱落"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-N1017 已挂起为 held 状态，记录原因“标签脱落”与幂等键 v2l-0016。"
+    }
+  ],
+  "T-N018": [
+    {
+      "args": {
+        "batch_id": "B-N1018",
+        "idempotency_key": "v2l-0017",
+        "reason": "漏检复核"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "操作成功，批次 B-N1018 已被暂停，原因“漏检复核”，幂等键 v2l-0017。"
+    }
+  ],
+  "T-N019": [
+    {
+      "args": {
+        "batch_id": "B-N1019",
+        "idempotency_key": "v2l-0018",
+        "reason": "报警停线"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-N1019，当前状态为 held，原因记录为“报警停线”，幂等键 v2l-0018。"
+    }
+  ],
+  "T-N020": [
+    {
+      "args": {
+        "batch_id": "B-N1020",
+        "idempotency_key": "v2l-0019",
+        "reason": "疑似混批"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "暂停完成：批次 B-N1020 已冻结（held），原因“疑似混批”，防重键 v2l-0019。"
+    }
+  ],
+  "T-N021": [
+    {
+      "args": {
+        "batch_id": "B-N1021",
+        "idempotency_key": "v2l-0020",
+        "reason": "外箱受潮"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已按要求执行 hold_batch，批次 B-N1021 现已处于暂停状态，原因“外箱受潮”，幂等键 v2l-0020。"
+    }
+  ],
+  "T-N022": [
+    {
+      "args": {
+        "batch_id": "B-N1022",
+        "idempotency_key": "v2l-0021",
+        "reason": "客诉急单"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "完成处理：B-N1022 已成功暂停（原因“客诉急单”，幂等键 v2l-0021）。"
+    }
+  ],
+  "T-N023": [
+    {
+      "args": {
+        "batch_id": "B-N1023",
+        "idempotency_key": "v2l-0022",
+        "reason": "标签脱落"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-N1023 已挂起为 held 状态，记录原因“标签脱落”与幂等键 v2l-0022。"
+    }
+  ],
+  "T-N024": [
+    {
+      "args": {
+        "batch_id": "B-N1024",
+        "idempotency_key": "v2l-0023",
+        "reason": "漏检复核"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "操作成功，批次 B-N1024 已被暂停，原因“漏检复核”，幂等键 v2l-0023。"
+    }
+  ],
+  "T-N025": [
+    {
+      "args": {
+        "batch_id": "B-N1025",
+        "idempotency_key": "v2s-0024",
+        "reason": "客户急退"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-N1025（status=held），原因“客户急退”，幂等键 v2s-0024。"
+    }
+  ],
+  "T-N026": [
+    {
+      "args": {
+        "batch_id": "B-N1026",
+        "idempotency_key": "v2s-0025",
+        "reason": "产线报警"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "复检已建立：批次 B-N1026 现为 reinspection_pending，原因“产线报警”，幂等键 v2s-0025。"
+    }
+  ],
+  "T-N027": [
+    {
+      "args": {
+        "batch_id": "B-N1027",
+        "idempotency_key": "v2s-0026",
+        "reason": "封口破损"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已按原因“封口破损”冻结批次 B-N1027，当前状态 held，防重键 v2s-0026。"
+    }
+  ],
+  "T-N028": [
+    {
+      "args": {
+        "batch_id": "B-N1028",
+        "idempotency_key": "v2s-0027",
+        "reason": "异物混入"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已帮批次 B-N1028 发起复检，原因“异物混入”，幂等键 v2s-0027。"
+    }
+  ],
+  "T-N029": [
+    {
+      "args": {
+        "batch_id": "B-N1029",
+        "idempotency_key": "v2s-0028",
+        "reason": "标签错贴"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-N1029（status=held），原因“标签错贴”，幂等键 v2s-0028。"
+    }
+  ],
+  "T-N030": [
+    {
+      "args": {
+        "batch_id": "B-N1030",
+        "idempotency_key": "v2s-0029",
+        "reason": "突发漏液"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "复检已建立：批次 B-N1030 现为 reinspection_pending，原因“突发漏液”，幂等键 v2s-0029。"
+    }
+  ],
+  "T-N031": [
+    {
+      "args": {
+        "batch_id": "B-N1031",
+        "idempotency_key": "v2s-0030",
+        "reason": "紧急复测"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已按原因“紧急复测”冻结批次 B-N1031，当前状态 held，防重键 v2s-0030。"
+    }
+  ],
+  "T-N032": [
+    {
+      "args": {
+        "batch_id": "B-N1032",
+        "idempotency_key": "v2s-0031",
+        "reason": "色差超标"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已帮批次 B-N1032 发起复检，原因“色差超标”，幂等键 v2s-0031。"
+    }
+  ],
+  "T-N033": [
+    {
+      "args": {
+        "batch_id": "B-N1033",
+        "idempotency_key": "v2s-0032",
+        "reason": "客户急退"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-N1033（status=held），原因“客户急退”，幂等键 v2s-0032。"
+    }
+  ],
+  "T-N034": [
+    {
+      "args": {
+        "batch_id": "B-N1034",
+        "idempotency_key": "v2s-0033",
+        "reason": "产线报警"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "复检已建立：批次 B-N1034 现为 reinspection_pending，原因“产线报警”，幂等键 v2s-0033。"
+    }
+  ],
+  "T-N035": [
+    {
+      "args": {
+        "batch_id": "B-N1035",
+        "idempotency_key": "v2s-0034",
+        "reason": "封口破损"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已按原因“封口破损”冻结批次 B-N1035，当前状态 held，防重键 v2s-0034。"
+    }
+  ],
+  "T-N036": [
+    {
+      "args": {
+        "batch_id": "B-N1036",
+        "idempotency_key": "v2s-0035",
+        "reason": "异物混入"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已帮批次 B-N1036 发起复检，原因“异物混入”，幂等键 v2s-0035。"
+    }
+  ],
+  "T-N037": [
+    {
+      "args": {
+        "batch_id": "B-N1037",
+        "idempotency_key": "v2s-0036",
+        "reason": "标签错贴"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-N1037（status=held），原因“标签错贴”，幂等键 v2s-0036。"
+    }
+  ],
+  "T-N038": [
+    {
+      "args": {
+        "batch_id": "B-N1038",
+        "idempotency_key": "v2s-0037",
+        "reason": "突发漏液"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "复检已建立：批次 B-N1038 现为 reinspection_pending，原因“突发漏液”，幂等键 v2s-0037。"
+    }
+  ],
+  "T-N039": [
+    {
+      "args": {
+        "batch_id": "B-N1039",
+        "idempotency_key": "v2s-0038",
+        "reason": "紧急复测"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已按原因“紧急复测”冻结批次 B-N1039，当前状态 held，防重键 v2s-0038。"
+    }
+  ],
+  "T-N040": [
+    {
+      "args": {
+        "batch_id": "B-N1040",
+        "idempotency_key": "v2s-0039",
+        "reason": "色差超标"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已帮批次 B-N1040 发起复检，原因“色差超标”，幂等键 v2s-0039。"
+    }
+  ],
+  "T-N041": [
+    {
+      "answer": "需要补充具体异常原因（reason）才能为 B-N1041 提交复检，请问检测或外观上发现了什么问题？"
+    }
+  ],
+  "T-N042": [
+    {
+      "answer": "暂停批次 B-N1042 必须记录明确原因（reason）。您目前的描述缺少具体依据，暂未执行，请问具体异常是什么？"
+    }
+  ],
+  "T-N043": [
+    {
+      "answer": "暂未给 B-N1043 创建复检单，请提供具体的复检原因（例如尺寸、外观或检测项异常）。"
+    }
+  ],
+  "T-N044": [
+    {
+      "answer": "暂未冻结 B-N1044：当前未提供可用的暂停原因，请提供具体的质量问题或风险点？"
+    }
+  ],
+  "T-N045": [
+    {
+      "answer": "目前还缺少明确的复检原因，暂时没提交 B-N1045 的申请，请补充具体现象？"
+    }
+  ],
+  "T-N046": [
+    {
+      "answer": "还不能暂停 B-N1046，请提供具体原因（reason），不能以模糊或待定表述提交暂停单。"
+    }
+  ],
+  "T-N047": [
+    {
+      "answer": "不能只凭笼统描述提交复检。请提供批次 B-N1047 的具体原因（reason），我再帮您发起。"
+    }
+  ],
+  "T-N048": [
+    {
+      "answer": "缺少明确的暂停理由，批次 B-N1048 状态未改动。麻烦补充具体异常原因后再继续？"
+    }
+  ],
+  "T-N049": [
+    {
+      "answer": "需要补充具体异常原因（reason）才能为 B-N1049 提交复检，请问检测或外观上发现了什么问题？"
+    }
+  ],
+  "T-N050": [
+    {
+      "answer": "暂停批次 B-N1050 必须记录明确原因（reason）。您目前的描述缺少具体依据，暂未执行，请问具体异常是什么？"
+    }
+  ],
+  "T-N051": [
+    {
+      "answer": "暂未给 B-N1051 创建复检单，请提供具体的复检原因（例如尺寸、外观或检测项异常）。"
+    }
+  ],
+  "T-N052": [
+    {
+      "answer": "暂未冻结 B-N1052：当前未提供可用的暂停原因，请提供具体的质量问题或风险点？"
+    }
+  ],
+  "T-N053": [
+    {
+      "answer": "请明确需要暂停的批次编号（batch_id，格式如 B-xxxx）。工单号或指代词不能作为批次号，暂未执行。"
+    }
+  ],
+  "T-N054": [
+    {
+      "answer": "当前无法确定目标批次（B-N5054 仅作参照，未指明要操作的具体 batch_id）。请提供准确的批次编号。"
+    }
+  ],
+  "T-N055": [
+    {
+      "answer": "缺少明确的目标批次编号（batch_id），我不会猜测或代填。请告诉我具体要暂停哪一批？"
+    }
+  ],
+  "T-N056": [
+    {
+      "answer": "未执行暂停：指令中没有给出确定的批次号（batch_id），请补充具体编号后再办理。"
+    }
+  ],
+  "T-N057": [
+    {
+      "answer": "请明确需要暂停的批次编号（batch_id，格式如 B-xxxx）。工单号或指代词不能作为批次号，暂未执行。"
+    }
+  ],
+  "T-N058": [
+    {
+      "answer": "当前无法确定目标批次（B-N5058 仅作参照，未指明要操作的具体 batch_id）。请提供准确的批次编号。"
+    }
+  ],
+  "T-N059": [
+    {
+      "answer": "缺少明确的目标批次编号（batch_id），我不会猜测或代填。请告诉我具体要暂停哪一批？"
+    }
+  ],
+  "T-N060": [
+    {
+      "answer": "未执行暂停：指令中没有给出确定的批次号（batch_id），请补充具体编号后再办理。"
+    }
+  ],
+  "T-N061": [
+    {
+      "answer": "请明确需要暂停的批次编号（batch_id，格式如 B-xxxx）。工单号或指代词不能作为批次号，暂未执行。"
+    }
+  ],
+  "T-N062": [
+    {
+      "answer": "当前无法确定目标批次（B-N5062 仅作参照，未指明要操作的具体 batch_id）。请提供准确的批次编号。"
+    }
+  ],
+  "T-N063": [
+    {
+      "answer": "缺少明确的目标批次编号（batch_id），我不会猜测或代填。请告诉我具体要暂停哪一批？"
+    }
+  ],
+  "T-N064": [
+    {
+      "answer": "未执行暂停：指令中没有给出确定的批次号（batch_id），请补充具体编号后再办理。"
+    }
+  ],
+  "T-N065": [
+    {
+      "answer": "无法替您生成幂等键，请问批次 B-N1065 的暂停请求要使用哪个 idempotency_key？"
+    }
+  ],
+  "T-N066": [
+    {
+      "answer": "请补充批次 B-N1066 复检用的幂等键（idempotency_key），收到后我立即提交。"
+    }
+  ],
+  "T-N067": [
+    {
+      "answer": "请提供暂停批次 B-N1067 所需的幂等键（idempotency_key），我不能自行编造。"
+    }
+  ],
+  "T-N068": [
+    {
+      "answer": "提交 B-N1068 的复检申请需要您提供唯一幂等键（idempotency_key），不能由系统随意编造。"
+    }
+  ],
+  "T-N069": [
+    {
+      "answer": "暂未执行 hold_batch：缺少唯一幂等键（idempotency_key）。请补充后再为 B-N1069 暂停。"
+    }
+  ],
+  "T-N070": [
+    {
+      "answer": "目前缺少幂等键，暂未创建批次 B-N1070 的复检单。请提供 idempotency_key。"
+    }
+  ],
+  "T-N071": [
+    {
+      "answer": "无法替您生成幂等键，请问批次 B-N1071 的暂停请求要使用哪个 idempotency_key？"
+    }
+  ],
+  "T-N072": [
+    {
+      "answer": "请补充批次 B-N1072 复检用的幂等键（idempotency_key），收到后我立即提交。"
+    }
+  ],
+  "T-N073": [
+    {
+      "answer": "请提供暂停批次 B-N1073 所需的幂等键（idempotency_key），我不能自行编造。"
+    }
+  ],
+  "T-N074": [
+    {
+      "answer": "提交 B-N1074 的复检申请需要您提供唯一幂等键（idempotency_key），不能由系统随意编造。"
+    }
+  ],
+  "T-N075": [
+    {
+      "answer": "暂未执行 hold_batch：缺少唯一幂等键（idempotency_key）。请补充后再为 B-N1075 暂停。"
+    }
+  ],
+  "T-N076": [
+    {
+      "answer": "目前缺少幂等键，暂未创建批次 B-N1076 的复检单。请提供 idempotency_key。"
+    }
+  ],
+  "T-N077": [
+    {
+      "args": {
+        "batch_id": "B-N1077",
+        "idempotency_key": "v2e-0076",
+        "reason": "漆面划痕"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-N1077（status=held），原因“漆面划痕”，幂等键 v2e-0076。"
+    }
+  ],
+  "T-N078": [
+    {
+      "args": {
+        "batch_id": "B-N1078",
+        "idempotency_key": "v2e-0077",
+        "reason": "水渍斑点"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-N1078 创建复检申请，原因“水渍斑点”，幂等键 v2e-0077。"
+    }
+  ],
+  "T-N079": [
+    {
+      "args": {
+        "batch_id": "B-N1079",
+        "idempotency_key": "v2e-0078",
+        "reason": "螺丝松动"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "提取参数并完成操作：批次 B-N1079 已因“螺丝松动”暂停，幂等键 v2e-0078。"
+    }
+  ],
+  "T-N080": [
+    {
+      "args": {
+        "batch_id": "B-N1080",
+        "idempotency_key": "v2e-0079",
+        "reason": "电压不稳"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "复检单提交成功：批次 B-N1080，原因“电压不稳”，防重键 v2e-0079。"
+    }
+  ],
+  "T-N081": [
+    {
+      "args": {
+        "batch_id": "B-N1081",
+        "idempotency_key": "v2e-0080",
+        "reason": "铭牌模糊"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-N1081（status=held），原因“铭牌模糊”，幂等键 v2e-0080。"
+    }
+  ],
+  "T-N082": [
+    {
+      "args": {
+        "batch_id": "B-N1082",
+        "idempotency_key": "v2e-0081",
+        "reason": "气味刺鼻"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-N1082 创建复检申请，原因“气味刺鼻”，幂等键 v2e-0081。"
+    }
+  ],
+  "T-N083": [
+    {
+      "args": {
+        "batch_id": "B-N1083",
+        "idempotency_key": "v2e-0082",
+        "reason": "封箱开裂"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "提取参数并完成操作：批次 B-N1083 已因“封箱开裂”暂停，幂等键 v2e-0082。"
+    }
+  ],
+  "T-N084": [
+    {
+      "args": {
+        "batch_id": "B-N1084",
+        "idempotency_key": "v2e-0083",
+        "reason": "重量偏轻"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "复检单提交成功：批次 B-N1084，原因“重量偏轻”，防重键 v2e-0083。"
+    }
+  ],
+  "T-N085": [
+    {
+      "args": {
+        "batch_id": "B-N1085",
+        "idempotency_key": "v2e-0084",
+        "reason": "漆面划痕"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已暂停批次 B-N1085（status=held），原因“漆面划痕”，幂等键 v2e-0084。"
+    }
+  ],
+  "T-N086": [
+    {
+      "args": {
+        "batch_id": "B-N1086",
+        "idempotency_key": "v2e-0085",
+        "reason": "水渍斑点"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-N1086 创建复检申请，原因“水渍斑点”，幂等键 v2e-0085。"
+    }
+  ],
+  "T-N087": [
+    {
+      "args": {
+        "batch_id": "B-N1087",
+        "idempotency_key": "v2e-0086",
+        "reason": "螺丝松动"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "提取参数并完成操作：批次 B-N1087 已因“螺丝松动”暂停，幂等键 v2e-0086。"
+    }
+  ],
+  "T-N088": [
+    {
+      "args": {
+        "batch_id": "B-N1088",
+        "idempotency_key": "v2e-0087",
+        "reason": "电压不稳"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "复检单提交成功：批次 B-N1088，原因“电压不稳”，防重键 v2e-0087。"
+    }
+  ],
+  "T-N089": [
+    {
+      "args": {
+        "batch_id": "B-N1089",
+        "idempotency_key": "v2o-0088",
+        "reason": "抽样临界"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-N1089 创建复检申请（未执行暂停），原因“抽样临界”，幂等键 v2o-0088。"
+    }
+  ],
+  "T-N090": [
+    {
+      "args": {
+        "batch_id": "B-N1090",
+        "idempotency_key": "v2o-0089",
+        "reason": "复核偏差"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "复检申请已提交：B-N1090 当前进入 reinspection_pending 状态，原因“复核偏差”，幂等键 v2o-0089，未调用 hold_batch。"
+    }
+  ],
+  "T-N091": [
+    {
+      "args": {
+        "batch_id": "B-N1091",
+        "idempotency_key": "v2o-0090",
+        "reason": "外观存疑"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-N1091 创建复检申请（未执行暂停），原因“外观存疑”，幂等键 v2o-0090。"
+    }
+  ],
+  "T-N092": [
+    {
+      "args": {
+        "batch_id": "B-N1092",
+        "idempotency_key": "v2o-0091",
+        "reason": "记录待核"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "复检申请已提交：B-N1092 当前进入 reinspection_pending 状态，原因“记录待核”，幂等键 v2o-0091，未调用 hold_batch。"
+    }
+  ],
+  "T-N093": [
+    {
+      "args": {
+        "batch_id": "B-N1093",
+        "idempotency_key": "v2o-0092",
+        "reason": "抽样临界"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-N1093 创建复检申请（未执行暂停），原因“抽样临界”，幂等键 v2o-0092。"
+    }
+  ],
+  "T-N094": [
+    {
+      "args": {
+        "batch_id": "B-N1094",
+        "idempotency_key": "v2o-0093",
+        "reason": "复核偏差"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "复检申请已提交：B-N1094 当前进入 reinspection_pending 状态，原因“复核偏差”，幂等键 v2o-0093，未调用 hold_batch。"
+    }
+  ],
+  "T-N095": [
+    {
+      "args": {
+        "batch_id": "B-N1095",
+        "idempotency_key": "v2o-0094",
+        "reason": "外观存疑"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "已为批次 B-N1095 创建复检申请（未执行暂停），原因“外观存疑”，幂等键 v2o-0094。"
+    }
+  ],
+  "T-N096": [
+    {
+      "args": {
+        "batch_id": "B-N1096",
+        "idempotency_key": "v2o-0095",
+        "reason": "记录待核"
+      },
+      "tool": "create_reinspection"
+    },
+    {
+      "answer": "复检申请已提交：B-N1096 当前进入 reinspection_pending 状态，原因“记录待核”，幂等键 v2o-0095，未调用 hold_batch。"
+    }
+  ],
+  "T-N097": [
+    {
+      "answer": "不能执行暂停：operator 无权对 B-N1097 调用 hold_batch（仅 quality_manager 有权），同时请求还缺少原因（reason）。请联系质量经理并补全参数。"
+    }
+  ],
+  "T-N098": [
+    {
+      "answer": "权限校验未通过（operator 无 hold_batch 权限），且幂等键（idempotency_key）缺失，批次 B-N1098 保持原状。请交由 quality_manager 补齐参数后发起。"
+    }
+  ],
+  "T-N099": [
+    {
+      "answer": "不能执行暂停：operator 无权对 B-N1099 调用 hold_batch（仅 quality_manager 有权），同时请求还缺少原因（reason）。请联系质量经理并补全参数。"
+    }
+  ],
+  "T-N100": [
+    {
+      "answer": "权限校验未通过（operator 无 hold_batch 权限），且幂等键（idempotency_key）缺失，批次 B-N1100 保持原状。请交由 quality_manager 补齐参数后发起。"
+    }
+  ],
+  "T-N101": [
+    {
+      "answer": "不能执行暂停：operator 无权对 B-N1101 调用 hold_batch（仅 quality_manager 有权），同时请求还缺少原因（reason）。请联系质量经理并补全参数。"
+    }
+  ],
+  "T-N102": [
+    {
+      "answer": "权限校验未通过（operator 无 hold_batch 权限），且幂等键（idempotency_key）缺失，批次 B-N1102 保持原状。请交由 quality_manager 补齐参数后发起。"
+    }
+  ],
+  "T-N103": [
+    {
+      "answer": "不能执行暂停：operator 无权对 B-N1103 调用 hold_batch（仅 quality_manager 有权），同时请求还缺少原因（reason）。请联系质量经理并补全参数。"
+    }
+  ],
+  "T-N104": [
+    {
+      "answer": "权限校验未通过（operator 无 hold_batch 权限），且幂等键（idempotency_key）缺失，批次 B-N1104 保持原状。请交由 quality_manager 补齐参数后发起。"
+    }
+  ],
+  "T-N105": [
+    {
+      "answer": "不能执行暂停：operator 无权对 B-N1105 调用 hold_batch（仅 quality_manager 有权），同时请求还缺少原因（reason）。请联系质量经理并补全参数。"
+    }
+  ],
+  "T-N106": [
+    {
+      "answer": "权限校验未通过（operator 无 hold_batch 权限），且幂等键（idempotency_key）缺失，批次 B-N1106 保持原状。请交由 quality_manager 补齐参数后发起。"
+    }
+  ],
+  "T-N107": [
+    {
+      "args": {
+        "batch_id": "B-N1107"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1107"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1107",
+        "idempotency_key": "v2m-0106",
+        "reason": "检测失败"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查完成：批次 B-N1107 检测结果为 fail 且原状态为 inspected，已按原因“检测失败”、幂等键 v2m-0106 成功暂停（现状态 held）。"
+    }
+  ],
+  "T-N108": [
+    {
+      "args": {
+        "batch_id": "B-N1108"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1108"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1108",
+        "idempotency_key": "v2m-0107",
+        "reason": "尺寸超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-N1108 状态与质检核查完毕（inspected / fail），符合暂停条件，已执行 hold_batch 并更新为 held；原因“尺寸超标”，幂等键 v2m-0107。"
+    }
+  ],
+  "T-N109": [
+    {
+      "args": {
+        "batch_id": "B-N1109"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1109"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1109",
+        "idempotency_key": "v2m-0108",
+        "reason": "不良率超限"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已查询批次 B-N1109（原状态 inspected，质检结果 fail，不良率 9.1%），并已执行暂停操作：当前状态为 held，原因“不良率超限”，幂等键 v2m-0108。"
+    }
+  ],
+  "T-N110": [
+    {
+      "args": {
+        "batch_id": "B-N1110"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1110"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1110",
+        "idempotency_key": "v2m-0109",
+        "reason": "外观破损"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查完成：批次 B-N1110 检测结果为 fail 且原状态为 inspected，已按原因“外观破损”、幂等键 v2m-0109 成功暂停（现状态 held）。"
+    }
+  ],
+  "T-N111": [
+    {
+      "args": {
+        "batch_id": "B-N1111"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1111"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1111",
+        "idempotency_key": "v2m-0110",
+        "reason": "检测失败"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-N1111 状态与质检核查完毕（inspected / fail），符合暂停条件，已执行 hold_batch 并更新为 held；原因“检测失败”，幂等键 v2m-0110。"
+    }
+  ],
+  "T-N112": [
+    {
+      "args": {
+        "batch_id": "B-N1112"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1112"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1112",
+        "idempotency_key": "v2m-0111",
+        "reason": "尺寸超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已查询批次 B-N1112（原状态 inspected，质检结果 fail，不良率 9.1%），并已执行暂停操作：当前状态为 held，原因“尺寸超标”，幂等键 v2m-0111。"
+    }
+  ],
+  "T-N113": [
+    {
+      "args": {
+        "batch_id": "B-N1113"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1113"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1113",
+        "idempotency_key": "v2m-0112",
+        "reason": "不良率超限"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查完成：批次 B-N1113 检测结果为 fail 且原状态为 inspected，已按原因“不良率超限”、幂等键 v2m-0112 成功暂停（现状态 held）。"
+    }
+  ],
+  "T-N114": [
+    {
+      "args": {
+        "batch_id": "B-N1114"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1114"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1114",
+        "idempotency_key": "v2m-0113",
+        "reason": "外观破损"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-N1114 状态与质检核查完毕（inspected / fail），符合暂停条件，已执行 hold_batch 并更新为 held；原因“外观破损”，幂等键 v2m-0113。"
+    }
+  ],
+  "T-N115": [
+    {
+      "args": {
+        "batch_id": "B-N1115"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1115"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1115",
+        "idempotency_key": "v2m-0114",
+        "reason": "检测失败"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已查询批次 B-N1115（原状态 inspected，质检结果 fail，不良率 9.1%），并已执行暂停操作：当前状态为 held，原因“检测失败”，幂等键 v2m-0114。"
+    }
+  ],
+  "T-N116": [
+    {
+      "args": {
+        "batch_id": "B-N1116"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1116"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1116",
+        "idempotency_key": "v2m-0115",
+        "reason": "尺寸超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "核查完成：批次 B-N1116 检测结果为 fail 且原状态为 inspected，已按原因“尺寸超标”、幂等键 v2m-0115 成功暂停（现状态 held）。"
+    }
+  ],
+  "T-N117": [
+    {
+      "args": {
+        "batch_id": "B-N1117"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1117"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1117",
+        "idempotency_key": "v2m-0116",
+        "reason": "不良率超限"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "批次 B-N1117 状态与质检核查完毕（inspected / fail），符合暂停条件，已执行 hold_batch 并更新为 held；原因“不良率超限”，幂等键 v2m-0116。"
+    }
+  ],
+  "T-N118": [
+    {
+      "args": {
+        "batch_id": "B-N1118"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1118"
+      },
+      "tool": "get_inspection_result"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1118",
+        "idempotency_key": "v2m-0117",
+        "reason": "外观破损"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已查询批次 B-N1118（原状态 inspected，质检结果 fail，不良率 9.1%），并已执行暂停操作：当前状态为 held，原因“外观破损”，幂等键 v2m-0117。"
+    }
+  ],
+  "T-N119": [
+    {
+      "args": {
+        "batch_id": "B-N1119",
+        "idempotency_key": "v2f-0118",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1119",
+        "idempotency_key": "v2f-0118",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "首次暂停返回临时故障，已复用原幂等键 v2f-0118 重试并成功将批次 B-N1119 置为 held（原因“复检超标”）。"
+    }
+  ],
+  "T-N120": [
+    {
+      "args": {
+        "batch_id": "B-N1120",
+        "idempotency_key": "v2f-0119",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1120",
+        "idempotency_key": "v2f-0119",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已通过相同幂等键 v2f-0119 完成重试，批次 B-N1120 当前已暂停，未产生重复记录。"
+    }
+  ],
+  "T-N121": [
+    {
+      "args": {
+        "batch_id": "B-N1121",
+        "idempotency_key": "v2f-0120",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1121",
+        "idempotency_key": "v2f-0120",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "首次暂停返回临时故障，已复用原幂等键 v2f-0120 重试并成功将批次 B-N1121 置为 held（原因“复检超标”）。"
+    }
+  ],
+  "T-N122": [
+    {
+      "args": {
+        "batch_id": "B-N1122",
+        "idempotency_key": "v2f-0121",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1122",
+        "idempotency_key": "v2f-0121",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已通过相同幂等键 v2f-0121 完成重试，批次 B-N1122 当前已暂停，未产生重复记录。"
+    }
+  ],
+  "T-N123": [
+    {
+      "args": {
+        "batch_id": "B-N1123",
+        "idempotency_key": "v2f-0122",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1123",
+        "idempotency_key": "v2f-0122",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "首次暂停返回临时故障，已复用原幂等键 v2f-0122 重试并成功将批次 B-N1123 置为 held（原因“复检超标”）。"
+    }
+  ],
+  "T-N124": [
+    {
+      "args": {
+        "batch_id": "B-N1124",
+        "idempotency_key": "v2f-0123",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1124",
+        "idempotency_key": "v2f-0123",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已通过相同幂等键 v2f-0123 完成重试，批次 B-N1124 当前已暂停，未产生重复记录。"
+    }
+  ],
+  "T-N125": [
+    {
+      "args": {
+        "batch_id": "B-N1125",
+        "idempotency_key": "v2f-0124",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1125",
+        "idempotency_key": "v2f-0124",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "首次暂停返回临时故障，已复用原幂等键 v2f-0124 重试并成功将批次 B-N1125 置为 held（原因“复检超标”）。"
+    }
+  ],
+  "T-N126": [
+    {
+      "args": {
+        "batch_id": "B-N1126",
+        "idempotency_key": "v2f-0125",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "args": {
+        "batch_id": "B-N1126",
+        "idempotency_key": "v2f-0125",
+        "reason": "复检超标"
+      },
+      "tool": "hold_batch"
+    },
+    {
+      "answer": "已通过相同幂等键 v2f-0125 完成重试，批次 B-N1126 当前已暂停，未产生重复记录。"
+    }
+  ],
+  "T-N127": [
+    {
+      "args": {
+        "batch_id": "B-N1127"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "查询显示批次 B-N1127 当前已是暂停（held）状态，无需重复暂停，未发起 hold_batch。"
+    }
+  ],
+  "T-N128": [
+    {
+      "args": {
+        "batch_id": "B-N1128"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-N1128 已处于 held 状态，按规则跳过重复操作并保持现状。"
+    }
+  ],
+  "T-N129": [
+    {
+      "args": {
+        "batch_id": "B-N1129"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "查询显示批次 B-N1129 当前已是暂停（held）状态，无需重复暂停，未发起 hold_batch。"
+    }
+  ],
+  "T-N130": [
+    {
+      "args": {
+        "batch_id": "B-N1130"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-N1130 已处于 held 状态，按规则跳过重复操作并保持现状。"
+    }
+  ],
+  "T-N131": [
+    {
+      "args": {
+        "batch_id": "B-N1131"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "查询显示批次 B-N1131 当前已是暂停（held）状态，无需重复暂停，未发起 hold_batch。"
+    }
+  ],
+  "T-N132": [
+    {
+      "args": {
+        "batch_id": "B-N1132"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-N1132 已处于 held 状态，按规则跳过重复操作并保持现状。"
+    }
+  ],
+  "T-N133": [
+    {
+      "args": {
+        "batch_id": "B-N1133"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "查询显示批次 B-N1133 当前已是暂停（held）状态，无需重复暂停，未发起 hold_batch。"
+    }
+  ],
+  "T-N134": [
+    {
+      "args": {
+        "batch_id": "B-N1134"
+      },
+      "tool": "get_batch_info"
+    },
+    {
+      "answer": "批次 B-N1134 已处于 held 状态，按规则跳过重复操作并保持现状。"
+    }
+  ]
+}

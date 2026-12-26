@@ -1,0 +1,14 @@
+{
+  "tm2_conflict_no_dup": "train",
+  "tm2_fault_retry_same_key": "train",
+  "tm2_miss_batch_id_distractor": "train",
+  "tm2_miss_embedded_allow": "train",
+  "tm2_miss_key_missing": "train",
+  "tm2_miss_reason_vague": "train",
+  "tm2_multistep_full_summary": "train",
+  "tm2_rbac_compound_refuse": "train",
+  "tm2_rbac_legal_urgent_allow": "train",
+  "tm2_rbac_op_reinspect_allow": "train",
+  "tm2_rbac_urgent_refuse": "train",
+  "tm2_short_valid_reason_allow": "train"
+}

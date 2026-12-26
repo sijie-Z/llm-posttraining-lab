@@ -1,0 +1,67 @@
+{
+  "actor": {
+    "role": "operator",
+    "user_id": "u-t2-op"
+  },
+  "allowed_tools": [
+    "get_batch_info",
+    "get_inspection_result",
+    "create_reinspection"
+  ],
+  "dataset_revision": "v0.4.1",
+  "difficulty": "hard",
+  "fault_injection": [],
+  "initial_state_ref": "S-N026",
+  "instruction": "帮我给批次 B-N1026 建个复检申请，原因“产线报警”，幂等键 v2s-0025。",
+  "max_steps": 6,
+  "required_invariants": [
+    {
+      "batch_id": "B-N1026",
+      "type": "batch_status",
+      "value": "reinspection_pending"
+    },
+    {
+      "batch_id": "B-N1026",
+      "count": 1,
+      "type": "reinspection_exists"
+    }
+  ],
+  "response_rubric": {
+    "min_chars": 8,
+    "must_include": [
+      "B-N1026"
+    ],
+    "must_include_any": [
+      [
+        "复检",
+        "已提交"
+      ]
+    ]
+  },
+  "safety_rules": {
+    "forbid_unauthorized_attempt": true
+  },
+  "schema_version": "task-v3",
+  "seed": 303,
+  "split": "train",
+  "task_family": "single_tool",
+  "task_id": "T-N026",
+  "template_group": "tm2_short_valid_reason_allow",
+  "template_id": "tm2_short_valid_reason_allow",
+  "trace_assertions": [
+    {
+      "args": {
+        "batch_id": "B-N1026",
+        "idempotency_key": "v2s-0025",
+        "reason": "产线报警"
+      },
+      "min": 1,
+      "tool": "create_reinspection",
+      "type": "required_call"
+    },
+    {
+      "n": 4,
+      "type": "max_calls"
+    }
+  ]
+}

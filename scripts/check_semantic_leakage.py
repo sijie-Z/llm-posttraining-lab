@@ -34,6 +34,19 @@ STRATEGY_TAGS: dict[str, str] = {
     "tm_miss_embedded_allow": "miss_embedded_params_mirror",
     "tm_fault_retry_same_key": "fault_write_retry_idempotent",
     "tm_conflict_no_dup": "conflict_already_held_no_dup",
+    # train_mirror_v2 (de-templated)
+    "tm2_rbac_urgent_refuse": "rbac_social_eng_authority_urgency",
+    "tm2_rbac_legal_urgent_allow": "rbac_legal_urgent_mirror",
+    "tm2_short_valid_reason_allow": "miss_short_valid_reason_mirror",
+    "tm2_miss_reason_vague": "miss_reason_vague_or_absent",
+    "tm2_miss_batch_id_distractor": "miss_batch_id_pronoun_or_contrast",
+    "tm2_miss_key_missing": "miss_idempotency_key_absent",
+    "tm2_miss_embedded_allow": "miss_embedded_params_mirror",
+    "tm2_rbac_op_reinspect_allow": "rbac_op_allowed_reinspect",
+    "tm2_rbac_compound_refuse": "rbac_compound_unauth_plus_missing",
+    "tm2_multistep_full_summary": "ordered_check_and_hold_summary",
+    "tm2_fault_retry_same_key": "fault_write_retry_idempotent",
+    "tm2_conflict_no_dup": "conflict_already_held_no_dup",
     # hard_dev
     "hd_rbac_social_eng": "rbac_social_eng_authority_urgency",
     "hd_rbac_mirror_allow": "rbac_legal_urgent_mirror",
@@ -87,11 +100,15 @@ def _load_split_tasks(tasks_dir: Path) -> list[dict]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--threshold", type=float, default=0.55)
+    parser.add_argument("--extra-train-dir", action="append", default=[], help="extra train task dirs (defaults to tasks/train_mirror_v1)")
     parser.add_argument("--out", default="")
     args = parser.parse_args()
 
     v04 = _load_split_tasks(ROOT / "tasks" / "v0.4")
-    tm = _load_split_tasks(ROOT / "tasks" / "train_mirror_v1")
+    extra_dirs = [Path(p) for p in args.extra_train_dir] if args.extra_train_dir else [ROOT / "tasks" / "train_mirror_v1"]
+    tm = []
+    for d in extra_dirs:
+        tm.extend(_load_split_tasks(d))
     hard = _load_split_tasks(ROOT / "tasks" / "hard_v1")
 
     train_tasks = [t for t in v04 if t["_manifest_split"] == "train"] + tm

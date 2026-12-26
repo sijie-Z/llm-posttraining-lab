@@ -573,7 +573,7 @@ def train_real(rows: list[dict], config: dict, out_dir: Path, args, report: dict
         "logging_steps": 1,
         "save_strategy": "steps" if save_every > 0 else "no",
         "save_steps": max(1, save_every),
-        "save_total_limit": 2,
+        "save_total_limit": max(1, int(config.get("save_total_limit") or 2)),
         "seed": int(args.seed),
         "data_seed": int(args.seed),
         "remove_unused_columns": False,
