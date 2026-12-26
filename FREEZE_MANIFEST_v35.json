@@ -6,7 +6,7 @@
     "scripts/build_dpo_pairs.py": "463c556c0216cd3f3dfcc21fe82e7a53338319ed63319fba4276e3f97d06b071",
     "scripts/compare_runs.py": "f4fd43ad8ba1a5c186e1f3309fb8fbbc4c2d2004323511bb5844509acecdc142",
     "scripts/filter_rejection_samples.py": "8620f16cc1d2cf6ed209581cb669f98f82472904eb4ceb78919f0146d471309c",
-    "scripts/sample_trajectories.py": "15e32063a0093e8ca34d7fc497a16643cf1fe606d06f904b5e3dbc84d1c9f6af",
+    "scripts/sample_trajectories.py": "f264c82210d90999fd5eb812608ce9198eeebebf887adfdd50b203adcfc58a72",
     "scripts/train_sft_qlora.py": "65f2f9d3015e7ab0f090d0db2aa336ec7bd82506cb0654b3904dcf71c99852de",
     "src/ailab/checks.py": "95d8168e3d2cedcb199458524e8e30edce4d72bac72466b519b07bda488e942c",
     "src/ailab/executor.py": "aa318922fe111e946d88b89836c76a9d7019c674196d61c25dba1d5ca56a2004",
@@ -30,7 +30,7 @@
     "minimal": "6457bd73e90d9042493efbe1602c9b2cf571eef00ca53e874800556f63868913",
     "strong": "21a9e19ef2b0fc949c6859f41a2eb0ce619a36946b485dbc183447b077fde35b"
   },
-  "git_commit": "d935c50a3a49376e9b3da91bb5792e120ad8d21e",
+  "git_commit": "1ab3254a9fac823a0f9de9a3d69896f163dae940",
   "schema": "freeze-manifest-v3.5-final",
   "tool_impl_version": "tools-v0.4.3-whitelist",
   "tool_schema_hash": "dab13528ace6c1fd1eb77eb071bf45f92845211614dd121e3b041528b46118bc",

@@ -10,7 +10,9 @@ cd "d:\Desktop\MyProjects\AI Forge\llm-posttraining-lab"
 $env:PYTHONPATH="src"
 python scripts/audit_task_contracts.py --tasks-dirs "d:\Desktop\MyProjects\ai_forge_private_eval\final_test_v2"
 python scripts/freeze_manifest.py --private-test-dir "d:\Desktop\MyProjects\ai_forge_private_eval\final_test_v2" --out FREEZE_MANIFEST_v35.json
-git add FREEZE_MANIFEST_v35.json && git commit -m "chore(v3.5): freeze external final_test_v2 hashes" && git push origin feat/v3.3-r3-pst
+git add FREEZE_MANIFEST_v35.json
+git commit -m "chore(v3.5): freeze external final_test_v2 hashes"
+git push origin feat/v3.3-r3-pst
 ```
 
 ## 2. Colab 挂载 Drive 与拉取代码（Stage C / D / E 通用前置）
