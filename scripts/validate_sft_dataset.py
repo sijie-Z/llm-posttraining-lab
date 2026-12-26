@@ -159,7 +159,7 @@ def validate_messages(messages: list, row_id: str) -> list[str]:
     return errors
 
 
-def check_dataset(rows: list[dict], manifest: dict | None, tasks_dir: Path | None) -> dict:
+def check_dataset(rows: list[dict], manifest: dict | None, tasks_dir: Path | list[Path] | None) -> dict:
     errors: list[str] = []
     warnings: list[str] = []
     ids: set[str] = set()
@@ -167,12 +167,15 @@ def check_dataset(rows: list[dict], manifest: dict | None, tasks_dir: Path | Non
     splits: Counter[str] = Counter()
     sources: Counter[str] = Counter()
 
-    manifest_entries = {}
+    manifest_entries: dict[str, dict] = {}
     if tasks_dir is not None:
-        manifest_path = tasks_dir / "manifest.json"
-        if manifest_path.is_file():
-            data = json.loads(manifest_path.read_text(encoding="utf-8"))
-            manifest_entries = {entry["task_id"]: entry for entry in data.get("tasks", [])}
+        dirs = tasks_dir if isinstance(tasks_dir, list) else [tasks_dir]
+        for td in dirs:
+            manifest_path = td / "manifest.json"
+            if manifest_path.is_file():
+                data = json.loads(manifest_path.read_text(encoding="utf-8"))
+                for entry in data.get("tasks", []):
+                    manifest_entries[entry["task_id"]] = entry
 
     for index, row in enumerate(rows, start=1):
         row_id = str(row.get("sample_id") or f"row#{index}")
@@ -331,7 +334,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", required=True)
     parser.add_argument("--manifest", default="")
-    parser.add_argument("--tasks-dir", default=str(ROOT / "tasks" / "v0.4"))
+    parser.add_argument("--tasks-dir", action="append", default=[], help="task dir(s) with manifest.json (defaults to tasks/v0.4)")
     parser.add_argument("--config", default="", help="optional YAML config for tokenizer/revision/profile")
     parser.add_argument("--tokenizer", default="")
     parser.add_argument("--revision", default="")
@@ -354,7 +357,8 @@ def main(argv: list[str] | None = None) -> int:
     manifest = None
     if args.manifest:
         manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
-    report = check_dataset(rows, manifest, Path(args.tasks_dir))
+    tasks_dirs = [Path(p) for p in args.tasks_dir] if args.tasks_dir else [ROOT / "tasks" / "v0.4"]
+    report = check_dataset(rows, manifest, tasks_dirs)
     if args.tokenizer:
         report["tokenizer"] = check_tokenizer(
             rows,
