@@ -7,7 +7,7 @@
 >
 > **v3.3-r3（2026-12-25 架构落地同步）**：完成 A1–A4 + B1–B5 全部本地代码改造，统一 `chat_protocol.py`（`model_profile` 显式透传 `enable_thinking` / `Qwen3.8` `reasoning_effort ∈ {low,medium,xhigh}` 校验 / ChatML `offset_mapping` 精确 mask + 空 `<think>` 排除）与 `model_loader.py`（`AutoModelForImageTextToText` + Vision Encoder 冻结与正则隔离），Trainer 改接 HF `Trainer` 后端，实测 60 条 train 参考轨迹在真实 `Qwen/Qwen3.5-9B` tokenizer 上 60/60 回放通过（token p50=950 / p95=1429 / >1024 占 25%）。详见 `reports/实现进度_2026-12-25.md`。
 >
-> **v3.4（2026-12-26 首次 A100-80GB 实测与实验设计升级）**：已完成 9B 模块审计、PST QLoRA 训练（峰值显存 `21.15 GB`）、重载回归与 `dev` 40 题基线；纠偏 **`Qwen/Qwen3.5-9B` 已是官方后训练版本（非 `-Base`）**；修复 `v0.4` 两个 Gate A Rubric Bug 升版 **`v0.4.1`**；新增独立 `tasks/hard_v1/`（`hard_dev` 32 + 封存 `hard_test` 64，含镜像对照样本）、Verifier Oracle 测试套件、`--prompt-mode {minimal,strong,fewshot}`、`--enable-thinking` 及 6 项安全/澄清细分指标。详见 `reports/实验方案与进展_v3.4_2026-12-26.md`。
+> **v3.4（2026-12-26 实测更新）**：已完成 `Qwen/Qwen3.5-9B`（官方后训练版本，非 `-Base`）模块审计、PST QLoRA、`v0.4.1` 修复、`tasks/hard_v1/`（`hard_dev` 32 + 封存 `hard_test` 64）、Phase 1 梯度消融（L4, `5.28 CU`）、Phase 4a `SFT-Oracle-164` Pilot（L4, `2.39 CU`）及 **封存 `hard_test`（64 题）3 路配对评测（L4, `2.75 CU`：B0 `37.5%` → B1 `60.9%` → S1 `95.3%`, McNemar `p=4.77e-07` vs B1, `wall/success` 快 `1.83×`, `halluc=0%`, `false_ref=0%`, `unauth_rbac=3/24`）**。剩余 **`163.96 CU`**，详见 `reports/实验方案与进展_v3.4_2026-12-26.md`。
 
 ## v3.3 修订摘要（相对 v3.2）
 
