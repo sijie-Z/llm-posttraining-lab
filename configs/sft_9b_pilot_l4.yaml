@@ -1,0 +1,35 @@
+# Qwen3.5-9B QLoRA Pilot SFT (L4 24GB, peak reserved ~21.1 GB verified).
+# Trains SFT-Oracle-164 (164 unique train tasks x 2 epochs / grad_accum 8 = ~41 optimizer steps).
+model: Qwen/Qwen3.5-9B
+revision: "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+model_class: image-text
+model_profile:
+  family: qwen3_5
+  tool_protocol: qwen3_xml
+  enable_thinking: false
+  preserve_thinking: false
+  ignore_empty_think: true
+  freeze_vision: true
+quant: 4bit_nf4_double
+compute_dtype: bfloat16
+load_dtype: bfloat16
+seq_len: 2048
+batch_size: 1
+grad_accum: 8
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj, in_proj_qkv, in_proj_z, in_proj_b, in_proj_a, out_proj]
+  target_regex: "^(?!mtp\\.)(?!.*(?:visual|vision|image_encoder|patch_embed|vision_tower|mm_projector)).*(?:layers|h)\\.\\d+\\.(?:self_attn\\.(?:q_proj|k_proj|v_proj|o_proj)|linear_attn\\.(?:in_proj_qkv|in_proj_z|in_proj_b|in_proj_a|out_proj)|mlp\\.(?:gate_proj|up_proj|down_proj))$"
+  exclude_modules: [visual]
+optimizer: paged_adamw_8bit
+trainer_backend: hf_trainer
+use_liger_kernel: false
+epochs: 2
+lr: 1.0e-4
+warmup_ratio: 0.08
+grad_clip: 1.0
+grad_checkpoint: true
+save_every_steps: 20
+requires_module_audit: true

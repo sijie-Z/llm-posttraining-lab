@@ -285,6 +285,14 @@ def verify_dataset(
             errors.append(
                 f"PST max_micro_batches <= {PST_MAX_MICRO_BATCHES}, got {max_micro_batches}"
             )
+    elif kind == "pilot":
+        revision = str(config.get("revision") or "").strip().lower()
+        if revision in PLACEHOLDER_REVISIONS:
+            errors.append("Pilot SFT requires a frozen non-empty model revision SHA in config")
+        if len(rows) > FORMAL_MIN_SAMPLES:
+            warnings.append(f"Pilot SFT has {len(rows)} samples (> {FORMAL_MIN_SAMPLES}); use --kind formal for release candidates")
+        if "rejected" in reviews:
+            errors.append("Pilot SFT dataset contains review_status='rejected' rows")
     elif kind == "formal":
         revision = str(config.get("revision") or "").strip().lower()
         if revision in PLACEHOLDER_REVISIONS:
@@ -298,7 +306,7 @@ def verify_dataset(
         if gate_b_path is None:
             errors.append("Formal SFT requires --gate-b")
     else:
-        errors.append(f"unknown kind {kind!r}; use pst or formal")
+        errors.append(f"unknown kind {kind!r}; use pst, pilot, or formal")
 
     gate_a = gate_b = None
     if gate_a_path is not None:
@@ -638,7 +646,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True)
     parser.add_argument("--dataset-manifest", required=True)
-    parser.add_argument("--kind", required=True, choices=["pst", "pipeline-smoke", "formal"])
+    parser.add_argument("--kind", required=True, choices=["pst", "pipeline-smoke", "pilot", "formal"])
     parser.add_argument("--out", required=True)
     parser.add_argument("--gate-a", default="")
     parser.add_argument("--gate-b", default="")

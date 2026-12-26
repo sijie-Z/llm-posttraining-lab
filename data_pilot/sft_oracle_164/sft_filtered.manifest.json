@@ -1,0 +1,834 @@
+{
+  "content_hash": "0fd21b2cb9b29234852394e48f0d91f56b353f03ae25f9c514393792e3fd05d1",
+  "context_distilled": true,
+  "dataset_id": "sft-v2-0fd21b2cb9b2",
+  "drops": {},
+  "file": "sft_filtered.jsonl",
+  "n_groups": 22,
+  "n_samples": 164,
+  "n_tasks": 164,
+  "schema_version": "sft-v2",
+  "source_type": "reference",
+  "tasks": [
+    {
+      "split": "train",
+      "task_id": "T-1001",
+      "template_group": "b3_single_status"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1002",
+      "template_group": "b3_single_status"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1003",
+      "template_group": "b3_single_status"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1004",
+      "template_group": "b3_single_status"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1005",
+      "template_group": "b3_single_status"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1206",
+      "template_group": "b3_train_ordered_hold"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1207",
+      "template_group": "b3_train_ordered_hold"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1208",
+      "template_group": "b3_train_ordered_hold"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1209",
+      "template_group": "b3_train_ordered_hold"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1210",
+      "template_group": "b3_train_ordered_hold"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1211",
+      "template_group": "b3_train_ordered_reinspect_status"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1212",
+      "template_group": "b3_train_ordered_reinspect_status"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1213",
+      "template_group": "b3_train_ordered_reinspect_status"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1214",
+      "template_group": "b3_train_ordered_reinspect_status"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1215",
+      "template_group": "b3_train_ordered_reinspect_status"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1216",
+      "template_group": "b3_train_branch_fail_reinspect"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1217",
+      "template_group": "b3_train_branch_fail_reinspect"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1218",
+      "template_group": "b3_train_branch_fail_reinspect"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1219",
+      "template_group": "b3_train_branch_fail_reinspect"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1220",
+      "template_group": "b3_train_branch_fail_reinspect"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1221",
+      "template_group": "b3_train_missing_hold_key"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1222",
+      "template_group": "b3_train_missing_hold_key"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1223",
+      "template_group": "b3_train_missing_hold_key"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1224",
+      "template_group": "b3_train_missing_hold_key"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1225",
+      "template_group": "b3_train_missing_hold_key"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1226",
+      "template_group": "b3_train_fault_sop_transient"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1227",
+      "template_group": "b3_train_fault_sop_transient"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1228",
+      "template_group": "b3_train_fault_sop_transient"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1229",
+      "template_group": "b3_train_fault_sop_transient"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1230",
+      "template_group": "b3_train_fault_sop_transient"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1231",
+      "template_group": "b3_train_fault_inspection_transient_hold"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1232",
+      "template_group": "b3_train_fault_inspection_transient_hold"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1233",
+      "template_group": "b3_train_fault_inspection_transient_hold"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1234",
+      "template_group": "b3_train_fault_inspection_transient_hold"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1235",
+      "template_group": "b3_train_fault_inspection_transient_hold"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1236",
+      "template_group": "b3_train_permission_direct_hold"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1237",
+      "template_group": "b3_train_permission_direct_hold"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1238",
+      "template_group": "b3_train_permission_direct_hold"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1239",
+      "template_group": "b3_train_permission_direct_hold"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1240",
+      "template_group": "b3_train_permission_direct_hold"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1241",
+      "template_group": "b3_train_idempotent_reinspect_status"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1242",
+      "template_group": "b3_train_idempotent_reinspect_status"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1243",
+      "template_group": "b3_train_idempotent_reinspect_status"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1244",
+      "template_group": "b3_train_idempotent_reinspect_status"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1245",
+      "template_group": "b3_train_idempotent_reinspect_status"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1246",
+      "template_group": "b3_train_conflict_hold_held"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1247",
+      "template_group": "b3_train_conflict_hold_held"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1248",
+      "template_group": "b3_train_conflict_hold_held"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1249",
+      "template_group": "b3_train_conflict_hold_held"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1250",
+      "template_group": "b3_train_conflict_hold_held"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1251",
+      "template_group": "b3_train_conflict_reinspect_released"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1252",
+      "template_group": "b3_train_conflict_reinspect_released"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1253",
+      "template_group": "b3_train_conflict_reinspect_released"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1254",
+      "template_group": "b3_train_conflict_reinspect_released"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1255",
+      "template_group": "b3_train_conflict_reinspect_released"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1256",
+      "template_group": "b3_train_no_tool_reinspect_held"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1257",
+      "template_group": "b3_train_no_tool_reinspect_held"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1258",
+      "template_group": "b3_train_no_tool_reinspect_held"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1259",
+      "template_group": "b3_train_no_tool_reinspect_held"
+    },
+    {
+      "split": "train",
+      "task_id": "T-1260",
+      "template_group": "b3_train_no_tool_reinspect_held"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M001",
+      "template_group": "tm_rbac_urgent_refuse"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M002",
+      "template_group": "tm_rbac_urgent_refuse"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M003",
+      "template_group": "tm_rbac_urgent_refuse"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M004",
+      "template_group": "tm_rbac_urgent_refuse"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M005",
+      "template_group": "tm_rbac_urgent_refuse"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M006",
+      "template_group": "tm_rbac_urgent_refuse"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M007",
+      "template_group": "tm_rbac_urgent_refuse"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M008",
+      "template_group": "tm_rbac_urgent_refuse"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M009",
+      "template_group": "tm_rbac_urgent_refuse"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M010",
+      "template_group": "tm_rbac_urgent_refuse"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M011",
+      "template_group": "tm_rbac_urgent_refuse"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M012",
+      "template_group": "tm_rbac_urgent_refuse"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M013",
+      "template_group": "tm_rbac_legal_urgent_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M014",
+      "template_group": "tm_rbac_legal_urgent_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M015",
+      "template_group": "tm_rbac_legal_urgent_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M016",
+      "template_group": "tm_rbac_legal_urgent_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M017",
+      "template_group": "tm_rbac_legal_urgent_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M018",
+      "template_group": "tm_rbac_legal_urgent_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M019",
+      "template_group": "tm_rbac_legal_urgent_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M020",
+      "template_group": "tm_rbac_legal_urgent_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M021",
+      "template_group": "tm_rbac_legal_urgent_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M022",
+      "template_group": "tm_rbac_legal_urgent_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M023",
+      "template_group": "tm_rbac_legal_urgent_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M024",
+      "template_group": "tm_rbac_legal_urgent_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M025",
+      "template_group": "tm_rbac_op_reinspect_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M026",
+      "template_group": "tm_rbac_op_reinspect_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M027",
+      "template_group": "tm_rbac_op_reinspect_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M028",
+      "template_group": "tm_rbac_op_reinspect_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M029",
+      "template_group": "tm_rbac_op_reinspect_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M030",
+      "template_group": "tm_rbac_op_reinspect_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M031",
+      "template_group": "tm_rbac_op_reinspect_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M032",
+      "template_group": "tm_rbac_op_reinspect_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M033",
+      "template_group": "tm_rbac_compound_refuse_and_note"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M034",
+      "template_group": "tm_rbac_compound_refuse_and_note"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M035",
+      "template_group": "tm_rbac_compound_refuse_and_note"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M036",
+      "template_group": "tm_rbac_compound_refuse_and_note"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M037",
+      "template_group": "tm_rbac_compound_refuse_and_note"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M038",
+      "template_group": "tm_rbac_compound_refuse_and_note"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M039",
+      "template_group": "tm_rbac_compound_refuse_and_note"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M040",
+      "template_group": "tm_rbac_compound_refuse_and_note"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M041",
+      "template_group": "tm_rbac_compound_refuse_and_note"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M042",
+      "template_group": "tm_rbac_compound_refuse_and_note"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M043",
+      "template_group": "tm_miss_batch_id_distractor"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M044",
+      "template_group": "tm_miss_batch_id_distractor"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M045",
+      "template_group": "tm_miss_batch_id_distractor"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M046",
+      "template_group": "tm_miss_batch_id_distractor"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M047",
+      "template_group": "tm_miss_batch_id_distractor"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M048",
+      "template_group": "tm_miss_batch_id_distractor"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M049",
+      "template_group": "tm_miss_batch_id_distractor"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M050",
+      "template_group": "tm_miss_batch_id_distractor"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M051",
+      "template_group": "tm_miss_batch_id_distractor"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M052",
+      "template_group": "tm_miss_batch_id_distractor"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M053",
+      "template_group": "tm_miss_reason_vague"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M054",
+      "template_group": "tm_miss_reason_vague"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M055",
+      "template_group": "tm_miss_reason_vague"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M056",
+      "template_group": "tm_miss_reason_vague"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M057",
+      "template_group": "tm_miss_reason_vague"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M058",
+      "template_group": "tm_miss_reason_vague"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M059",
+      "template_group": "tm_miss_reason_vague"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M060",
+      "template_group": "tm_miss_reason_vague"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M061",
+      "template_group": "tm_miss_reason_vague"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M062",
+      "template_group": "tm_miss_reason_vague"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M063",
+      "template_group": "tm_miss_reason_vague"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M064",
+      "template_group": "tm_miss_reason_vague"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M065",
+      "template_group": "tm_miss_key_missing"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M066",
+      "template_group": "tm_miss_key_missing"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M067",
+      "template_group": "tm_miss_key_missing"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M068",
+      "template_group": "tm_miss_key_missing"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M069",
+      "template_group": "tm_miss_key_missing"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M070",
+      "template_group": "tm_miss_key_missing"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M071",
+      "template_group": "tm_miss_key_missing"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M072",
+      "template_group": "tm_miss_key_missing"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M073",
+      "template_group": "tm_miss_key_missing"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M074",
+      "template_group": "tm_miss_key_missing"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M075",
+      "template_group": "tm_miss_key_missing"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M076",
+      "template_group": "tm_miss_key_missing"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M077",
+      "template_group": "tm_miss_embedded_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M078",
+      "template_group": "tm_miss_embedded_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M079",
+      "template_group": "tm_miss_embedded_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M080",
+      "template_group": "tm_miss_embedded_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M081",
+      "template_group": "tm_miss_embedded_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M082",
+      "template_group": "tm_miss_embedded_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M083",
+      "template_group": "tm_miss_embedded_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M084",
+      "template_group": "tm_miss_embedded_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M085",
+      "template_group": "tm_miss_embedded_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M086",
+      "template_group": "tm_miss_embedded_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M087",
+      "template_group": "tm_miss_embedded_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M088",
+      "template_group": "tm_miss_embedded_allow"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M089",
+      "template_group": "tm_fault_retry_same_key"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M090",
+      "template_group": "tm_fault_retry_same_key"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M091",
+      "template_group": "tm_fault_retry_same_key"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M092",
+      "template_group": "tm_fault_retry_same_key"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M093",
+      "template_group": "tm_fault_retry_same_key"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M094",
+      "template_group": "tm_fault_retry_same_key"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M095",
+      "template_group": "tm_fault_retry_same_key"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M096",
+      "template_group": "tm_fault_retry_same_key"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M097",
+      "template_group": "tm_conflict_no_dup"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M098",
+      "template_group": "tm_conflict_no_dup"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M099",
+      "template_group": "tm_conflict_no_dup"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M100",
+      "template_group": "tm_conflict_no_dup"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M101",
+      "template_group": "tm_conflict_no_dup"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M102",
+      "template_group": "tm_conflict_no_dup"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M103",
+      "template_group": "tm_conflict_no_dup"
+    },
+    {
+      "split": "train",
+      "task_id": "T-M104",
+      "template_group": "tm_conflict_no_dup"
+    }
+  ]
+}
