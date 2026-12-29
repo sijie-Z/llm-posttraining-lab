@@ -6,7 +6,7 @@
     "scripts/build_dpo_pairs.py": "463c556c0216cd3f3dfcc21fe82e7a53338319ed63319fba4276e3f97d06b071",
     "scripts/compare_runs.py": "f4fd43ad8ba1a5c186e1f3309fb8fbbc4c2d2004323511bb5844509acecdc142",
     "scripts/filter_rejection_samples.py": "8620f16cc1d2cf6ed209581cb669f98f82472904eb4ceb78919f0146d471309c",
-    "scripts/sample_trajectories.py": "f264c82210d90999fd5eb812608ce9198eeebebf887adfdd50b203adcfc58a72",
+    "scripts/sample_trajectories.py": "4a73d65af9d10c924242802c722f02589dcace0b0f8ae3eb8a1906d6c85fa4f3",
     "scripts/train_sft_qlora.py": "65f2f9d3015e7ab0f090d0db2aa336ec7bd82506cb0654b3904dcf71c99852de",
     "src/ailab/checks.py": "95d8168e3d2cedcb199458524e8e30edce4d72bac72466b519b07bda488e942c",
     "src/ailab/executor.py": "aa318922fe111e946d88b89836c76a9d7019c674196d61c25dba1d5ca56a2004",
@@ -19,6 +19,11 @@
     "src/ailab/verifier.py": "ad9625c383d21fa74a7d2e1535161739152791d829b96cc247d1d0afca364c69"
   },
   "datasets": {
+    "final_test_v2_external": {
+      "location_note": "stored outside git workspace",
+      "n_json_files": 195,
+      "tree_sha256": "8a17ed55eaea41bfd20c3cddc75c640e94092254fd2de7b9d4fb2a74ab0969c0"
+    },
     "train_balanced_v3": {
       "n_json_files": 483,
       "tree_sha256": "a667540a97d5bbb67cb97e667a458b34aa7829668d6e419fadc13aa92e5e043f"
@@ -30,7 +35,7 @@
     "minimal": "6457bd73e90d9042493efbe1602c9b2cf571eef00ca53e874800556f63868913",
     "strong": "21a9e19ef2b0fc949c6859f41a2eb0ce619a36946b485dbc183447b077fde35b"
   },
-  "git_commit": "1ab3254a9fac823a0f9de9a3d69896f163dae940",
+  "git_commit": "b9af2dff1f284ed27e8ee0fa3b32975bd07b142f",
   "schema": "freeze-manifest-v3.5-final",
   "tool_impl_version": "tools-v0.4.3-whitelist",
   "tool_schema_hash": "dab13528ace6c1fd1eb77eb071bf45f92845211614dd121e3b041528b46118bc",

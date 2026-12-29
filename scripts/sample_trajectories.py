@@ -78,6 +78,8 @@ def load_split(tasks_dir: Path, manifest_path: Path, split: str) -> tuple[list[d
     for path in sorted((tasks_dir / "seeds").glob("S-*.json")):
         seed = json.loads(path.read_text(encoding="utf-8"))
         seeds[seed["state_id"]] = seed
+        seeds[path.name] = seed
+        seeds[f"seeds/{path.name}"] = seed
     missing = [task["initial_state_ref"] for task in tasks if task["initial_state_ref"] not in seeds]
     if missing:
         raise SystemExit(f"missing seeds: {sorted(set(missing))}")
