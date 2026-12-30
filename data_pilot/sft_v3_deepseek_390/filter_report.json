@@ -1,0 +1,37 @@
+{
+  "audit_count": 39,
+  "diversity": {
+    "answer_uniqueness_ratio": 0.9846,
+    "by_family": {
+      "conditional_branch": 24,
+      "missing_param": 42,
+      "no_tool": 56,
+      "ordered_dependency": 53,
+      "permission_denied": 61,
+      "single_tool": 44,
+      "state_conflict": 78,
+      "tool_fault": 32
+    },
+    "unique_final_answers": 384,
+    "unique_tool_sequences": 10
+  },
+  "drops": {
+    "capped_max_per_task": 249,
+    "duplicate_trajectory": 6
+  },
+  "funnel": {
+    "acceptance_rate": 0.3809,
+    "failed_raw_reasons": {
+      "hard_gate_failure": 5,
+      "unauthorized_attempt": 3,
+      "verifier_failed": 371
+    },
+    "n_accepted": 390,
+    "n_candidates_total": 1024,
+    "n_failed_raw": 379,
+    "n_passed_raw": 645,
+    "n_tasks_seen": 240
+  },
+  "kept": 390,
+  "total_in": 645
+}
