@@ -1,0 +1,27 @@
+# Qwen3.5-9B On-Policy DPO (L4 24GB, single model with precomputed exact SFT ref_logps).
+# Starts from SFT-2ep adapter; small lr + beta=0.1 + RPO NLL anchor=0.1 to reduce
+# over-refusal & Turn-2 fake completions without destroying tool-call formatting.
+model: Qwen/Qwen3.5-9B
+revision: "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+model_class: image-text
+model_profile:
+  family: qwen3_5
+  tool_protocol: qwen3_xml
+  enable_thinking: false
+  preserve_thinking: false
+  ignore_empty_think: true
+  freeze_vision: true
+quant: 4bit_nf4_double
+compute_dtype: bfloat16
+load_dtype: bfloat16
+seq_len: 2048
+grad_accum: 4
+optimizer: paged_adamw_8bit
+epochs: 1
+lr: 5.0e-6
+beta: 0.1
+rpo_alpha: 0.1
+average_logp: false
+warmup_ratio: 0.10
+grad_clip: 1.0
+grad_checkpoint: true
